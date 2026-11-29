@@ -1,6 +1,6 @@
 name: pages
 # 웹 데모: main에 올라온 앱을 GitHub Pages에 배포한다. 서버가 없는 앱이라 정적 파일만 올리면 된다.
-# 데모에는 Google Drive 연결이 없다(VITE_GOOGLE_CLIENT_ID를 넣지 않는다). 데이터는 방문자의 브라우저 안에만 있다.
+# Google Drive 연결: 저장소 Variables의 VITE_GOOGLE_CLIENT_ID를 넣는다(비밀값 아님, 승인된 원본 https://keys-kept.github.io). 비어 있으면 Drive 버튼이 숨는다.
 # 처음 한 번, 저장소 Settings > Pages > Source를 "GitHub Actions"로 바꿔야 한다(사람이 한다).
 on:
   push:
@@ -32,6 +32,7 @@ jobs:
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
           VITE_DEMO: '1'
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: apps/web/dist
