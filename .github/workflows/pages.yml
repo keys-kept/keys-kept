@@ -1,6 +1,7 @@
 name: pages
 # 웹 데모: main에 올라온 앱을 GitHub Pages에 배포한다. 서버가 없는 앱이라 정적 파일만 올리면 된다.
 # Google Drive 연결: 저장소 Variables의 VITE_GOOGLE_CLIENT_ID를 넣는다(비밀값 아님, 승인된 원본 https://keys-kept.github.io). 비어 있으면 Drive 버튼이 숨는다.
+# 변수는 빌드할 때 코드에 박힌다. 값을 바꾸면 Actions > pages > Run workflow로 다시 빌드해야 반영된다.
 # 처음 한 번, 저장소 Settings > Pages > Source를 "GitHub Actions"로 바꿔야 한다(사람이 한다).
 on:
   push:
