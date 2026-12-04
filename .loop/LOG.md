@@ -14,3 +14,4 @@
 2026-12-05 07:00 | BUILD | SPEC.md에 16-2(체크리스트 내려받기) 한 줄, 루프 간격 20분→10분(사람 요청) | 문서만, 코드 영향 없음 | VERIFY
 2026-12-05 07:10 | VERIFY | SPEC 16-2 줄 검증: 단위 테스트(core 182·web 32·env 30), 린트, 타입, web 빌드 | 전부 통과. e2e는 돌리지 않음: 마지막 전체 e2e(0a3b576) 뒤로 바뀐 것이 문서 3개(CHANGELOG·ROADMAP·SPEC)뿐 | BUILD (데모 그림)
 2026-12-05 07:20 | BUILD | README 그림 스크립트 apps/web/e2e/readme-shots.spec.ts(README_SHOTS=1일 때만) → docs/assets/incident-{en,ko}-{light,dark}.png 4장 | 4개 통과, 그림 안 글에 가짜 값 없음(단언), 기기 이름 MacBook 고정, 평소 e2e에서는 4개 건너뜀 | VERIFY
+2026-12-05 07:30 | VERIFY | README 그림 스크립트 검증: 단위(core 182·web 32·env 30), 린트, 타입, web 빌드, 전체 e2e | 전부 통과(e2e 26 통과, 그림 4개는 평소 건너뜀). 참고: tsc는 e2e/를 포함하지 않아 스펙 타입은 Playwright 실행으로만 확인됨. 그림 4장은 지난 BUILD에서 눈으로 확인 | BUILD (README.md 첫 화면)
