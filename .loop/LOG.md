@@ -59,3 +59,4 @@
 2026-12-05 14:45 | BUILD | put_item 테스트 8개(새 항목·높은·같은 version 수락, 낮은 version conflict, tombstone, 남의 항목·user_id 불일치·anon 오류). 함수가 이미 계약대로라 구현 변경 없음. 대신 '>'를 '>='로 바꿔 테스트가 잡는지 확인(1개 실패) 후 되돌림 | test:db 19 통과 | VERIFY
 2026-12-05 14:55 | VERIFY | put_item 테스트 검증: test(core 182·web 32·env 36)·test:db 19·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 15:05 | BUILD | 문서: ROADMAP 6단계 줄(test:db 통과·0004·진짜 Supabase와 0003은 미실행), CLAUDE.md 명령에 pnpm test:db, CHANGELOG App Unreleased에 my_usage 수정. ROADMAP 줄은 진짜 Supabase 확인 전이라 체크 안 함 | 문서만, test:db 19 | VERIFY
+2026-12-05 15:15 | VERIFY | 문서 검증: test(core 182·web 32·env 36)·test:db 19·lint·typecheck·build 통과. 문서의 pnpm test:db가 package.json과 같음. 작업 목록 비었음 | 통과 | EVAL
