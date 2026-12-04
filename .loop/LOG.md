@@ -18,3 +18,4 @@
 2026-12-05 07:40 | BUILD | README.md 첫 화면: 사고 상황 질문으로 시작, 사고 모드 그림(<picture> 라이트·다크), "스캔하지 않고 적어 둔 곳만 안다" 문단, MCP 설치는 첫 화면에 유지, Why 순서에서 사고 모드를 맨 위로, Claude Code 그림은 '쓰는 모습' 절로 | 금지 문구 0건, 로컬 링크·그림 14개 전부 존재 | VERIFY
 2026-12-05 07:50 | VERIFY | README.md 첫 화면 검증: 단위(core 182·web 32·env 30), 린트, 타입, web 빌드. GitHub 브랜치 페이지에서 <picture> 확인 | 전부 통과. 라이트에서 incident-en-light.png, 다크에서 incident-en-dark.png(1190px) 로드됨. e2e는 생략: 마지막 전체 e2e(9d1f6ed) 뒤 바뀐 것은 README.md뿐 | BUILD (README.ko.md)
 2026-12-05 08:00 | BUILD | README.ko.md 첫 화면을 영문과 같은 순서로(사고 질문 → 사고 모드 그림 ko 라이트·다크 → 뒤지지 않는다는 한계 → 설치 명령), 목록에서 사고 모드·자동 기록을 맨 위로, Claude Code 그림은 목록 뒤로 | 금지 문구 0건, 로컬 경로 9개 존재, 영·한 첫 화면 순서 같음. 발견: 한국어 '상태' 절 숫자 낡음 → 작업 목록 끝에 추가 | VERIFY
+2026-12-05 08:10 | VERIFY | README.ko.md 검증: 단위(core 182·web 32·env 30), 린트, 타입, web 빌드, GitHub 브랜치 페이지 | 전부 통과. 라이트에서 incident-ko-light.png(1190px)·Claude Code 그림 로드, 다크 그림 주소 응답 확인. e2e 생략: 그 뒤 바뀐 것은 README.ko.md뿐 | BUILD (LAUNCH 초안)
