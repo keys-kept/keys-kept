@@ -435,10 +435,12 @@ export function IncidentView() {
       <div className="incident-progress">
         <strong>{I.progress(doneCount, list.length)}</strong>
         <span className="muted">{list.length > 0 && doneCount === list.length ? I.allDone : I.progressLabel(what)}</span>
-        <button type="button" className="btn btn-sm incident-download" onClick={downloadChecklist}>{I.download}</button>
       </div>
       <div className="incident-bar" role="progressbar" aria-valuemin={0} aria-valuemax={list.length} aria-valuenow={doneCount}>
         <i style={{ width: `${list.length ? (doneCount / list.length) * 100 : 0}%` }} />
+      </div>
+      <div className="incident-actions">
+        <button type="button" className="btn btn-sm" onClick={downloadChecklist}>{I.download}</button>
       </div>
       {list.map((n) => {
         const d = detectKey(n.secret.value);

@@ -406,7 +406,7 @@ button.chip:hover { background: var(--line); color: var(--ink); }
 .incident-pick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 12px 8px; font-size: 13px; }
 .incident-pick .chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .incident-progress { display: flex; align-items: baseline; gap: 12px; padding: 10px 12px 4px; font-size: 13px; }
-.incident-download { margin-left: auto; }
+.incident-actions { display: flex; justify-content: flex-end; padding: 0 12px 8px; }
 .incident-progress strong { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .incident-bar { height: 6px; border-radius: 999px; background: var(--fill); margin: 0 12px 10px; overflow: hidden; }
 .incident-bar i { display: block; height: 100%; background: var(--ink); transition: width var(--motion); }
