@@ -39,10 +39,12 @@ export async function openImport(page: Page) {
 }
 
 /** .env 글을 프로젝트(와 환경)로 넣는다 */
-export async function importEnv(page: Page, project: string, lines: string[], env = '') {
+/** onDevice: "쓰이는 곳에 이 기기 적기"(앱 기본은 켬). 예전 흐름을 보는 테스트가 흔들리지 않게 여기서는 기본으로 끈다. */
+export async function importEnv(page: Page, project: string, lines: string[], env = '', { onDevice = false } = {}) {
   const dialog = await openImport(page);
   await dialog.getByPlaceholder('프로젝트 이름').fill(project);
   if (env) await dialog.locator('input.secret-env').nth(1).fill(env);
+  await dialog.getByRole('checkbox', { name: /쓰이는 곳에 이 기기 적기/ }).setChecked(onDevice);
   await dialog.getByRole('textbox', { name: '.env 내용을 붙여 넣으세요' }).fill(lines.join('\n'));
   await dialog.getByRole('button', { name: /개 넣기/ }).click();
   await expect(dialog).toHaveCount(0);

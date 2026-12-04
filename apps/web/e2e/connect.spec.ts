@@ -154,3 +154,52 @@ test('연결 탭: 코드 폴더에 암호화된 키 파일과 .vault.yml을 쓰�
   await expect(rows.nth(1)).toContainText('출력에서 1번 가림');
   await expect(log).not.toContainText('npm run oldest');
 });
+
+test('쓰이는 곳 자동 기록 (계획 16-1): .env 넣기와 키 파일 쓰기가 이 기기를 적고, 사용자가 지운 키는 다시 적지 않는다', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as { showDirectoryPicker: () => Promise<FileSystemDirectoryHandle> }).showDirectoryPicker = async () =>
+      (await navigator.storage.getDirectory()).getDirectoryHandle('shop-code', { create: true });
+  });
+  await setup(page);
+  const device = /^이 PC \(|폰$/;
+
+  // .env 넣기: 기본으로 켜져 있으면 넣은 키에 이 기기가 적힌다
+  await importEnv(page, 'blog', ['BLOG_TOKEN=blog-token-value-0001'], '', { onDevice: true });
+  // 꺼 두고 넣은 키는 비어 있다 (키 파일을 쓸 때 채워지는지 아래에서 본다)
+  await importEnv(page, 'shop', ['A_KEY=a-key-value-0001', 'B_KEY=b-key-value-0001'], 'dev');
+
+  await page.locator('.sidebar').getByRole('button', { name: '사고 모드' }).click();
+  const chip = page.locator('.incident-pick').getByRole('button', { name: device });
+  await expect(chip).toHaveText(/ · 1$/);
+
+  // 키 파일을 쓰면 그 파일에 들어간 키(A, B)에 이 기기가 더해진다
+  await page.locator('.sidebar').getByRole('button', { name: 'shop' }).click();
+  await page.getByRole('tab', { name: '연결' }).click();
+  const folder = page.getByRole('region', { name: '코드 폴더' });
+  await folder.getByRole('button', { name: '폴더 고르기' }).click();
+  await folder.getByRole('button', { name: '파일 비밀번호 정하기' }).click();
+  await page.getByRole('alertdialog').getByLabel('파일 비밀번호').fill(FILE_PASS);
+  await page.getByRole('alertdialog').getByRole('button', { name: '저장' }).click();
+  await expect(page.getByText(/쓰이는 곳에 .+ 추가: 키 2개/)).toBeVisible();
+  await page.locator('.sidebar').getByRole('button', { name: '사고 모드' }).click();
+  await expect(chip).toHaveText(/ · 3$/);
+
+  // A에서 이 기기를 지운다 → 키 파일을 다시 써도 A에는 다시 적지 않는다
+  await page.locator('.sidebar').getByRole('button', { name: 'shop' }).click();
+  await page.getByRole('tab', { name: /^키/ }).click();
+  await page.locator('.key-row', { hasText: 'A_KEY' }).locator('.key-main').click();
+  await page.locator('.secret-places').getByRole('button', { name: /빼기$/ }).click();
+  await expect(page.locator('.secret-places .chip:not(.chip-add)')).toHaveCount(0);
+  const before = (await readFolder(page))['.env.dev.age'];
+  await page.locator('.key-row', { hasText: 'B_KEY' }).locator('.key-main').click();
+  await page.getByLabel('값', { exact: true }).fill('b-key-value-0002');
+  await page.getByLabel('값', { exact: true }).press('Tab');
+  await expect.poll(async () => {
+    const now = (await readFolder(page))['.env.dev.age'];
+    return !!now && now !== before;
+  }, { timeout: 20_000 }).toBe(true);
+  await page.locator('.sidebar').getByRole('button', { name: '사고 모드' }).click();
+  await expect(chip).toHaveText(/ · 2$/);
+  await chip.click();
+  await expect(page.locator('.incident')).toContainText('쓰이는 곳을 안 적은 키 1개');
+});

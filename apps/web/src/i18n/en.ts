@@ -389,6 +389,8 @@ export const en: Strings = {
     found: (n: number) => (n ? `Found ${count(n, 'entry', 'entries')}` : 'Nothing found yet'),
     importState: { new: 'New', changed: 'Value changed', same: 'Unchanged' },
     importRun: (n: number) => `Import ${n}`,
+    importOnDevice: (device: string) => `Record this device where these keys are used (${device}). Incident mode lists them when you pick this device.`,
+    importTagOnly: (n: number) => `Add this device to ${count(n, 'key')}`,
     imported: (a: number, u: number) => `Imported. ${a} added, ${u} changed.`,
     exportMenu: 'Export',
     exportHint: {
@@ -481,6 +483,7 @@ export const en: Strings = {
     passNeeded: 'Set a file passphrase to write the key files.',
     writeNow: 'Write now',
     written: (n: number) => `Wrote ${count(n, 'key file')}.`,
+    tagged: (n: number, device: string) => `Added ${device} to where keys are used: ${count(n, 'key')}.`,
     writtenAt: (ago: string) => `Written ${ago}`,
     writeFailed: 'Could not write the key files. Check that the folder still exists.',
     needsPermission: 'Folder access ended when the browser restarted. The files are still there; allow access to write them again.',

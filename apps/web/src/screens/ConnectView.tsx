@@ -42,7 +42,8 @@ export function ConnectView({ project }: { project: string }) {
     setBusy(true);
     try {
       const r = await writeKeyFiles(app, useApp.getState().notes, project, true);
-      ui.toast(r === 'done' ? C.written(files.length) : r === 'no-pass' ? C.passNeeded : r === 'needs-permission' ? C.needsPermission : C.writeFailed);
+      const tagged = useLinks.getState().links[project]?.lastWrite?.tagged ?? 0;
+      ui.toast(r === 'done' ? C.written(files.length) + (tagged > 0 ? ` ${C.tagged(tagged, app.deviceName)}` : '') : r === 'no-pass' ? C.passNeeded : r === 'needs-permission' ? C.needsPermission : C.writeFailed);
     } finally {
       setBusy(false);
     }

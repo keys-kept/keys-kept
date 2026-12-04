@@ -6,7 +6,7 @@ import { MemoryBackend } from '../sync/MemoryBackend';
 import { VaultSession } from '../session/VaultSession';
 import { fastKdfParams } from '../test/params';
 import { exportObsidianZip } from '../backup/obsidianExport';
-import { compromisedBy, envForProject, isSecret, maskValue, placesUsed, planEnvImport, secretIssues } from './ledger';
+import { addPlace, compromisedBy, envForProject, isSecret, keysForEnv, maskValue, placesUsed, planEnvImport, secretIssues } from './ledger';
 import type { Note } from '../model/types';
 
 beforeAll(ready);
@@ -98,6 +98,54 @@ describe('.env 넣기: 같은 프로젝트·환경·이름이면 새로 만들�
   it('휴지통에 있는 것은 없는 것으로 본다', () => {
     const trashed = [key('API_KEY', 'old', 'shop', 'dev', { deletedAt: '2026-11-25T00:00:00.000Z' })];
     expect(planEnvImport(trashed, [{ name: 'API_KEY', value: 'new' }], { project: 'shop', env: 'dev' }).create).toHaveLength(1);
+  });
+
+  it('곳을 주면 (계획 16-1) 새 키에 적고, 고치는 키에는 더하고, 값이 같아도 빠져 있으면 따로 더한다', () => {
+    const withUse = [
+      key('API_KEY', 'old', 'shop', 'dev', { secret: { value: 'old', env: 'dev', usedIn: ['Vercel'] } }),
+      key('SAME', 'x', 'shop', 'dev'),
+      key('HERE', 'h', 'shop', 'dev', { secret: { value: 'h', env: 'dev', usedIn: ['맥북'] } }),
+    ];
+    const plan = planEnvImport(withUse, [...entries, { name: 'HERE', value: 'h' }], { project: 'shop', env: 'dev' }, { place: '맥북' });
+    expect(plan.create[0]!.secret).toEqual({ value: 'n', env: 'dev', usedIn: ['맥북'] });
+    expect(plan.update[0]!.secret).toEqual({ value: 'new', env: 'dev', usedIn: ['Vercel', '맥북'] });
+    // SAME은 값이 같아 그대로지만 이 기기가 빠져 있다. HERE는 이미 적혀 있어 손대지 않는다
+    expect(plan.unchanged).toBe(2);
+    expect(plan.tag).toEqual([{ id: withUse[1]!.id, secret: { value: 'x', env: 'dev', usedIn: ['맥북'] } }]);
+  });
+
+  it('곳을 안 주면 예전과 같다 (tag는 비어 있다)', () => {
+    expect(planEnvImport(existing, entries, { project: 'shop', env: 'dev' }).tag).toEqual([]);
+  });
+});
+
+describe('쓰이는 곳 자동 기록 (계획 16-1): 키 파일에 들어간 키에 이 기기를 더한다', () => {
+  const notes = [
+    key('A', 'a', 'shop', null),
+    key('B', 'b', 'shop', 'prod', { secret: { value: 'b', env: 'prod', usedIn: ['맥북'] } }),
+    key('C', 'c', 'shop', 'dev'),
+    key('D', 'd', 'blog', null),
+    key('not env name', 'x', 'shop', null),
+  ];
+
+  it('keysForEnv: envForProject와 같은 키를 고른다 (공통 값 + 그 환경 값, 다른 환경과 다른 프로젝트는 빼고)', () => {
+    expect(keysForEnv(notes, { project: 'shop', env: 'prod' }).map((n) => n.title)).toEqual(['A', 'B']);
+    expect(keysForEnv(notes, { project: 'shop', env: 'prod' }).map((n) => n.title)).toEqual(envForProject(notes, { project: 'shop', env: 'prod' }).map((e) => e.name));
+  });
+
+  it('addPlace: 빠진 키만 고친다. 이미 있으면 장부를 건드리지 않는다', () => {
+    const keys = keysForEnv(notes, { project: 'shop', env: 'prod' });
+    expect(addPlace(keys, '맥북')).toEqual([{ id: notes[0]!.id, secret: { value: 'a', env: null, usedIn: ['맥북'] } }]);
+    expect(addPlace(keys.slice(1), '맥북')).toEqual([]);
+  });
+
+  it('addPlace: 사용자가 지운 키(skip)는 다시 적지 않는다', () => {
+    const keys = keysForEnv(notes, { project: 'shop', env: 'dev' });
+    expect(addPlace(keys, '맥북', (id) => id === notes[0]!.id).map((u) => u.id)).toEqual([notes[2]!.id]);
+  });
+
+  it('addPlace: 빈 이름은 적지 않는다', () => {
+    expect(addPlace(keysForEnv(notes, { project: 'shop', env: 'dev' }), '  ')).toEqual([]);
   });
 });
 

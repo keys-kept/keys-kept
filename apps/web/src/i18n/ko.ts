@@ -385,6 +385,8 @@ const korean = {
     found: (n: number) => (n ? `${n}개를 찾았습니다` : '아직 찾은 항목이 없습니다'),
     importState: { new: '새로 추가', changed: '값 바뀜', same: '그대로' },
     importRun: (n: number) => `${n}개 넣기`,
+    importOnDevice: (device: string) => `쓰이는 곳에 이 기기 적기 (${device}). 사고 모드에서 이 기기를 고르면 이 키들이 나옵니다.`,
+    importTagOnly: (n: number) => `${n}개에 이 기기 적기`,
     imported: (a: number, u: number) => `넣었습니다. 추가 ${a}개, 값 바뀜 ${u}개.`,
     exportMenu: '꺼내기',
     exportHint: {
@@ -477,6 +479,7 @@ const korean = {
     passNeeded: '파일 비밀번호를 정하면 키 파일을 씁니다.',
     writeNow: '지금 쓰기',
     written: (n: number) => `키 파일 ${n}개를 썼습니다.`,
+    tagged: (n: number, device: string) => `쓰이는 곳에 ${device} 추가: 키 ${n}개.`,
     writtenAt: (ago: string) => `${ago} 씀`,
     writeFailed: '키 파일을 쓰지 못했습니다. 폴더가 그대로 있는지 확인하세요.',
     needsPermission: '브라우저를 다시 열어서 폴더 권한이 풀렸습니다. 파일은 그대로 있고, 허용하면 다시 씁니다.',

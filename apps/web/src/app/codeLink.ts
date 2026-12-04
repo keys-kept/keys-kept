@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { envAgeFileName, envForProject, formatEnv, sealEnv, type Note } from '@vault/core';
 import type { AppSession } from './session';
 import { kv } from './folderSync';
+import { tagKeysOnDevice } from './autoPlace';
 import { branchFromHead, envForBranch, envsOf, parseAiLog, parseVaultYml, type AiLogEntry, type VaultYml } from './projectConfig';
 
 /**
@@ -27,7 +28,8 @@ export type LinkState = {
   folder: string;
   hasPass: boolean;
   permission: PermissionState;
-  lastWrite: { at: string; files: string[] } | null;
+  /** tagged: 이번에 쓰이는 곳에 이 기기를 새로 적은 키 수 */
+  lastWrite: { at: string; files: string[]; tagged: number } | null;
   error: boolean;
 };
 
@@ -174,7 +176,10 @@ export async function writeKeyFiles(app: AppSession, notes: Note[], project: str
         await w.close();
       }
       seen.set(project, fingerprint(notes, project));
-      patch(project, { lastWrite: { at: new Date().toISOString(), files: files.map((f) => f.name) }, error: false });
+      // 이 기기에 키 파일로 들어간 키 = 이 기기가 털리면 바꿔야 할 키. 장부에 적어 둔다 (계획 16-1).
+      // 쓰이는 곳은 파일 내용(지문)에 안 들어가므로 이 저장이 파일을 다시 쓰게 하지는 않는다.
+      const tagged = await tagKeysOnDevice(app, project, files.map((f) => f.env)).catch(() => 0);
+      patch(project, { lastWrite: { at: new Date().toISOString(), files: files.map((f) => f.name), tagged }, error: false });
       return 'done' as const;
     } catch {
       patch(project, { error: true });

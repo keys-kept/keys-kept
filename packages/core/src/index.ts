@@ -28,7 +28,7 @@ export { detectKey, defaultKeyName, isPublicEnvName, publicNameWarning } from '.
 export type { KeyDetection, KeyExposure, KeyMode } from './secrets/detect';
 export { parseEnv, formatEnv, isEnvName } from './secrets/envfile';
 export type { EnvEntry } from './secrets/envfile';
-export { isSecret, planEnvImport, envForProject, envMatrix, secretIssues, placesUsed, compromisedBy, maskValue } from './secrets/ledger';
+export { isSecret, planEnvImport, envForProject, keysForEnv, addPlace, envMatrix, secretIssues, placesUsed, compromisedBy, maskValue } from './secrets/ledger';
 export type { SecretIssue, EnvMatrix, MatrixCell } from './secrets/ledger';
 export { newShareIdentity, recipientOf, recipientFingerprint, isShareRecipient, isShareIdentity, sealEnvFor, openEnvWith } from './secrets/share';
 export type { ShareIdentity } from './secrets/share';

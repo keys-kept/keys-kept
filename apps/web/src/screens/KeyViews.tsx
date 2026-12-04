@@ -7,6 +7,7 @@ import { ko } from '../i18n/ko';
 import { dayKey, downloadBytes, formatDay, pickFile } from '../app/util';
 import { CopyIcon } from '../components/Icons';
 import { envsOf } from '../app/projectConfig';
+import { placeAdded, placeRemoved } from '../app/autoPlace';
 
 const K = ko.keys;
 
@@ -147,7 +148,15 @@ export function SecretPanel({ note }: { note: Note & { secret: SecretInfo } }) {
   const addPlace = async () => {
     const p = await ui.prompt({ title: K.usedIn, label: K.placeLabel, suggestions: [...new Set([app.deviceName, ...places])].filter((x) => !note.secret.usedIn.includes(x)), confirmLabel: K.add });
     const name = p?.trim();
-    if (name && !note.secret.usedIn.includes(name)) void save({ usedIn: [...note.secret.usedIn, name] });
+    if (name && !note.secret.usedIn.includes(name)) {
+      placeAdded(app, note.id, name);
+      void save({ usedIn: [...note.secret.usedIn, name] });
+    }
+  };
+  const removePlace = (p: string) => {
+    // 이 기기를 일부러 지웠으면 키 파일을 다시 써도 자동으로 다시 적지 않는다
+    placeRemoved(app, note.id, p);
+    void save({ usedIn: note.secret.usedIn.filter((x) => x !== p) });
   };
 
   return (
@@ -234,7 +243,7 @@ export function SecretPanel({ note }: { note: Note & { secret: SecretInfo } }) {
             {note.secret.usedIn.map((p) => (
               <span key={p} className="chip">
                 {p}
-                <button type="button" className="chip-x" aria-label={K.removePlace(p)} onClick={() => void save({ usedIn: note.secret.usedIn.filter((x) => x !== p) })}>×</button>
+                <button type="button" className="chip-x" aria-label={K.removePlace(p)} onClick={() => removePlace(p)}>×</button>
               </span>
             ))}
             <button type="button" className="chip chip-add" onClick={() => void addPlace()}>+ {K.add}</button>
@@ -255,9 +264,11 @@ export function EnvImportDialog({ initialText, project: initialProject, env: ini
   const [project, setProject] = useState(initialProject ?? '');
   const [env, setEnv] = useState(initialEnv ?? '');
   const [busy, setBusy] = useState(false);
+  // 붙여 넣은 .env는 보통 이 기기에 있던 것이다. 사고 모드가 쓰도록 기본으로 적는다 (계획 16-1)
+  const [onDevice, setOnDevice] = useState(true);
   const scope = { project: project.trim() || null, env: env.trim() || null };
   const entries = useMemo(() => parseEnv(text), [text]);
-  const plan = useMemo(() => planEnvImport(notes, entries, scope), [notes, entries, scope.project, scope.env]);
+  const plan = useMemo(() => planEnvImport(notes, entries, scope, { place: onDevice ? app.deviceName : null }), [notes, entries, scope.project, scope.env, onDevice, app.deviceName]);
   const willChange = plan.create.length + plan.update.length;
   const projects = useMemo(() => [...new Set(notes.map((n) => n.folder).filter((f): f is string => !!f))].sort(), [notes]);
   const stateOf = (name: string) => (plan.create.some((c) => c.title === name) ? 'new' : plan.update.some((u) => notes.find((n) => n.id === u.id)?.title === name) ? 'changed' : 'same');
@@ -271,7 +282,7 @@ export function EnvImportDialog({ initialText, project: initialProject, env: ini
   const run = async () => {
     setBusy(true);
     try {
-      for (const input of [...plan.create, ...plan.update]) await app.session.save(input);
+      for (const input of [...plan.create, ...plan.update, ...plan.tag]) await app.session.save(input);
       if (app.backendKind !== 'memory') app.scheduler.requestNow();
       ui.toast(K.imported(plan.create.length, plan.update.length));
       useApp.getState().setFilter({ kind: 'project', project: scope.project });
@@ -322,10 +333,14 @@ export function EnvImportDialog({ initialText, project: initialProject, env: ini
             {entries.some((e) => publicNameWarning(e.name, e.value)) && <p className="small env-warn">{K.issueLong['public-name']}</p>}
           </div>
         </div>
+        <label className="check-row">
+          <input type="checkbox" checked={onDevice} onChange={(e) => setOnDevice(e.target.checked)} />
+          <span>{K.importOnDevice(app.deviceName)}</span>
+        </label>
         <div className="actions">
           <button type="button" className="btn-link" style={{ marginRight: 'auto' }} onClick={() => void openReceivedFile(notes).then((t) => t !== null && setText(t))}>{K.share.receive}</button>
           <button type="button" className="btn btn-sm" onClick={onClose}>{ko.common.cancel}</button>
-          <button type="button" className="btn btn-primary btn-sm" disabled={busy || willChange === 0} onClick={() => void run()}>{K.importRun(willChange)}</button>
+          <button type="button" className="btn btn-primary btn-sm" disabled={busy || willChange + plan.tag.length === 0} onClick={() => void run()}>{willChange === 0 && plan.tag.length > 0 ? K.importTagOnly(plan.tag.length) : K.importRun(willChange)}</button>
         </div>
       </div>
     </div>

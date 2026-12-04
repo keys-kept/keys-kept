@@ -20,32 +20,47 @@ const newer = (a: SecretNote | undefined | null, b: SecretNote): SecretNote => (
 
 type Scope = { project: string | null; env: string | null };
 
+/** 쓰이는 곳 목록에 place를 더한 것. 이미 있으면 같은 배열을 그대로 준다. */
+const withPlace = (usedIn: string[], place: string | null) => (place && !usedIn.includes(place) ? [...usedIn, place] : usedIn);
+
 /**
  * 붙여 넣은 .env를 장부에 넣을 계획. 같은 프로젝트·환경·이름이 이미 있으면 새로 만들지 않고 값만 고친다
- * (같은 .env를 두 번 넣어도 항목이 두 배가 되지 않는다). 쓰이는 곳은 건드리지 않는다.
+ * (같은 .env를 두 번 넣어도 항목이 두 배가 되지 않는다). 이미 적힌 쓰이는 곳은 지우지 않는다.
+ * place(계획 16-1): 이 .env가 있던 곳(보통 이 기기). 새 키와 고치는 키에 더하고,
+ * 값이 같아 그대로인 키 중 그곳이 빠진 것은 tag로 따로 준다(값은 안 바뀌고 쓰이는 곳만 늘어난다).
  */
-export function planEnvImport(existing: Note[], entries: EnvEntry[], scope: Scope): { create: NoteInput[]; update: NoteInput[]; unchanged: number } {
+export function planEnvImport(
+  existing: Note[],
+  entries: EnvEntry[],
+  scope: Scope,
+  opts: { place?: string | null } = {},
+): { create: NoteInput[]; update: NoteInput[]; tag: NoteInput[]; unchanged: number } {
+  const place = opts.place?.trim() || null;
   const byName = new Map<string, SecretNote>();
   for (const n of existing) {
     if (live(n) && n.folder === scope.project && n.secret.env === scope.env) byName.set(n.title, newer(byName.get(n.title), n));
   }
-  const plan = { create: [] as NoteInput[], update: [] as NoteInput[], unchanged: 0 };
+  const plan = { create: [] as NoteInput[], update: [] as NoteInput[], tag: [] as NoteInput[], unchanged: 0 };
   // 붙여 넣은 글에 같은 이름이 두 번 있으면 마지막 것만 (.env를 읽는 프로그램들도 그렇게 한다)
   const last = new Map(entries.map((e) => [e.name, e.value]));
   for (const [name, value] of last) {
     const found = byName.get(name);
-    if (!found) plan.create.push({ title: name, folder: scope.project, secret: { value, env: scope.env, usedIn: [] } });
-    else if (found.secret.value === value) plan.unchanged++;
-    else plan.update.push({ id: found.id, secret: { value, env: scope.env, usedIn: found.secret.usedIn } });
+    if (!found) plan.create.push({ title: name, folder: scope.project, secret: { value, env: scope.env, usedIn: withPlace([], place) } });
+    else if (found.secret.value !== value) plan.update.push({ id: found.id, secret: { value, env: scope.env, usedIn: withPlace(found.secret.usedIn, place) } });
+    else {
+      plan.unchanged++;
+      const usedIn = withPlace(found.secret.usedIn, place);
+      if (usedIn !== found.secret.usedIn) plan.tag.push({ id: found.id, secret: { ...found.secret, usedIn } });
+    }
   }
   return plan;
 }
 
 /**
- * 프로젝트 하나를 .env로 꺼낼 목록. 이름순.
+ * 프로젝트 하나를 .env로 꺼낼 때 들어가는 키 항목. 이름순.
  * 환경을 안 정한 값(env: null)은 모든 환경 공통이고, 고른 환경에 같은 이름이 있으면 그쪽이 우선한다.
  */
-export function envForProject(notes: Note[], scope: Scope): EnvEntry[] {
+export function keysForEnv(notes: Note[], scope: Scope): SecretNote[] {
   const picked = new Map<string, { note: SecretNote; specific: boolean }>();
   for (const n of notes) {
     if (!live(n) || n.folder !== scope.project) continue;
@@ -57,7 +72,22 @@ export function envForProject(notes: Note[], scope: Scope): EnvEntry[] {
     if (!prev || (specific && !prev.specific)) picked.set(n.title, { note: n, specific });
     else if (specific === prev.specific) picked.set(n.title, { note: newer(prev.note, n), specific });
   }
-  return [...picked.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([name, v]) => ({ name, value: v.note.secret.value }));
+  return [...picked.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, v]) => v.note);
+}
+
+/** 프로젝트 하나를 .env로 꺼낼 목록. 고르는 규칙은 keysForEnv. */
+export function envForProject(notes: Note[], scope: Scope): EnvEntry[] {
+  return keysForEnv(notes, scope).map((n) => ({ name: n.title, value: n.secret.value }));
+}
+
+/**
+ * 키들에 쓰이는 곳 하나를 더하는 수정 목록 (계획 16-1). 이미 적힌 키는 빼서 장부가 쓸데없이 바뀌지 않게 한다.
+ * skip: 사용자가 그 키에서 이곳을 일부러 지웠으면 true. 다시 적지 않는다.
+ */
+export function addPlace(keys: SecretNote[], place: string, skip: (id: string) => boolean = () => false): NoteInput[] {
+  const p = place.trim();
+  if (!p) return [];
+  return keys.filter((n) => !n.secret.usedIn.includes(p) && !skip(n.id)).map((n) => ({ id: n.id, secret: { ...n.secret, usedIn: [...n.secret.usedIn, p] } }));
 }
 
 export type MatrixCell = { note: SecretNote; /** own: 그 환경의 값, shared: 공통 값을 물려받음 */ state: 'own' | 'shared' };
