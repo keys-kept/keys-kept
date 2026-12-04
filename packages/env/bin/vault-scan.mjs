@@ -44,6 +44,7 @@ if (home) {
   const root = homedir();
   const { files: targets, skipped } = await homeScanTargets(root);
   let unreadable = skipped;
+  let checked = 0;
   for (const { path } of targets) {
     let text;
     try {
@@ -52,12 +53,16 @@ if (home) {
       unreadable++; // 홈에서는 못 읽는 파일이 흔하다: 멈추지 않고 센다
       continue;
     }
+    checked++;
     const shown = join('~', relative(root, path));
     for (const leak of findLeaks(text, entries)) {
       found++;
       console.error(`${shown}:${leak.line}  ${leak.name}  (its value is on this line)`);
     }
   }
+  // 무엇을 봤는지, 무엇은 못 찾는지 숨기지 않는다 ("모든 키를 찾는다"로 읽히지 않게)
+  console.error(`scan: checked ${checked} file(s) on this machine: shell history, shell start files (.bashrc, .zshrc, .profile, .bash_profile) and .env* up to 3 folders deep under ~.`);
+  console.error('scan: it looks for only values that are in the vault. Keys that are not in the vault, and files elsewhere, are not checked.');
   if (unreadable) console.error(`scan: skipped ${unreadable} file(s) or folder(s) that could not be read.`);
   if (found) {
     console.error(`

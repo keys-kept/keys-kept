@@ -461,6 +461,9 @@ describe('scan --home: 금고의 값이 이 기기 평문 파일에 남았는지
       expect(out).not.toContain(SECRET);
       expect(out).not.toContain('postgres://u:p@host/db');
     }
+    // 무엇을 봤고 무엇은 못 찾는지 밝힌다
+    expect(r.stderr).toContain('checked 2 file(s)');
+    expect(r.stderr).toContain('only values that are in the vault');
   });
 
   it('남은 값이 없으면 0', () => {
@@ -468,5 +471,7 @@ describe('scan --home: 금고의 값이 이 기기 평문 파일에 남았는지
     writeFileSync(join(home, '.bash_history'), 'ls\ngit status\n');
     const r = runHome(home);
     expect(r.status).toBe(0);
+    expect(r.stderr).toContain('checked 1 file(s)');
+    expect(r.stderr).toContain('only values that are in the vault');
   });
 });
