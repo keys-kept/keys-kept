@@ -30,3 +30,4 @@
 2026-12-05 09:40 | RESEARCH | 16-4: 셸 기록 위치, 비슷한 도구 5개, 논문 2, HN 3, 홈 걷기 실험 | 깊이 3·링크 안 따라감·rc 파일 추가로 계획 수정 | BUILD
 2026-12-05 09:50 | BUILD | SPEC에 16-4(scan --home) 줄: 대상·한계·출력 형식 | 문서만, 테스트 해당 없음 | VERIFY
 2026-12-05 10:00 | VERIFY | 16-4 SPEC 줄 검증: test(core 182·web 32·env 30)·lint·typecheck·build 통과, 문서만이라 e2e 생략 | 통과 | BUILD
+2026-12-05 10:15 | BUILD | homeScanTargets(flow.mjs): 셸 기록·시작 파일·깊이 3 .env*, 링크·.age·큰 파일 제외. 실패 테스트 2개 → 구현 | env 32 통과 | VERIFY

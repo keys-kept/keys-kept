@@ -136,3 +136,58 @@ export function isGithubSecretName(name) {
 export function ghSecretArgs(name, { repo, env } = {}) {
   return ['secret', 'set', name, ...(repo ? ['--repo', repo] : []), ...(env ? ['--env', env] : [])];
 }
+
+// ── scan --home (계획 16-4, 근거 .loop/research/2026-12-05-scan-home.md) ──
+// 금고의 값이 이 기기의 평문 파일에 남았는지 볼 "파일 목록"만 만든다. 파일 내용은 여기서 읽지 않는다.
+const HOME_SKIP_DIRS = new Set(['node_modules', '.git', 'AppData', 'Library', '.cache', '.npm', '.pnpm-store', '.cargo', '.rustup']);
+const HOME_RC_FILES = ['.bashrc', '.bash_profile', '.zshrc', '.profile'];
+
+/**
+ * 홈에서 볼 평문 파일: 셸 기록(bash·zsh·fish·PowerShell), 셸 시작 파일, 홈 아래 깊이 `maxDepth`까지의 `.env*`.
+ * - `.age`(이미 암호화), `HOME_SKIP_DIRS`, 심볼릭 링크(고리·중복 방지), `maxEnvBytes`를 넘는 `.env*`는 뺀다.
+ * - 못 연 폴더는 실패로 끝내지 않고 `skipped`로 센다.
+ * @returns {Promise<{ files: { path: string, kind: 'history'|'rc'|'env' }[], skipped: number }>}
+ */
+export async function homeScanTargets(home, { platform = process.platform, appData = process.env.APPDATA, xdgData = process.env.XDG_DATA_HOME, maxDepth = 3, maxEnvBytes = 1024 * 1024 } = {}) {
+  const { opendir, stat } = await import('node:fs/promises');
+  const isFile = (p) => stat(p).then((s) => s.isFile(), () => false);
+  const files = [];
+  let skipped = 0;
+
+  const share = [...new Set([xdgData, join(home, '.local', 'share')].filter(Boolean))];
+  const history = [
+    join(home, '.bash_history'),
+    join(home, '.zsh_history'),
+    ...share.map((d) => join(d, 'fish', 'fish_history')),
+    ...share.map((d) => join(d, 'powershell', 'PSReadLine', 'ConsoleHost_history.txt')),
+    ...(platform === 'win32' && appData ? [join(appData, 'Microsoft', 'Windows', 'PowerShell', 'PSReadLine', 'ConsoleHost_history.txt')] : []),
+  ];
+  for (const p of history) if (await isFile(p)) files.push({ path: p, kind: 'history' });
+  for (const name of HOME_RC_FILES) {
+    const p = join(home, name);
+    if (await isFile(p)) files.push({ path: p, kind: 'rc' });
+  }
+
+  async function walk(dir, depth) {
+    let d;
+    try {
+      d = await opendir(dir);
+    } catch {
+      skipped++;
+      return;
+    }
+    for await (const ent of d) {
+      if (ent.isSymbolicLink()) continue;
+      const p = join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (depth < maxDepth && !HOME_SKIP_DIRS.has(ent.name)) await walk(p, depth + 1);
+      } else if (ent.isFile() && /^\.env(\..+)?$/.test(ent.name) && !ent.name.endsWith('.age')) {
+        const size = await stat(p).then((s) => s.size, () => -1);
+        if (size < 0) skipped++;
+        else if (size <= maxEnvBytes) files.push({ path: p, kind: 'env' });
+      }
+    }
+  }
+  await walk(home, 0);
+  return { files, skipped };
+}

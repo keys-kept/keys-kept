@@ -392,3 +392,51 @@ describe('vault-mcp: 폴더 설정을 따르고 쓴 기록을 남긴다', () => 
     expect(readFileSync(join(d, '.vault', '.gitignore'), 'utf8').trim()).toBe('*');
   }, 30_000);
 });
+
+// @ts-expect-error 순수 JS 모듈이라 타입 선언이 없다
+import { homeScanTargets } from '../src/flow.mjs';
+import { mkdirSync, symlinkSync } from 'node:fs';
+import { sep } from 'node:path';
+
+describe('scan --home: 이 기기에서 볼 평문 파일 목록 (계획 16-4)', () => {
+  it('셸 기록·시작 파일·깊이 3 안의 .env*를 고르고, 정한 것은 뺀다', async () => {
+    const home = mkdtempSync(join(tmpdir(), 'vault-home-'));
+    const put = (rel: string, text = 'x') => {
+      mkdirSync(join(home, rel, '..'), { recursive: true });
+      writeFileSync(join(home, rel), text);
+    };
+    const appData = join(home, 'AppData', 'Roaming');
+    // 고를 것
+    put('.bash_history'); put('.zsh_history'); put('.local/share/fish/fish_history');
+    put('.local/share/powershell/PSReadLine/ConsoleHost_history.txt');
+    put('AppData/Roaming/Microsoft/Windows/PowerShell/PSReadLine/ConsoleHost_history.txt');
+    put('.bashrc'); put('.zshrc'); put('.profile'); put('.bash_profile');
+    put('a/.env'); put('a/b/.env.local'); put('a/b/c/.env.production');
+    // 뺄 것
+    put('a/b/c/d/.env'); // 깊이 4
+    put('a/.env.prod.age'); // 이미 암호화됨
+    put('a/node_modules/x/.env'); put('a/.git/.env'); put('AppData/Local/x/.env');
+    put('a/env.txt'); put('a/.environment');
+    put('big/.env', 'x'.repeat(1024 * 1024 + 1)); // 1MiB 넘음
+    put('linked-target/.env');
+    let linked = true;
+    try { symlinkSync(join(home, 'linked-target'), join(home, 'a', 'link'), 'junction'); } catch { linked = false; }
+
+    const { files } = await homeScanTargets(home, { platform: 'win32', appData });
+    const rel = files.map((f: { path: string; kind: string }) => `${f.kind} ${f.path.slice(home.length + 1).split(sep).join('/')}`).sort();
+    expect(rel).toEqual([
+      'env a/.env', 'env a/b/.env.local', 'env a/b/c/.env.production', 'env linked-target/.env',
+      'history .bash_history', 'history .local/share/fish/fish_history',
+      'history .local/share/powershell/PSReadLine/ConsoleHost_history.txt',
+      'history .zsh_history', 'history AppData/Roaming/Microsoft/Windows/PowerShell/PSReadLine/ConsoleHost_history.txt',
+      'rc .bash_profile', 'rc .bashrc', 'rc .profile', 'rc .zshrc',
+    ].sort());
+    // 링크를 따라 들어가 같은 파일을 두 번 보지 않는다
+    if (linked) expect(rel.some((r: string) => r.includes('a/link/'))).toBe(false);
+  });
+
+  it('없는 파일은 목록에 없고, 홈이 비어 있어도 실패하지 않는다', async () => {
+    const home = mkdtempSync(join(tmpdir(), 'vault-home-'));
+    expect((await homeScanTargets(home, { platform: 'linux' })).files).toEqual([]);
+  });
+});
