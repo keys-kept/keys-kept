@@ -10,6 +10,8 @@ Versions follow [Semantic Versioning](https://semver.org). Before 1.0, a minor b
 ## App
 
 ### Unreleased
+- Incident mode: download the checklist as Markdown (`incident-checklist-<date>.md`). It lists names, project, environment, where each key is used and the provider's rotate page, with steps per key (new key, update and redeploy, revoke, test the old key). Key values are never written; every user-entered text is escaped (plan 16-2).
+- "Used in" is filled in automatically: importing a `.env` (checkbox, on by default) and writing key files to a linked code folder add this device's name. A place you remove is not added back (plan 16-1).
 - Project-first structure: the first screen lists projects; the warnings view opens from a banner (plan 14).
 - Note-taking features removed to focus on the key ledger: new notes, daily note, templates, calendar and card views, tasks, review. Existing note items stay readable and editable in their project (plan 14-3).
 - Connect tab: link a project to a code folder, keep `.env.<env>.age` files up to date, `.vault.yml`, AI on/off, recent AI use (plan 15).

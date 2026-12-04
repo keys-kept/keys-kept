@@ -36,6 +36,10 @@
 - [x] 15-4a. 단일 명령 `keys-kept` (npm 패키지로 묶음, 깨끗한 폴더에 설치해 확인), Claude Code 플러그인(MCP + 스킬, `claude plugin validate` 통과), MCP 레지스트리용 `server.json`
 - [ ] 15-4b. 실제 배포: `pnpm publish`(npm 로그인 필요, 사람이 함), `mcp-publisher publish`(GitHub 로그인 필요, 사람이 함)
 - [ ] 15-4c. 파일 비밀번호를 OS 키체인에 (지금은 환경변수)
+- [x] 16-1. 쓰이는 곳 자동 기록: `.env` 넣기(이 기기 체크 칸, 기본 켬)와 코드 폴더 키 파일 쓰기가 이 기기 이름을 키의 "쓰이는 곳"에 더한다. 사용자가 지운 곳은 다시 적지 않는다 (`planEnvImport`·`addPlace`, `apps/web/src/app/autoPlace.ts`, E2E 1개 추가)
+- [x] 16-2. 사고 체크리스트를 Markdown으로 내려받기: 키 값 없이 이름·프로젝트·환경·쓰이는 곳·재발급 페이지, 키마다 새 키 → 갱신·재배포 → 폐기 → 옛 키 시험. 사용자 글자는 전부 이스케이프 (`secrets/checklist.ts`, core 테스트 14개, E2E 26개)
+- [ ] 16-3. README와 알릴 글을 사고 모드 중심으로 다시 쓰기
+- [ ] 16-4. 이 기기에 평문으로 남은 키 찾기 (`keys-kept scan`을 저장소 밖으로)
 
 ## 0단계 — 뼈대 (반나절)
 - [x] pnpm 모노레포: `packages/core`, `apps/web`, `supabase/`, `docs/`
