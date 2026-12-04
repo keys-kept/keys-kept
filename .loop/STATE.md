@@ -1,6 +1,6 @@
 목표: 계획 16-4. `keys-kept scan --home`이 홈 폴더의 `.env*` 파일과 셸 기록에서 금고의 실제 값을 찾아 `파일:줄 이름`만 알린다(값은 찍지도 내보내지도 않음).
 완료 기준: packages/env 테스트에서 가짜 홈(임시 폴더)에 심은 값이 `파일:줄 이름`으로 나오고 값은 출력에 없다. 기존 scan 테스트 통과. README·CHANGELOG·ROADMAP 16-4 갱신. `pnpm -r test`·lint·typecheck 통과.
-다음 단계: VERIFY
+다음 단계: EVAL
 작업 목록:
 - [x] SPEC에 16-4 한 줄(범위·한계·출력 형식) — 완료 기준: docs/SPEC.md에 `scan --home` 줄이 있고 "적은 곳만 본다"는 범위가 적혀 있다
 - [x] 찾을 파일 목록 함수 `homeScanTargets(home, { platform, appData, maxDepth=3 })` (flow.mjs) — 완료 기준: 가짜 홈에서 셸 기록(bash·zsh·fish·PowerShell 두 위치)·시작 파일(.bashrc·.zshrc·.profile·.bash_profile)·깊이 3 안의 `.env*`를 찾고, `.age`·node_modules·.git·AppData·심볼릭 링크·1MiB 넘는 .env는 뺀다

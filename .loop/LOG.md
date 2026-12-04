@@ -37,3 +37,4 @@
 2026-12-05 10:55 | BUILD | scan --home 출력에 본 파일 수와 범위·한계 두 줄. 테스트에 단언 추가(실패) → 구현 | env 34 통과 | VERIFY
 2026-12-05 11:05 | VERIFY | 범위 안내 줄 검증: test(core 182·web 32·env 34)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 11:15 | BUILD | 16-4 문서: env README(예시·범위·한계), README 영·한, keys-kept 도움말 주석, CHANGELOG keys-kept Unreleased, ROADMAP 16-4 체크. 금지 문구 검색 0건 | env 34 통과 | VERIFY
+2026-12-05 11:25 | VERIFY | 16-4 문서 검증: test(core 182·web 32·env 34)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략. 작업 목록 비었음 | 통과 | EVAL
