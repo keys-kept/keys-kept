@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 // vault-scan [--file .env.age] [파일…]
+// vault-scan --home : 홈의 셸 기록·셸 시작 파일·.env*에 금고의 값이 평문으로 남았는지 (계획 16-4). 출력은 `파일:줄 이름`뿐.
 // 커밋하려는 파일에 금고의 "실제 값"이 들어 있으면 이름과 위치를 알리고 1로 끝난다. 값은 찍지 않는다.
 // 파일을 주지 않으면 git에 올린(staged) 파일을 본다. .git/hooks/pre-commit 에서 부르면 커밋을 막는다.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, relative } from 'node:path';
 import { readEnv } from '../src/index.mjs';
-import { findLeaks, resolveEnvFile } from '../src/flow.mjs';
+import { findLeaks, homeScanTargets, resolveEnvFile } from '../src/flow.mjs';
 
-const argv = process.argv.slice(2);
+const all = process.argv.slice(2);
+const home = all.includes('--home');
+const argv = all.filter((a) => a !== '--home');
 const at = argv.indexOf('--file');
 const { file } = resolveEnvFile({ file: at >= 0 ? argv[at + 1] : undefined });
 const given = at < 0 ? argv : argv.filter((a, i) => i !== at && i !== at + 1);
@@ -15,7 +20,7 @@ const given = at < 0 ? argv : argv.filter((a, i) => i !== at && i !== at + 1);
 // 올린 내용은 작업 폴더의 파일이 아니라 `git show :경로`로 읽는다: 올린 뒤에 파일을 고쳤어도 커밋될 것을 본다.
 // `-z`로 받아야 한글 같은 파일 이름이 따옴표와 숫자로 바뀌지 않는다. 경로는 저장소 맨 위 기준이다.
 let staged = null;
-if (given.length === 0) {
+if (!home && given.length === 0) {
   try {
     staged = execFileSync('git', ['diff', '--cached', '--name-only', '-z', '--diff-filter=ACM'], { encoding: 'utf8' }).split('\0').filter(Boolean);
   } catch {
@@ -35,6 +40,32 @@ try {
 }
 
 let found = 0;
+if (home) {
+  const root = homedir();
+  const { files: targets, skipped } = await homeScanTargets(root);
+  let unreadable = skipped;
+  for (const { path } of targets) {
+    let text;
+    try {
+      text = readFileSync(path, 'utf8');
+    } catch {
+      unreadable++; // 홈에서는 못 읽는 파일이 흔하다: 멈추지 않고 센다
+      continue;
+    }
+    const shown = join('~', relative(root, path));
+    for (const leak of findLeaks(text, entries)) {
+      found++;
+      console.error(`${shown}:${leak.line}  ${leak.name}  (its value is on this line)`);
+    }
+  }
+  if (unreadable) console.error(`scan: skipped ${unreadable} file(s) or folder(s) that could not be read.`);
+  if (found) {
+    console.error(`
+scan: ${found} place(s) on this machine hold a value from the vault in plain text. Remove the line (and rotate the key if the machine may be compromised).`);
+    process.exit(1);
+  }
+  process.exit(0);
+}
 for (const f of files) {
   let text;
   try {

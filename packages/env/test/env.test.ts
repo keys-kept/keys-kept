@@ -440,3 +440,33 @@ describe('scan --home: 이 기기에서 볼 평문 파일 목록 (계획 16-4)',
     expect((await homeScanTargets(home, { platform: 'linux' })).files).toEqual([]);
   });
 });
+
+describe('scan --home: 금고의 값이 이 기기 평문 파일에 남았는지 (계획 16-4)', () => {
+  const runHome = (home: string) =>
+    spawnSync(process.execPath, [bin('vault-scan.mjs'), '--file', file, '--home'], {
+      encoding: 'utf8',
+      env: { ...process.env, VAULT_ENV_PASSPHRASE: PASS, HOME: home, USERPROFILE: home, APPDATA: join(home, 'AppData', 'Roaming'), XDG_DATA_HOME: '' },
+    });
+
+  it('셸 기록과 .env에 남은 값을 `파일:줄 이름`으로 알리고 1로 끝난다. 값은 어디에도 찍지 않는다', () => {
+    const home = mkdtempSync(join(tmpdir(), 'vault-home-'));
+    writeFileSync(join(home, '.bash_history'), `ls\nexport OPENAI_API_KEY=${SECRET}\n`);
+    mkdirSync(join(home, 'shop'));
+    writeFileSync(join(home, 'shop', '.env'), 'DATABASE_URL=postgres://u:p@host/db\n');
+    const r = runHome(home);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain(`${join('~', '.bash_history')}:2  OPENAI_API_KEY`);
+    expect(r.stderr).toContain(`${join('~', 'shop', '.env')}:1  DATABASE_URL`);
+    for (const out of [r.stdout, r.stderr]) {
+      expect(out).not.toContain(SECRET);
+      expect(out).not.toContain('postgres://u:p@host/db');
+    }
+  });
+
+  it('남은 값이 없으면 0', () => {
+    const home = mkdtempSync(join(tmpdir(), 'vault-home-'));
+    writeFileSync(join(home, '.bash_history'), 'ls\ngit status\n');
+    const r = runHome(home);
+    expect(r.status).toBe(0);
+  });
+});
