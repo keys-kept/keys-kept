@@ -8,3 +8,4 @@
 2026-12-05 01:50 | BUILD | 내려받기 버튼을 진행 줄 밖 .incident-actions 줄로 옮김 | 1280px·390px 스크린샷에서 '0 / 2'와 설명이 한 줄, 사고 모드 e2e·connect e2e 통과, 타입 검사 통과 | VERIFY
 2026-12-05 02:10 | VERIFY | 버튼 배치 수정 검증: 단위 테스트(core 182·web 32·env 30), 린트, 타입, web 빌드, 전체 e2e 26 | 전부 통과. 화면은 지난 BUILD의 1280·390px 스크린샷으로 확인 | BUILD (ROADMAP·CHANGELOG)
 2026-12-05 02:30 | BUILD | ROADMAP에 16-1·16-2 체크와 16-3·16-4 빈 칸(STRATEGY 문구에 맞춤), CHANGELOG 앱 Unreleased에 두 줄 | 문서만 바뀜, 코드 테스트 영향 없음 | EVAL (작업 목록 끝, 반복 8)
+2026-12-05 02:50 | EVAL | 16-1·16-2 목표 채점 → .loop/eval/2026-12-05.md | 12/14, 0점 없음, 감점은 단순성(숨은 opt-out 상태)과 SPEC에 16-2 없음 | PLAN
