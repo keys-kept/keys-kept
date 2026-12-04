@@ -62,3 +62,4 @@
 2026-12-05 15:15 | VERIFY | 문서 검증: test(core 182·web 32·env 36)·test:db 19·lint·typecheck·build 통과. 문서의 pnpm test:db가 package.json과 같음. 작업 목록 비었음 | 통과 | EVAL
 2026-12-05 15:25 | EVAL | Supabase RLS·put_item 테스트 목표 채점(.loop/eval/2026-12-05-supabase-rls.md). 진짜 Supabase 확인은 INBOX로 | 13/14, 목표 닫음 | PLAN
 2026-12-05 15:35 | PLAN | 후보 5개 채점, Supabase 함수 anon 실행 권한 점검·delete_my_account 테스트 선택(7점) | 선택 | RESEARCH
+2026-12-05 15:50 | RESEARCH | Supabase 함수 기본 권한: 공식 문서 2곳(KB 2026-11-04 수정)·PGlite 실험 모두 anon EXECUTE true, 함수별 revoke 뒤 false·authenticated 유지 확인. GitHub 비교는 API 한도로 확인 못 함 | 목표 유지, 작업 1을 2에 합침 | BUILD

@@ -89,3 +89,8 @@
 | E. 진짜 Supabase 적용 확인 | - | - | - | - | - | Docker가 안 떠서 사람 작업(INBOX) |
 
 고른 것: **A**(가장 높음). 권한(GRANT)을 좁히는 수정이라 인증·암호화 "방식"을 바꾸는 일이 아니다(절대 규칙 4와 무관, 0004와 같은 성격). 기존 마이그레이션은 고치지 않고 새 파일로 한다. 먼저 리서치에서 Supabase가 public 함수에 anon 실행 권한을 기본으로 주는지 공식 문서로 확인한다(아니면 목표를 버린다).
+
+## 2026-12-05 RESEARCH (함수 실행 권한, 근거 .loop/research/2026-12-05-function-grants.md)
+- Supabase 공식 문서 2곳과 직접 실행 모두 anon이 `put_item`·`delete_my_account`를 부를 수 있음을 확인 → 목표 유지.
+- 함수별 `revoke execute … from anon`(0005)으로 한다. 스키마 전체 `alter default privileges`는 앞으로 만들 함수의 기본까지 바꾸는 더 큰 변경이라 하지 않는다.
+- 작업 1(바탕 맞추기)은 이미 맞아서 작업 2에 합쳤다.
