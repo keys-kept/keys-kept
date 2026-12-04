@@ -1,11 +1,15 @@
-목표: 없음
-완료 기준: -
-다음 단계: PLAN
+목표: 계획 16-4. `keys-kept scan --home`이 홈 폴더의 `.env*` 파일과 셸 기록에서 금고의 실제 값을 찾아 `파일:줄 이름`만 알린다(값은 찍지도 내보내지도 않음).
+완료 기준: packages/env 테스트에서 가짜 홈(임시 폴더)에 심은 값이 `파일:줄 이름`으로 나오고 값은 출력에 없다. 기존 scan 테스트 통과. README·CHANGELOG·ROADMAP 16-4 갱신. `pnpm -r test`·lint·typecheck 통과.
+다음 단계: RESEARCH
 작업 목록:
-- (비어 있음. 후보는 .loop/eval/2026-12-05-readme.md의 "다음에 할 것")
+- [ ] SPEC에 16-4 한 줄(범위·한계·출력 형식) — 완료 기준: docs/SPEC.md에 `scan --home` 줄이 있고 "적은 곳만 본다"는 범위가 적혀 있다
+- [ ] 찾을 파일 목록 함수 `homeScanTargets(home, platform)` (flow.mjs) — 완료 기준: 테스트가 가짜 홈에서 셸 기록(bash·zsh·PowerShell)과 깊이 제한 안의 `.env*`를 찾고, `.age`·node_modules·.git·큰 파일은 뺀다
+- [ ] `scan --home` 연결 (vault-scan.mjs) — 완료 기준: 가짜 HOME으로 돌린 테스트가 `파일:줄 이름`을 찍고 1로 끝나며 값은 stdout·stderr 어디에도 없다. 깨끗하면 0. 못 읽은 파일은 건너뛴 수만 알린다
+- [ ] 출력 머리에 찾은 범위를 밝힘 — 완료 기준: 테스트가 "checked N files"와 범위 문구를 확인한다
+- [ ] 문서: packages/env/README, README(영·한) 한 줄, CHANGELOG(keys-kept Unreleased), ROADMAP 16-4 체크 — 완료 기준: `scan --home` 예시가 있고 "모든 키" 같은 문구가 없다
 반복 횟수(마지막 평가 이후): 0
 리서치 반복 횟수(이번 목표): 0
 연속 실패: 0
 같은 목표 재평가 횟수: 0
-알아 둘 것: CodeTour(.tours/)는 사람 승인 없이 쓰지 않는다. main 푸시·머지 금지. 저장소 설명·토픽·글 올리기는 사람이 한다(초안만).
-16-1·16-2(12/14), 16-3(13/14) 닫음. 문서 오류 수정은 docs/fix-release-status 브랜치에 따로 있다.
+알아 둘 것: CodeTour(.tours/)는 사람 승인 없이 쓰지 않는다. main 푸시·머지 금지. npm 배포는 사람이 한다(CHANGELOG는 Unreleased까지만).
+16-3까지 닫음. 문서 오류 수정은 docs/fix-release-status 브랜치에 따로 있다.
