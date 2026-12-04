@@ -29,3 +29,4 @@
 2026-12-05 09:20 | PLAN | 후보 4개 채점, 16-4(scan --home) 선택, 작업 5개로 쪼갬 | 9점 | RESEARCH
 2026-12-05 09:40 | RESEARCH | 16-4: 셸 기록 위치, 비슷한 도구 5개, 논문 2, HN 3, 홈 걷기 실험 | 깊이 3·링크 안 따라감·rc 파일 추가로 계획 수정 | BUILD
 2026-12-05 09:50 | BUILD | SPEC에 16-4(scan --home) 줄: 대상·한계·출력 형식 | 문서만, 테스트 해당 없음 | VERIFY
+2026-12-05 10:00 | VERIFY | 16-4 SPEC 줄 검증: test(core 182·web 32·env 30)·lint·typecheck·build 통과, 문서만이라 e2e 생략 | 통과 | BUILD
