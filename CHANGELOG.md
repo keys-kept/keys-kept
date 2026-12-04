@@ -25,7 +25,7 @@ Encryption core, sync (Drive, folder, Supabase Pro), age backups, key ledger (re
 ## keys-kept (npm)
 
 ### 0.1.1 (2026-11-26)
-- The repository moved to `jwn7/keys-kept`. Links and the Claude Code install command are updated: `/plugin install keys-kept@keys-kept` (the marketplace is now named `keys-kept`).
+- The repository was renamed to `keys-kept` (at release time `jwn7/keys-kept`; since 2026-11-28 it lives at https://github.com/keys-kept/keys-kept, and the links inside the published 0.1.1 still point at the old address, which GitHub redirects). Links and the Claude Code install command are updated: `/plugin install keys-kept@keys-kept` (the marketplace is now named `keys-kept`).
 
 ### 0.1.0 (2026-11-26)
 - First npm release. Single command `keys-kept run | mcp | check | scan | push`.

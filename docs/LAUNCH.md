@@ -1,8 +1,8 @@
 # 알릴 글 초안
 
 올리는 것은 사람이 한다(계정이 필요하고, 댓글에 답해야 한다). 올리기 전에 확인할 것:
-- [ ] `npm view keys-kept version`이 나온다 (npm 배포)
-- [ ] 웹 데모 링크가 열린다 (GitHub Pages)
+- [x] `npm view keys-kept version`이 나온다 (0.1.1, 2026-12-04 확인)
+- [x] 웹 데모 링크가 열린다 (https://keys-kept.github.io/keys-kept/, 2026-12-04 확인)
 - [x] 저장소 이름을 `keys-kept`로 바꿨다 (2026-11-26, 주소 반영함)
 - [ ] README 첫 화면의 데모 그림이 GitHub에서 움직인다
 
@@ -107,7 +107,7 @@ Claude Code나 Cursor가 "이 키를 넣어 주세요"라고 할 때마다 채�
 ```
 
 ### 공식 MCP 레지스트리
-`docs/RELEASING.md`의 6단계 (`mcp-publisher publish`). npm 배포 뒤에.
+`docs/RELEASING.md`의 6단계 (`mcp-publisher publish`). npm 배포는 끝났고 등록은 아직 안 했다.
 
 ---
 
