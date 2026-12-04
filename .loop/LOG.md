@@ -39,3 +39,4 @@
 2026-12-05 11:15 | BUILD | 16-4 문서: env README(예시·범위·한계), README 영·한, keys-kept 도움말 주석, CHANGELOG keys-kept Unreleased, ROADMAP 16-4 체크. 금지 문구 검색 0건 | env 34 통과 | VERIFY
 2026-12-05 11:25 | VERIFY | 16-4 문서 검증: test(core 182·web 32·env 34)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략. 작업 목록 비었음 | 통과 | EVAL
 2026-12-05 11:35 | EVAL | 16-4 목표 채점(.loop/eval/2026-12-05-scan-home.md) | 13/14, 문서 예시의 ~·경로 구분자에서 1점 깎임. 목표 닫음 | PLAN
+2026-12-05 11:45 | PLAN | 후보 5개 채점, '--file ~ 펼치기·출력 경로 통일' 선택(9점), 작업 3개 | 선택 | RESEARCH
