@@ -17,9 +17,11 @@ const SUPABASE_BASE = `
                     (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub'))::uuid $$;
   grant usage on schema auth to anon, authenticated;
   create publication supabase_realtime;
-  grant usage on schema public to anon, authenticated;
-  alter default privileges in schema public grant all on tables to anon, authenticated;
-  alter default privileges in schema public grant all on functions to anon, authenticated;
+  -- Supabase는 public의 새 표·함수에 anon·authenticated·service_role 권한을 기본으로 준다.
+  -- 그래서 함수에서 "revoke … from public"만으로는 anon이 막히지 않는다(근거 .loop/research/2026-12-05-function-grants.md).
+  grant usage on schema public to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+  alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
 `;
 
 export const A = '00000000-0000-0000-0000-00000000000a';
