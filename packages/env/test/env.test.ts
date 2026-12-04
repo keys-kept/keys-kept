@@ -475,3 +475,27 @@ describe('scan --home: 금고의 값이 이 기기 평문 파일에 남았는지
     expect(r.stderr).toContain('only values that are in the vault');
   });
 });
+
+const BS = String.fromCharCode(92); // 역슬래시
+describe('--file ~/…: 셸이 ~를 펼치지 않아도 연다 (PowerShell 5.1·cmd·MCP)', () => {
+  it('맨 앞 ~/ 와 ~(역슬래시) 를 홈으로 펼친다. 그 밖의 ~는 그대로', () => {
+    const home = join(tmpdir(), 'fake-home');
+    expect(resolveEnvFile({ file: '~/shop/.env.age', home }).file).toBe(join(home, 'shop', '.env.age'));
+    expect(resolveEnvFile({ file: ['~', 'shop', '.env.age'].join(BS), home }).file).toBe(join(home, 'shop', '.env.age'));
+    expect(resolveEnvFile({ file: '~', home }).file).toBe(home);
+    expect(resolveEnvFile({ file: '~bob/.env.age', home }).file).toBe('~bob/.env.age');
+    expect(resolveEnvFile({ file: 'a/~/.env.age', home }).file).toBe('a/~/.env.age');
+  });
+
+  it('VAULT_ENV_FILE에 적은 ~도 같다', () => {
+    const home = join(tmpdir(), 'fake-home');
+    const before = process.env.VAULT_ENV_FILE;
+    process.env.VAULT_ENV_FILE = '~/x.env.age';
+    try {
+      expect(resolveEnvFile({ home }).file).toBe(join(home, 'x.env.age'));
+    } finally {
+      if (before === undefined) delete process.env.VAULT_ENV_FILE;
+      else process.env.VAULT_ENV_FILE = before;
+    }
+  });
+});

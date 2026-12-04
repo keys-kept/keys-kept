@@ -2,6 +2,7 @@
 // 전부 순수 함수다. 파일을 읽고 git을 부르는 일은 bin 쪽이 한다.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { parseEnv } from './index.mjs';
 
@@ -88,12 +89,22 @@ export function currentBranch(cwd = process.cwd()) {
 }
 
 /**
+ * 맨 앞의 `~`, `~/…`, `~\…`를 홈 폴더로 펼친다. Windows PowerShell 5.1·cmd와 셸 없이 뜨는 MCP 서버는
+ * `~`를 그대로 넘기기 때문이다(근거 .loop/research/2026-12-05-tilde.md). `~이름`이나 중간의 `~`는 건드리지 않는다.
+ */
+export function expandHome(p, home = homedir()) {
+  if (p === '~') return home;
+  if (!/^~[\\/]/.test(p)) return p;
+  return join(home, ...p.slice(2).split(/[\\/]/));
+}
+
+/**
  * 어느 .env.age를 쓸지. 순서: 직접 준 파일 → VAULT_ENV_FILE → 브랜치에 맞는 `.env.<환경>.age` → `.env.age`.
  * 브랜치로 골랐으면 env에 그 환경 이름을 담아 돌려준다(무엇을 골랐는지 알려 주려고).
  */
-export function resolveEnvFile({ file, cwd = process.cwd(), branch } = {}) {
-  if (file) return { file, env: null };
-  if (process.env.VAULT_ENV_FILE) return { file: process.env.VAULT_ENV_FILE, env: null };
+export function resolveEnvFile({ file, cwd = process.cwd(), branch, home = homedir() } = {}) {
+  if (file) return { file: expandHome(file, home), env: null };
+  if (process.env.VAULT_ENV_FILE) return { file: expandHome(process.env.VAULT_ENV_FILE, home), env: null };
   const cfg = readVaultConfig(cwd);
   if (cfg) {
     const env = pickEnvForBranch(cfg, branch ?? currentBranch(cwd));
