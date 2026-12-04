@@ -54,3 +54,4 @@
 2026-12-05 13:55 | VERIFY | DB 테스트 바탕 검증: test(core 182·web 32·env 36)·test:db 2·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 14:05 | BUILD | RLS 테스트 supabase/tests/rls.test.mjs: 세 표마다 A·B·anon select·update·delete, 남의 이름으로 insert, user_id 옮기기. my_usage 결함은 todo 테스트로 실패 확인(0004에서 풂) | test:db 10 통과·todo 1 | VERIFY
 2026-12-05 14:15 | VERIFY | RLS 테스트 검증: test(core 182·web 32·env 36)·test:db 10(+todo 1)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
+2026-12-05 14:25 | BUILD | 0004_my_usage_invoker.sql: my_usage 뷰 security_invoker 켬. todo 테스트를 실제 테스트로 바꿔 실패 확인 후 구현 | test:db 11 통과 | VERIFY

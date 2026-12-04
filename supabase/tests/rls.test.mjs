@@ -62,7 +62,7 @@ test('B는 A의 항목을 A의 열쇠로 바꿔 달지 못한다(user_id를 자�
   assert.deepEqual(await as('authenticated', B, `update public.items set user_id = '${B}' where id = '${IA}' returning id`), []);
 });
 
-test('my_usage: 남의 항목 수는 B에게도 anon에게도 보이지 않는다', { todo: '0004에서 security_invoker로 고침' }, async () => {
+test('my_usage: 남의 항목 수는 B에게도 anon에게도 보이지 않는다', async () => {
   const { as, A, B } = await seeded();
   assert.deepEqual(await as('authenticated', A, 'select user_id from public.my_usage'), [{ user_id: A }]);
   assert.deepEqual(await as('authenticated', B, 'select user_id from public.my_usage'), [{ user_id: B }]);
