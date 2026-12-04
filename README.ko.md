@@ -1,8 +1,17 @@
 # Keys Kept
 
-**AI 코딩 도구가 API 키를 쓰되, 값은 보지 못하게.** 1인 개발자와 바이브코더를 위한 **키 장부**. API 키, 환경변수, 계정 정보를 메모장에 적어 두는 대신 기기에서 잠가 보관하고, 어디에 쓰이는지·언제 끝나는지·털리면 뭘 바꿔야 하는지를 같이 관리한다.
+**노트북에 악성코드가 들었거나, 키가 공개 저장소에 올라갔다. 어떤 키를 바꿔야 하고, 그 키는 또 어디에 쓰이고 있나?** Keys Kept는 1인 개발자와 바이브코더를 위한 암호화된 **키 장부**이고, 바로 그 순간을 위해 만들었다. 털린 기기·서비스·프로젝트를 고르면 바꿀 키, 키마다 쓰이는 곳, 서비스별 재발급 페이지 링크가 나온다.
 
-<p align="center"><img src="docs/assets/demo-claude-code.svg" alt="Claude Code가 Keys Kept의 키로 테스트를 돌린다. 키 이름만 보고, 빠진 키는 채팅이 아니라 앱에 넣는다." width="760"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/incident-ko-dark.png">
+    <img src="docs/assets/incident-ko-light.png" alt="사고 모드: 털린 기기로 MacBook을 고르자 거기 있던 키 3개가 프로젝트·환경·서비스·재발급 페이지 링크와 함께 나온다. 키 값은 보이지 않는다." width="600">
+  </picture>
+</p>
+
+기기를 뒤지지 않는다. 내가 적어 둔 곳과 앱이 대신 적어 준 곳(`.env`를 넣거나 코드 폴더에 키 파일을 쓰면 이 기기를 적는다)만 안다. 쓰이는 곳이 비어 있는 키는 건너뛰지 않고 "모름"으로 따로 보여 준다. 체크리스트는 키 값 없이 마크다운으로 내려받아 다른 기기에서 보며 처리할 수 있다.
+
+AI 코딩 도구는 같은 키를 값을 보지 않고 쓴다:
 
 ```sh
 # Claude Code: MCP 서버 + 스킬
@@ -15,17 +24,19 @@ npx keys-kept run -- npm run dev
 
 [English README](README.md) · [바뀐 점](CHANGELOG.md) · [보안](SECURITY.md)
 
-
+- 사고 모드: 털린 기기·서비스·프로젝트를 고르면 바꿀 키 체크리스트가 나온다. 키마다 새 키 → 쓰는 곳 모두 갱신하고 재배포 → 옛 키 폐기 → 옛 키로 실제 요청을 보내 거부되는지 확인.
+- 쓰이는 곳 자동 기록: `.env`를 넣거나 코드 폴더에 키 파일을 쓰면 키마다 이 기기를 적는다.
 - 키를 붙여 넣으면 어느 서비스의 무슨 키인지 알아보고, 브라우저에 공개되는 이름(`NEXT_PUBLIC_`, `VITE_`)에 비밀 키를 넣으면 경고한다.
 - 꺼내 쓰기: `Ctrl+K` → 이름 → Enter로 복사. `.env` 통째로 넣고 꺼내기.
 - 평문 `.env` 없이 실행: `npx keys-kept run -- npm run dev` (npm 패키지 `keys-kept`, 코드는 `packages/env`).
 - AI 코딩 도구에는 키 이름만 주고 값은 주지 않는다 (MCP 서버 `npx keys-kept mcp`. Claude Code는 `/plugin marketplace add keys-kept/keys-kept` → `/plugin install keys-kept@keys-kept`).
-- 사고 모드: 털린 기기나 프로젝트를 고르면 바꿔야 할 키 체크리스트가 나온다.
 - 환경 비교표: 키를 행, 환경을 열로 놓고 한 환경에만 빠진 값을 찾는다.
 - 개발 흐름 연결(`packages/env`): 깃 브랜치 → 환경, `.env.example` 대조(`vault-check`), 커밋 전 유출 검사(`vault-scan`), GitHub Actions로 올리기(`vault-push`).
 - 팀원에게 보내기: 받는 사람의 공개키로 잠근 파일(`docs/TEAM.md`).
 - 저장소: 내 Google Drive 또는 내가 고른 폴더.
 - 기기에서 암호화(Argon2id + XChaCha20-Poly1305), 회사 서버 없이 내 Google Drive에 암호문만, 백업은 표준 age 파일.
+
+<p align="center"><img src="docs/assets/demo-claude-code.svg" alt="Claude Code가 Keys Kept의 키로 테스트를 돌린다. 키 이름만 보고, 빠진 키는 채팅이 아니라 앱에 넣는다." width="760"></p>
 
 > **외부 보안 검토를 받지 않았다.** 잃거나 새도 다시 발급할 수 있는 키만 넣을 것. 한계는 `docs/SECURITY.md`.
 
