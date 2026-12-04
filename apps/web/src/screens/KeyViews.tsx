@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { strongEnough } from '../app/strength';
-import { compromisedBy, detectKey, envAgeFileName, envMatrix, formatEnv, generateSecret, isShareIdentity, isShareRecipient, newShareIdentity, openEnvWith, recipientFingerprint, recipientOf, sealEnvFor, envForProject, sealEnv, isSecret, maskValue, parseEnv, placesUsed, planEnvImport, publicNameWarning, secretIssues, type KeyDetection, type Note, type SecretInfo, type SecretIssue } from '@vault/core';
+import { checklistFileName, compromisedBy, incidentChecklist, detectKey, envAgeFileName, envMatrix, formatEnv, generateSecret, isShareIdentity, isShareRecipient, newShareIdentity, openEnvWith, recipientFingerprint, recipientOf, sealEnvFor, envForProject, sealEnv, isSecret, maskValue, parseEnv, placesUsed, planEnvImport, publicNameWarning, secretIssues, type KeyDetection, type Note, type SecretInfo, type SecretIssue } from '@vault/core';
 import { registerEditorFlush, useApp } from '../app/store';
 import { ui } from '../app/ui';
 import { ko } from '../i18n/ko';
@@ -420,6 +420,14 @@ export function IncidentView() {
   const doneCount = list.filter(isDone).length;
   const what = 'place' in incident.by ? incident.by.place : (incident.by.project ?? '');
   const toggle = (id: string) => setIncident({ ...incident, done: incident.done.includes(id) ? incident.done.filter((x) => x !== id) : [...incident.done, id] });
+  /** 화면과 같은 목록을 파일로 (계획 16-2). 값은 넣지 않는다. 잠그면 화면은 사라지고, 사고 중에는 다른 기기에서 볼 때가 많다 */
+  const downloadChecklist = () => {
+    const later = new Set(affected.filter((n) => !(n.id in incident.initial)).map((n) => n.id));
+    const date = dayKey(new Date());
+    const md = incidentChecklist(notes.filter((n) => !later.has(n.id)), incident.by, { date, text: I.file, done: (id) => list.some((n) => n.id === id && isDone(n)) });
+    downloadBytes(checklistFileName(date), new TextEncoder().encode(md), 'text/markdown;charset=utf-8');
+    ui.toast(I.downloaded);
+  };
 
   return (
     <div className="incident">
@@ -427,6 +435,7 @@ export function IncidentView() {
       <div className="incident-progress">
         <strong>{I.progress(doneCount, list.length)}</strong>
         <span className="muted">{list.length > 0 && doneCount === list.length ? I.allDone : I.progressLabel(what)}</span>
+        <button type="button" className="btn btn-sm incident-download" onClick={downloadChecklist}>{I.download}</button>
       </div>
       <div className="incident-bar" role="progressbar" aria-valuemin={0} aria-valuemax={list.length} aria-valuenow={doneCount}>
         <i style={{ width: `${list.length ? (doneCount / list.length) * 100 : 0}%` }} />

@@ -197,6 +197,18 @@ test('살펴볼 것과 사고 모드: 경고가 있는 키가 첫 화면에 오�
   await expect(page.locator('.incident')).toContainText('쓰이는 곳을 안 적은 키 2개');
   await expect(page.locator('.incident-row', { hasText: 'OPENAI_API_KEY' }).getByRole('link', { name: '재발급 페이지' })).toHaveAttribute('href', 'https://platform.openai.com/api-keys');
 
+  // 체크리스트 내려받기 (계획 16-2): 이름·재발급 페이지·모름 절은 있고 값은 없다
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '체크리스트 내려받기 (.md)' }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^incident-checklist-\d{4}-\d{2}-\d{2}\.md$/);
+  const { readFileSync } = await import('node:fs');
+  const md = readFileSync(await download.path(), 'utf8');
+  expect(md).toContain('# 맥북에서 바꿀 키');
+  expect(md).toContain('OPENAI\\_API\\_KEY');
+  expect(md).toContain('<https://platform.openai.com/api-keys>');
+  expect(md).toContain('- [ ] 옛 키로 실제 요청을 보내 거부되는지 확인');
+  expect(md).toContain('DATABASE\\_URL'); // 모름 절
+  for (const v of [OPENAI, SERVICE_ROLE, 'postgres://u:p@host/db']) expect(md).not.toContain(v);
+
   // 새 값으로 바꾸면 스스로 체크된다
   await page.locator('.incident-row', { hasText: 'OPENAI_API_KEY' }).locator('.incident-main').click();
   const value = page.getByLabel('값', { exact: true });

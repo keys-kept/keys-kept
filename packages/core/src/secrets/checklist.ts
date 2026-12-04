@@ -21,7 +21,7 @@ export type ChecklistText = {
   /** "이 파일은 어떤 서비스·프로젝트를 쓰는지 드러낸다" */
   sensitive: string;
   /** 키와 상관없이 할 일 (악용 흔적이 있으면 먼저 폐기, 제공자 로그 확인 등) */
-  common: string[];
+  common: readonly string[];
   newKey: string;
   update: (places: string) => string;
   updateUnknown: string;
