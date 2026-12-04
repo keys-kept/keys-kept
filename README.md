@@ -1,8 +1,17 @@
 # Keys Kept
 
-**Your AI coding tool can use your API keys without ever seeing them.** A key ledger for solo developers and vibe coders: keys, env vars, and accounts in one encrypted place, with where each key is used, when it expires, and what to rotate when something leaks.
+**Your laptop got malware, or a key showed up in a public repo. Which keys do you rotate, and where else are they used?** Keys Kept is an encrypted key ledger for solo developers and vibe coders, built for that moment: pick the device, service, or project that leaked, and get the keys to rotate, where each one is used, and a link to each provider's rotation page.
 
-<p align="center"><img src="docs/assets/demo-claude-code.svg" alt="Claude Code runs tests with keys from Keys Kept. It sees key names only; a missing key is added in the app, not pasted into the chat." width="760"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/incident-en-dark.png">
+    <img src="docs/assets/incident-en-light.png" alt="Incident mode: MacBook is picked as the leaked device, and the three keys that were on it are listed with project, environment, provider and a link to each provider's reissue page. No key values are shown." width="600">
+  </picture>
+</p>
+
+It does not scan your machine. It knows the places you recorded, plus the ones it records for you: importing a `.env` or writing key files to a linked code folder adds this device. Keys with no recorded place are listed separately as "unknown", not skipped. The checklist downloads as Markdown without any key values, so you can work through it on another device.
+
+Your AI coding tool can use the same keys without seeing them:
 
 ```sh
 # Claude Code: MCP server + skill
@@ -20,15 +29,17 @@ npx keys-kept run -- npm run dev
 ## Why another secrets tool
 Password managers and team secret managers answer "where do I store this safely". The gap is what happens after: your laptop catches malware, or a key lands in a public repo, and you have to work out which keys were on that machine and where else they live.
 
+- **Incident mode.** Pick the device, service, or project that leaked and get the list of keys to rotate. Each key gets the same four steps: new key, update every place it is used and redeploy, revoke the old one, then send a real request with the old key to confirm it is rejected.
+- **It keeps a ledger.** Each key records the project, environment, machines and services it is used in, and its expiry. This device is added for you when you import a `.env` or write key files to a code folder.
 - **It recognises keys.** Paste one and it tells you the provider, whether it is a live key, and whether it is safe to ship to a browser.
 - **It catches the common mistake.** A secret key under a browser-exposed name (`NEXT_PUBLIC_`, `VITE_`, …) is flagged before you deploy it.
-- **It keeps a ledger.** Each key records the project, environment, machines and services it is used in, and its expiry.
-- **Incident mode.** Pick the device, service, or project that leaked and get the list of keys to rotate, with a link to each provider's rotation page.
 - **Environment comparison.** Keys as rows, environments as columns. The value that exists in dev but not in prod is the one that takes production down.
 - **AI tools get names, not values.** An MCP server lets a coding assistant run commands with your keys injected. The values never enter the conversation, and output is redacted.
 - **No company server.** Ciphertext syncs to your own Google Drive or a folder you choose. If this project disappears, your data still opens.
 
 ## What it looks like in use
+<p align="center"><img src="docs/assets/demo-claude-code.svg" alt="Claude Code runs tests with keys from Keys Kept. It sees key names only; a missing key is added in the app, not pasted into the chat." width="760"></p>
+
 ```bash
 # Paste a .env into the app, then export it encrypted (a standard age file).
 # Run without a plaintext .env on disk:

@@ -15,3 +15,4 @@
 2026-12-05 07:10 | VERIFY | SPEC 16-2 줄 검증: 단위 테스트(core 182·web 32·env 30), 린트, 타입, web 빌드 | 전부 통과. e2e는 돌리지 않음: 마지막 전체 e2e(0a3b576) 뒤로 바뀐 것이 문서 3개(CHANGELOG·ROADMAP·SPEC)뿐 | BUILD (데모 그림)
 2026-12-05 07:20 | BUILD | README 그림 스크립트 apps/web/e2e/readme-shots.spec.ts(README_SHOTS=1일 때만) → docs/assets/incident-{en,ko}-{light,dark}.png 4장 | 4개 통과, 그림 안 글에 가짜 값 없음(단언), 기기 이름 MacBook 고정, 평소 e2e에서는 4개 건너뜀 | VERIFY
 2026-12-05 07:30 | VERIFY | README 그림 스크립트 검증: 단위(core 182·web 32·env 30), 린트, 타입, web 빌드, 전체 e2e | 전부 통과(e2e 26 통과, 그림 4개는 평소 건너뜀). 참고: tsc는 e2e/를 포함하지 않아 스펙 타입은 Playwright 실행으로만 확인됨. 그림 4장은 지난 BUILD에서 눈으로 확인 | BUILD (README.md 첫 화면)
+2026-12-05 07:40 | BUILD | README.md 첫 화면: 사고 상황 질문으로 시작, 사고 모드 그림(<picture> 라이트·다크), "스캔하지 않고 적어 둔 곳만 안다" 문단, MCP 설치는 첫 화면에 유지, Why 순서에서 사고 모드를 맨 위로, Claude Code 그림은 '쓰는 모습' 절로 | 금지 문구 0건, 로컬 링크·그림 14개 전부 존재 | VERIFY
