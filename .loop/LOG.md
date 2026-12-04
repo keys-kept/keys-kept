@@ -52,3 +52,4 @@
 2026-12-05 13:30 | RESEARCH | Docker 안 떠서 PGlite로 0001·0002 적용 실험. my_usage 뷰가 RLS를 건너뛰어 남의 항목 수가 보임(결함), security_invoker로 고쳐짐 확인. put_item은 계약대로 | 결함 1, 계획 바꿈 | BUILD
 2026-12-05 13:45 | BUILD | DB 테스트 바탕: 루트 개발 의존성 PGlite 0.6.1, supabase/tests/pglite.mjs(Supabase 흉내+마이그레이션 적용+as()), migrations.test.mjs, pnpm test:db. 테스트 먼저 실패 확인 후 구현 | test:db 2/2 통과 | VERIFY
 2026-12-05 13:55 | VERIFY | DB 테스트 바탕 검증: test(core 182·web 32·env 36)·test:db 2·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
+2026-12-05 14:05 | BUILD | RLS 테스트 supabase/tests/rls.test.mjs: 세 표마다 A·B·anon select·update·delete, 남의 이름으로 insert, user_id 옮기기. my_usage 결함은 todo 테스트로 실패 확인(0004에서 풂) | test:db 10 통과·todo 1 | VERIFY
