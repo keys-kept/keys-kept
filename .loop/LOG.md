@@ -21,3 +21,4 @@
 2026-12-05 08:10 | VERIFY | README.ko.md 검증: 단위(core 182·web 32·env 30), 린트, 타입, web 빌드, GitHub 브랜치 페이지 | 전부 통과. 라이트에서 incident-ko-light.png(1190px)·Claude Code 그림 로드, 다크 그림 주소 응답 확인. e2e 생략: 그 뒤 바뀐 것은 README.ko.md뿐 | BUILD (LAUNCH 초안)
 2026-12-05 08:20 | BUILD | docs/LAUNCH.md 초안을 사고 모드 중심으로: Show HN 제목·본문, r/ClaudeAI는 MCP 입구 유지+사고 모드 문단, r/selfhosted 제목·메가스레드 확인 항목, GeekNews 제목·본문, 원칙 줄 | 초안마다 '적어 둔 곳만 안다' 문장 있음, 금지 문구는 원칙 줄의 인용 1건뿐, Show HN 제목 76자. 올리기는 사람이 함(바뀐 것 없음) | VERIFY
 2026-12-05 08:30 | VERIFY | LAUNCH 초안 검증: 단위(core 182·web 32·env 30), 린트, 타입, web 빌드, 초안 속 링크 2개(웹 데모·저장소) | 전부 통과, 링크 둘 다 200. e2e 생략: 그 뒤 바뀐 것은 docs/LAUNCH.md뿐 | BUILD (ROADMAP 16-3·CHANGELOG)
+2026-12-05 08:40 | BUILD | ROADMAP 16-3 체크(무엇을 했는지 한 줄), CHANGELOG 앱 Unreleased에 README 한 줄, 루프 간격 1분(사람 요청) | 문서만 | VERIFY
