@@ -48,3 +48,4 @@
 2026-12-05 12:45 | BUILD | 문서: env README에 ~ 펼치기 한 줄, CHANGELOG keys-kept Unreleased에 한 줄. 기존 예시(--file ~/shop/.env.age, ~/경로:줄)는 이제 실제와 같아 그대로 둠 | 문서만 | VERIFY
 2026-12-05 12:55 | VERIFY | ~ 문서 검증: test(core 182·web 32·env 36)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략. 작업 목록 비었음 | 통과 | EVAL
 2026-12-05 13:05 | EVAL | ~ 펼치기 목표 채점(.loop/eval/2026-12-05-tilde.md) | 14/14, 목표 닫음 | PLAN
+2026-12-05 13:15 | PLAN | 후보 4개 채점, Supabase 로컬 적용·RLS 테스트 선택(6점), 15-4c는 절대 규칙 4 우려로 INBOX | 선택 | RESEARCH
