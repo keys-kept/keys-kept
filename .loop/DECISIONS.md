@@ -8,3 +8,8 @@
   (ledger.ts `planEnvImport`가 usedIn을 비워 둠, codeLink.ts `writeKeyFiles`가 장부를 안 고침)다.
 - 16-2(체크리스트 마크다운 내보내기)는 아직 리서치 전이라 정식 RESEARCH를 거친다.
 - 브랜치: 16-1이 있던 feat/auto-used-in(main과 같은 커밋)에서 loop/2026-12-04를 만들었다. feat/auto-used-in은 지우지 않는다(규칙 1).
+
+## 2026-12-05 00:10 · 리서치로 16-2 설계를 바꿈
+- 키마다 한 줄 → 하위 단계(새 키, 쓰는 곳 갱신·재배포, 옛 키 폐기, 옛 키로 실제 시험). 근거: 공식 가이드 4곳, 실패 사례(대시보드만 믿음, 재배포 누락).
+- 폐기 순서는 가이드마다 다르다(GitHub·OWASP 먼저 폐기 / Google·Vercel 새 키 먼저). 파일에는 "악용 흔적이 보이면 먼저 폐기, 아니면 새 키를 먼저 배포하고 폐기"로 둘 다 적는다.
+- 사용자 글자는 ASCII 구두점 전부 이스케이프. 직접 실험으로 CommonMark·GFM 모두 확인. 새 의존성 없음(실험용 패키지는 .loop/research/experiments에만, git에 넣지 않음).
