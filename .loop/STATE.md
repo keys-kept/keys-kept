@@ -1,6 +1,6 @@
 목표: Supabase 함수(`put_item`, `delete_my_account`)를 로그인한 사용자만 부를 수 있게 하고 `delete_my_account`가 자기 데이터만 지우는지 테스트한다.
 완료 기준: `pnpm test:db`에서 anon에게 두 함수의 EXECUTE 권한이 없고(`has_function_privilege`), authenticated는 있으며, A의 계정 삭제 뒤 A의 items·items_keys·devices는 0개, B의 것은 그대로. 기존 마이그레이션 파일은 그대로.
-다음 단계: VERIFY
+다음 단계: BUILD
 작업 목록:
 - [x] 실패하는 권한 테스트 `supabase/tests/functions.test.mjs`(바탕에 service_role 기본 권한과 출처 주석도) — 완료 기준: anon EXECUTE 없음 테스트가 지금 실패(todo로 기록)
 - [ ] `0005_*.sql`로 anon 실행 권한 회수 — 완료 기준: 권한 테스트 통과, authenticated는 그대로 부를 수 있음
