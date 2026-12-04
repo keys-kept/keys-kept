@@ -60,3 +60,4 @@
 2026-12-05 14:55 | VERIFY | put_item 테스트 검증: test(core 182·web 32·env 36)·test:db 19·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 15:05 | BUILD | 문서: ROADMAP 6단계 줄(test:db 통과·0004·진짜 Supabase와 0003은 미실행), CLAUDE.md 명령에 pnpm test:db, CHANGELOG App Unreleased에 my_usage 수정. ROADMAP 줄은 진짜 Supabase 확인 전이라 체크 안 함 | 문서만, test:db 19 | VERIFY
 2026-12-05 15:15 | VERIFY | 문서 검증: test(core 182·web 32·env 36)·test:db 19·lint·typecheck·build 통과. 문서의 pnpm test:db가 package.json과 같음. 작업 목록 비었음 | 통과 | EVAL
+2026-12-05 15:25 | EVAL | Supabase RLS·put_item 테스트 목표 채점(.loop/eval/2026-12-05-supabase-rls.md). 진짜 Supabase 확인은 INBOX로 | 13/14, 목표 닫음 | PLAN
