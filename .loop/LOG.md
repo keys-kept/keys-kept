@@ -43,3 +43,4 @@
 2026-12-05 11:55 | RESEARCH | ~ 펼치기: 셸 4종 직접 실행, PowerShell 문서·이슈, untildify·expand-tilde, dotenvx | 5.1·cmd는 안 펼침, 코드에서 세 줄로(의존성 없음), 계획 그대로 | BUILD
 2026-12-05 12:05 | BUILD | expandHome + resolveEnvFile(--file·VAULT_ENV_FILE)에서 ~ 펼치기. 실패 테스트 2개 → 구현 | env 36 통과 | VERIFY
 2026-12-05 12:15 | VERIFY | ~ 펼치기 검증: test(core 182·web 32·env 36)·lint·typecheck·build 통과. 실제 PowerShell 5.1에서 'scan --home --file ~/no-such/.env.age' → '<HOME>\no-such\.env.age'로 펼쳐 열려다 없음(정상). 화면 변경 없어 e2e 생략 | 통과 | BUILD
+2026-12-05 12:25 | BUILD | scan --home 출력 경로를 ~/a/b 로 통일(sep → /). 테스트 기대값을 고정 문자열로 바꿔 실패 → 구현 | env 36 통과 | VERIFY

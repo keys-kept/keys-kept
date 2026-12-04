@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, relative } from 'node:path';
+import { relative, sep } from 'node:path';
 import { readEnv } from '../src/index.mjs';
 import { findLeaks, homeScanTargets, resolveEnvFile } from '../src/flow.mjs';
 
@@ -54,7 +54,8 @@ if (home) {
       continue;
     }
     checked++;
-    const shown = join('~', relative(root, path));
+    // 사람이 읽고 복사하는 경로라 OS와 무관하게 / 로 찍는다(PowerShell·cmd·Node 모두 / 경로를 받는다)
+    const shown = ['~', ...relative(root, path).split(sep)].join('/');
     for (const leak of findLeaks(text, entries)) {
       found++;
       console.error(`${shown}:${leak.line}  ${leak.name}  (its value is on this line)`);

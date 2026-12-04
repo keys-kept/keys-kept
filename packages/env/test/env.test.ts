@@ -455,8 +455,8 @@ describe('scan --home: 금고의 값이 이 기기 평문 파일에 남았는지
     writeFileSync(join(home, 'shop', '.env'), 'DATABASE_URL=postgres://u:p@host/db\n');
     const r = runHome(home);
     expect(r.status).toBe(1);
-    expect(r.stderr).toContain(`${join('~', '.bash_history')}:2  OPENAI_API_KEY`);
-    expect(r.stderr).toContain(`${join('~', 'shop', '.env')}:1  DATABASE_URL`);
+    expect(r.stderr).toContain('~/.bash_history:2  OPENAI_API_KEY'); // OS와 무관하게 / 로 찍는다
+    expect(r.stderr).toContain('~/shop/.env:1  DATABASE_URL');
     for (const out of [r.stdout, r.stderr]) {
       expect(out).not.toContain(SECRET);
       expect(out).not.toContain('postgres://u:p@host/db');
