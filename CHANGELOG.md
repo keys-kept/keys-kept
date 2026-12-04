@@ -29,6 +29,7 @@ Encryption core, sync (Drive, folder, Supabase Pro), age backups, key ledger (re
 
 ### Unreleased
 - `keys-kept scan --home`: looks for vault values left in plain text on this machine: shell history (bash, zsh, fish, PowerShell), shell start files, and `.env*` up to 3 folders deep under your home folder. Prints `~/path:line NAME` only; values are never printed or sent anywhere. It finds only values that are in the vault, and says so in its output (plan 16-4).
+- A leading `~` in `--file` and `VAULT_ENV_FILE` is expanded to your home folder by `keys-kept` itself, so `--file ~/shop/.env.age` works in Windows PowerShell 5.1, cmd, and MCP configs that start without a shell. `scan --home` prints paths as `~/a/b` on every OS.
 
 ### 0.1.1 (2026-11-26)
 - The repository moved to `jwn7/keys-kept`. Links and the Claude Code install command are updated: `/plugin install keys-kept@keys-kept` (the marketplace is now named `keys-kept`).

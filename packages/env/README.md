@@ -85,7 +85,7 @@ AI가 "이 키를 넣어 주세요"라고 할 때 채팅에 붙여 넣지 않게
 
 ## 4. 깃 브랜치에 따라 환경 고르기
 프로젝트 폴더에 `.vault.yml`(위 예시)을 두면 `run`과 `mcp`가 지금 브랜치에 맞는 파일을 고른다. 예전 `.vault.json`(`{ "branches": {...} }`)도 계속 읽는다. `required`는 `check`가, `ai: false`는 `mcp`가 본다.
-`main`에서는 `.env.prod.age`, 그 밖의 브랜치에서는 `.env.dev.age`를 쓴다. 맞는 파일이 없으면 `.env.age`. `--file`을 주면 그것이 우선한다.
+`main`에서는 `.env.prod.age`, 그 밖의 브랜치에서는 `.env.dev.age`를 쓴다. 맞는 파일이 없으면 `.env.age`. `--file`을 주면 그것이 우선한다. `--file`과 `VAULT_ENV_FILE`의 맨 앞 `~`(`~/…`, `~…`)는 이 명령이 직접 홈 폴더로 펼친다: Windows PowerShell 5.1·cmd처럼 `~`를 펼치지 않는 셸, 셸 없이 뜨는 MCP 서버에서도 같은 경로가 열린다.
 
 ## 5. 실행 전에 빠진 변수 찾기
 ```
