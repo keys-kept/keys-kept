@@ -33,3 +33,4 @@
 2026-12-05 10:15 | BUILD | homeScanTargets(flow.mjs): 셸 기록·시작 파일·깊이 3 .env*, 링크·.age·큰 파일 제외. 실패 테스트 2개 → 구현 | env 32 통과 | VERIFY
 2026-12-05 10:25 | VERIFY | homeScanTargets 검증: test(core 182·web 32·env 32)·lint·typecheck·build 통과. 실제 홈에서 목록만 만들어 봄(기록 1, .env 12, 387ms, 내용은 안 읽음). 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 10:35 | BUILD | vault-scan --home 연결: 목록의 파일을 읽어 findLeaks, ~ 기준 경로로 `파일:줄 이름`, 못 읽은 것은 세기만. 실패 테스트 2개 → 구현 | env 34 통과 | VERIFY
+2026-12-05 10:45 | VERIFY | scan --home 검증: test(core 182·web 32·env 34)·lint·typecheck·build 통과, keys-kept scan --home 경유 실행 확인(키 파일 없으면 2). 화면 변경 없어 e2e 생략 | 통과 | BUILD
