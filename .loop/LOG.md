@@ -49,3 +49,4 @@
 2026-12-05 12:55 | VERIFY | ~ 문서 검증: test(core 182·web 32·env 36)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략. 작업 목록 비었음 | 통과 | EVAL
 2026-12-05 13:05 | EVAL | ~ 펼치기 목표 채점(.loop/eval/2026-12-05-tilde.md) | 14/14, 목표 닫음 | PLAN
 2026-12-05 13:15 | PLAN | 후보 4개 채점, Supabase 로컬 적용·RLS 테스트 선택(6점), 15-4c는 절대 규칙 4 우려로 INBOX | 선택 | RESEARCH
+2026-12-05 13:30 | RESEARCH | Docker 안 떠서 PGlite로 0001·0002 적용 실험. my_usage 뷰가 RLS를 건너뛰어 남의 항목 수가 보임(결함), security_invoker로 고쳐짐 확인. put_item은 계약대로 | 결함 1, 계획 바꿈 | BUILD

@@ -73,3 +73,8 @@
 | D. 연결 탭에 이 기기 이름 (INBOX) | - | - | - | - | - | 사람 답 기다림, 계획 밖 |
 
 고른 것: **A**(남은 것 중 가장 높음). 운영 DB가 아니라 이 기기의 로컬 컨테이너에만 적용한다(절대 규칙 3과 무관). 마이그레이션 파일은 고치지 않는 것이 원칙이고, 테스트가 결함을 찾으면 새 마이그레이션(0004)으로 고친다.
+
+## 2026-12-05 RESEARCH (Supabase RLS, 근거 .loop/research/2026-12-05-supabase-rls.md)
+- Docker 엔진이 이 기기에서 뜨지 않아 `supabase start`·`supabase test db`(pgTAP) 대신 **PGlite**(WASM Postgres, Apache-2.0)에서 Supabase 바탕을 흉내 내 테스트한다. 루트 **개발** 의존성으로만 넣는다(앱 런타임 의존성 아님, 규칙 8 해당 없음). 진짜 Supabase 확인은 사람 작업으로 남긴다.
+- 결함 확인: `public.my_usage` 뷰가 소유자 권한으로 돌아 RLS를 건너뛴다(B·anon이 A의 줄을 봄). 고침은 새 마이그레이션 `0004`에서 `security_invoker = on`(기존 파일은 그대로). 인증·암호화 방식 변경이 아니라 권한 결함 수정이다.
+- `put_item`의 같은 version 수락은 SyncBackend 계약대로라 결함이 아니다. 작업 목록의 "같은 version 거절"을 고쳤다.
