@@ -4,6 +4,7 @@
 //   keys-kept mcp                          AI 코딩 도구용 MCP 서버 (stdio)
 //   keys-kept check                        필요한 이름이 금고에 다 있는지
 //   keys-kept scan [파일...]               커밋할 파일에 금고의 값이 들었는지
+//   keys-kept scan --home                  이 기기의 셸 기록·.env에 금고의 값이 평문으로 남았는지
 //   keys-kept push github [...]            GitHub Actions 비밀값으로 올리기
 const COMMANDS = { run: 'vault-run.mjs', mcp: 'vault-mcp.mjs', check: 'vault-check.mjs', scan: 'vault-scan.mjs', push: 'vault-push.mjs' };
 const [cmd] = process.argv.splice(2, 1);

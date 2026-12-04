@@ -31,7 +31,7 @@ npx keys-kept run -- npm run dev
 - 평문 `.env` 없이 실행: `npx keys-kept run -- npm run dev` (npm 패키지 `keys-kept`, 코드는 `packages/env`).
 - AI 코딩 도구에는 키 이름만 주고 값은 주지 않는다 (MCP 서버 `npx keys-kept mcp`. Claude Code는 `/plugin marketplace add keys-kept/keys-kept` → `/plugin install keys-kept@keys-kept`).
 - 환경 비교표: 키를 행, 환경을 열로 놓고 한 환경에만 빠진 값을 찾는다.
-- 개발 흐름 연결(`packages/env`): 깃 브랜치 → 환경, `.env.example` 대조(`vault-check`), 커밋 전 유출 검사(`vault-scan`), GitHub Actions로 올리기(`vault-push`).
+- 개발 흐름 연결(`packages/env`): 깃 브랜치 → 환경, `.env.example` 대조(`vault-check`), 커밋 전 유출 검사(`vault-scan`), 이 기기의 셸 기록·`.env`에 금고의 값이 평문으로 남았는지(`scan --home`, 금고에 있는 값만 찾는다), GitHub Actions로 올리기(`vault-push`).
 - 팀원에게 보내기: 받는 사람의 공개키로 잠근 파일(`docs/TEAM.md`).
 - 저장소: 내 Google Drive 또는 내가 고른 폴더.
 - 기기에서 암호화(Argon2id + XChaCha20-Poly1305), 회사 서버 없이 내 Google Drive에 암호문만, 백업은 표준 age 파일.

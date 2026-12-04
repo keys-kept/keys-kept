@@ -8,6 +8,7 @@ The encrypted files come from the Keys Kept app ([keys-kept/keys-kept](https://g
 npx keys-kept run -- npm run dev          # decrypt into this command's environment only
 npx keys-kept check                       # every name in .vault.yml `required` / .env.example present?
 npx keys-kept scan                        # staged files contain a real key value? (pre-commit)
+npx keys-kept scan --home --file ~/shop/.env.age   # a vault value left in shell history or a .env on this machine?
 npx keys-kept push github --repo me/app   # copy keys into GitHub Actions secrets via your gh login
 npx keys-kept mcp                         # MCP server (stdio): list_keys, run_with_keys, request_key
 ```
@@ -99,6 +100,13 @@ npx keys-kept scan src/a.ts    # 파일을 직접 줄 수도 있다
 ```
 모양으로 추측하는 검사기와 달리 금고의 **실제 값**과 비교하므로, 어떤 서비스의 키든 잡는다. 값은 다시 찍지 않고 파일·줄·키 이름만 알린다. 8자 미만의 값은 보지 않는다.
 `.git/hooks/pre-commit`에서 부르면 커밋을 막는다(비밀번호는 `VAULT_ENV_PASSPHRASE`).
+
+**이 기기에 평문으로 남은 값 찾기** (사고가 났을 때, 또는 정리할 때):
+```
+npx keys-kept scan --home --file ~/shop/.env.age
+```
+홈의 셸 기록(bash·zsh·fish·PowerShell), 셸 시작 파일(`.bashrc`·`.zshrc`·`.profile`·`.bash_profile`), 홈 아래 3단계 폴더까지의 `.env*`를 본다(`.age`, `node_modules`·`.git`·`AppData` 같은 폴더, 심볼릭 링크, 1MiB 넘는 `.env`는 건너뜀). 출력은 `~/경로:줄  이름`뿐이고 값은 찍지 않으며 아무 데도 보내지 않는다. 찾으면 1, 없으면 0.
+**금고에 있는 값만 찾는다.** 금고에 없는 키, 이 범위 밖의 파일은 보지 않는다. 몇 개 파일을 봤는지 끝에 알려 준다.
 
 ## 7. GitHub Actions 비밀값으로 올리기
 ```

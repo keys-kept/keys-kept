@@ -51,6 +51,10 @@ npx keys-kept check            # .vault.yml `required` and .env.example
 # Block a commit that contains one of your actual key values:
 npx keys-kept scan
 
+# After a scare: is a vault value still in plain text in your shell history or a .env
+# under your home folder? Prints file:line NAME only. It checks only values in the vault.
+npx keys-kept scan --home --file ~/shop/.env.age
+
 # Push to GitHub Actions secrets through your own gh login:
 npx keys-kept push github --repo me/app --dry-run
 
