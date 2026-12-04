@@ -23,3 +23,4 @@
 2026-12-05 08:30 | VERIFY | LAUNCH 초안 검증: 단위(core 182·web 32·env 30), 린트, 타입, web 빌드, 초안 속 링크 2개(웹 데모·저장소) | 전부 통과, 링크 둘 다 200. e2e 생략: 그 뒤 바뀐 것은 docs/LAUNCH.md뿐 | BUILD (ROADMAP 16-3·CHANGELOG)
 2026-12-05 08:40 | BUILD | ROADMAP 16-3 체크(무엇을 했는지 한 줄), CHANGELOG 앱 Unreleased에 README 한 줄, 루프 간격 1분(사람 요청) | 문서만 | VERIFY
 2026-12-05 08:45 | VERIFY | ROADMAP·CHANGELOG 16-3 검증: 단위(core 182·web 32·env 30), 린트, 타입, web 빌드 | 전부 통과. e2e 생략: 바뀐 것은 문서 2개뿐 | BUILD (README.ko 상태 절)
+2026-12-05 08:55 | BUILD | README.ko.md '이 저장소의 상태': 낡은 숫자(core 136 등)와 '다국어 남음'을 지우고 ROADMAP 링크로, 남은 외부 작업에 외부 보안 검토 추가 | 문서만. 숫자 대신 링크를 고른 이유: 테스트 수는 커밋마다 바뀌어 다시 낡는다 | VERIFY
