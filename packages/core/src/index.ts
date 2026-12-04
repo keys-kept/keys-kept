@@ -30,6 +30,8 @@ export { parseEnv, formatEnv, isEnvName } from './secrets/envfile';
 export type { EnvEntry } from './secrets/envfile';
 export { isSecret, planEnvImport, envForProject, keysForEnv, addPlace, envMatrix, secretIssues, placesUsed, compromisedBy, maskValue } from './secrets/ledger';
 export type { SecretIssue, EnvMatrix, MatrixCell } from './secrets/ledger';
+export { escapeMarkdown, incidentChecklist, checklistFileName } from './secrets/checklist';
+export type { ChecklistText } from './secrets/checklist';
 export { newShareIdentity, recipientOf, recipientFingerprint, isShareRecipient, isShareIdentity, sealEnvFor, openEnvWith } from './secrets/share';
 export type { ShareIdentity } from './secrets/share';
 export { FolderBackend, MemoryFolderFs } from './sync/folder/FolderBackend';
