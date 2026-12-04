@@ -78,3 +78,14 @@
 - Docker 엔진이 이 기기에서 뜨지 않아 `supabase start`·`supabase test db`(pgTAP) 대신 **PGlite**(WASM Postgres, Apache-2.0)에서 Supabase 바탕을 흉내 내 테스트한다. 루트 **개발** 의존성으로만 넣는다(앱 런타임 의존성 아님, 규칙 8 해당 없음). 진짜 Supabase 확인은 사람 작업으로 남긴다.
 - 결함 확인: `public.my_usage` 뷰가 소유자 권한으로 돌아 RLS를 건너뛴다(B·anon이 A의 줄을 봄). 고침은 새 마이그레이션 `0004`에서 `security_invoker = on`(기존 파일은 그대로). 인증·암호화 방식 변경이 아니라 권한 결함 수정이다.
 - `put_item`의 같은 version 수락은 SyncBackend 계약대로라 결함이 아니다. 작업 목록의 "같은 version 거절"을 고쳤다.
+
+## 2026-12-05 PLAN — Supabase RLS 목표 다음
+| 후보 | 방향 | 보이는 효과 | 작음 | 자동 검증 | 되돌리기 | 합 |
+|---|---|---|---|---|---|---|
+| A. Supabase 함수 실행 권한 점검: `put_item`·`delete_my_account`를 anon이 부를 수 있는지 확인하고 막기(0005) + `delete_my_account` 테스트 (지난 평가 "다음에 할 것" 2) | 1 | 0 | 2 | 2 | 2 | **7** |
+| B. 11-2 WebDAV 백엔드 | 1 | 1 | 0 | 1 | 2 | 5 |
+| C. pg_cron 주간 백업 요청 | 0 | 0 | 0 | 1 | 1 | 2 |
+| D. 15-4c OS 키체인 / 12-2 팀 공유 2판 | - | - | - | - | - | 사람 답·승인 필요(INBOX, STRATEGY) |
+| E. 진짜 Supabase 적용 확인 | - | - | - | - | - | Docker가 안 떠서 사람 작업(INBOX) |
+
+고른 것: **A**(가장 높음). 권한(GRANT)을 좁히는 수정이라 인증·암호화 "방식"을 바꾸는 일이 아니다(절대 규칙 4와 무관, 0004와 같은 성격). 기존 마이그레이션은 고치지 않고 새 파일로 한다. 먼저 리서치에서 Supabase가 public 함수에 anon 실행 권한을 기본으로 주는지 공식 문서로 확인한다(아니면 목표를 버린다).
