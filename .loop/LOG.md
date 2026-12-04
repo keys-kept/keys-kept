@@ -46,3 +46,4 @@
 2026-12-05 12:25 | BUILD | scan --home 출력 경로를 ~/a/b 로 통일(sep → /). 테스트 기대값을 고정 문자열로 바꿔 실패 → 구현 | env 36 통과 | VERIFY
 2026-12-05 12:35 | VERIFY | 출력 경로 / 통일 검증: test(core 182·web 32·env 36)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 12:45 | BUILD | 문서: env README에 ~ 펼치기 한 줄, CHANGELOG keys-kept Unreleased에 한 줄. 기존 예시(--file ~/shop/.env.age, ~/경로:줄)는 이제 실제와 같아 그대로 둠 | 문서만 | VERIFY
+2026-12-05 12:55 | VERIFY | ~ 문서 검증: test(core 182·web 32·env 36)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략. 작업 목록 비었음 | 통과 | EVAL
