@@ -14,7 +14,7 @@ for (const fn of FUNCS) {
     assert.equal(await canRun(db, 'authenticated', fn), true);
   });
 
-  test(`${fn}: 로그인 안 한 사용자(anon)는 부를 수 없다`, { todo: '0005에서 anon 실행 권한 회수' }, async () => {
+  test(`${fn}: 로그인 안 한 사용자(anon)는 부를 수 없다`, async () => {
     const { db, as } = await freshDb();
     assert.equal(await canRun(db, 'anon', fn), false);
     await assert.rejects(as('anon', null, fn === FUNCS[0] ? `select ${fn.replace('(jsonb)', "('{}'::jsonb)")}` : `select ${fn}`), /permission denied/);

@@ -65,3 +65,4 @@
 2026-12-05 15:50 | RESEARCH | Supabase 함수 기본 권한: 공식 문서 2곳(KB 2026-11-04 수정)·PGlite 실험 모두 anon EXECUTE true, 함수별 revoke 뒤 false·authenticated 유지 확인. GitHub 비교는 API 한도로 확인 못 함 | 목표 유지, 작업 1을 2에 합침 | BUILD
 2026-12-05 16:00 | BUILD | 권한 테스트 functions.test.mjs: authenticated는 두 함수 실행 가능(통과), anon 불가는 todo로 실패 확인. 바탕에 service_role 기본 권한과 출처 주석(주석의 백틱이 템플릿 문자열을 끊어 한 번 전부 실패 → 따옴표로 고침) | test:db 21 통과·todo 2 | VERIFY
 2026-12-05 16:10 | VERIFY | 권한 테스트 검증: test(core 182·web 32·env 36)·test:db 21(+todo 2)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
+2026-12-05 16:20 | BUILD | 0005_functions_no_anon.sql: put_item·delete_my_account에서 anon 실행 권한 회수. todo 테스트를 실제로 바꿔 실패 확인 후 구현, authenticated는 그대로 | test:db 23 통과 | VERIFY
