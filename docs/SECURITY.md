@@ -31,6 +31,19 @@ node apps/web/scripts/csp-check.mjs
 배포 빌드에서 앱을 한 바퀴 돌려 정책 위반이 없는지 보고, 끼어든 스크립트인 척 `fetch`·이미지·바깥 스크립트·`eval`을 시도해 전부 막히는지 본다. CI의 e2e 작업에서도 돌린다.
 개발 서버(`pnpm dev`)에는 CSP가 없다(HMR이 인라인 스크립트를 쓴다).
 
+### WebDAV 화면 연결: CORS와 CSP (2026-12 설계, 구현 전)
+WebDAV 저장소(`WebDavFs`)는 core에 있지만 화면에는 아직 없다. 브라우저에서 사용자의 WebDAV 서버에 붙으려면 두 가지가 다 열려야 한다: 서버가 이 앱 주소에 CORS를 허용해야 하고(Nextcloud는 기본으로 허용하지 않는다, nextcloud/server#3131), 배포 빌드 CSP의 `connect-src`에 그 서버 주소가 있어야 한다.
+CSP는 `index.html`의 `<meta>`로 들어가고 **앱이 도는 중에 넓힐 수 없다**. Chrome 158에서 meta를 하나 더 넣어도, 내용을 바꿔도, 지워도 다른 주소로의 `fetch`는 계속 막혔다(`.loop/research/experiments/webdav-csp/meta.mjs`). 여러 정책은 모두 적용되어 좁아지기만 한다. 그래서 사용자가 고른 주소를 그때그때 허용하는 길은 없고, 아래 넷 중에서 고른다.
+
+| 안 | 어떻게 | 막는 것 | 여는 것 | 판단 |
+|---|---|---|---|---|
+| A. 빌드 때 주소 넣기 | `VITE_WEBDAV_ORIGINS`에 적은 주소를 `connect-src`에 더한다(Supabase 주소를 넣는 지금 방식과 같음) | 그 외의 모든 주소로의 전송 | 그 빌드가 적은 서버 주소뿐. 직접 빌드하는 사람만 쓸 수 있다 | 승인 뒤 (허용 목록을 늘리는 일) |
+| B. `connect-src https:`로 넓히기 | 아무 https 주소나 허용(KeeWeb의 `connect-src 'self' ws: https:`) | 거의 없음 | 끼어든 스크립트가 복호화된 키를 **아무 서버로나** 보낼 수 있다. 위 표의 공급망·스크립트 주입 대응 (6)을 버리는 것 | 하지 않음 |
+| C. 설치형(Tauri)에서만 | http 플러그인은 요청을 앱 바깥(Rust)에서 해 CORS를 받지 않는다. 허용 주소는 capabilities 파일에 정적으로 적고 기본은 아무 곳도 없다(Tauri 2 HTTP Client 문서, 2026-11-25) | 적은 주소 밖 | capabilities에 적은 주소. 사용자마다 다른 서버면 넓은 패턴이 필요해 B와 같은 걱정이 생긴다 | Tauri 앱이 생기면 다시 본다 |
+| D. 동기화 앱의 폴더를 고르기 | Nextcloud 같은 서버의 데스크톱 동기화 앱이 맞추는 폴더를 이미 있는 폴더 저장소(`FolderBackend`)로 고른다. Nextcloud도 컴퓨터 동기화에는 공식 클라이언트를 권한다 | 지금과 같음 (CSP 그대로) | 없음 | **지금 쓰는 안** (PC에서 바로 된다. 휴대폰 브라우저에는 폴더 고르기가 없다) |
+
+정리: 지금은 D로 안내하고 CSP는 바꾸지 않는다. A는 허용 목록을 늘리는 일이라 사람의 승인을 받은 뒤 만든다. 어느 안이든 서버의 CORS는 앱이 대신 열 수 없다(Nextcloud는 WebAppPassword 앱이나 앞단 프록시에서 연다). 근거: `.loop/research/2026-12-05-webdav-csp.md`.
+
 ## 키를 꺼내 쓸 때 (`packages/env`)
 - 평문 `.env`를 디스크에 두지 않는다: 앱이 표준 age 파일(`.env.age`)로 내보내고, `vault-run`이 풀어 실행하는 프로그램의 환경변수로만 넣는다.
 - AI 코딩 도구에는 값을 주지 않는다: MCP 서버의 도구는 이름 목록, 이름을 골라 실행, 없는 키 요청뿐이다. 실행 결과에 값이 찍히면 가린다.

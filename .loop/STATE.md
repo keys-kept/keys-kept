@@ -1,8 +1,8 @@
 목표: WebDAV를 화면에 연결하지 못하게 막는 두 가지(서버 CORS, 배포 빌드 CSP connect-src)를 어떻게 풀지 정해 문서에 적고, 보안 통제를 넓히는 부분은 INBOX로 승인을 묻는다.
 완료 기준: docs/SECURITY.md에 선택지 표(최소 3안: 빌드할 때 주소 넣기 / connect-src 넓히기 / Tauri에서만 등)와 안마다 막는 것·여는 공격 한 줄, 출처 주소. 고른 안이 SPEC §3.2.1과 ROADMAP 11-2 하위 줄에 한 줄로 같은 말로 적힘. INBOX에 "무엇을 왜, 준비해 둔 것" 항목. 코드·CSP 실제 값 변화 없음(git diff에 vite.config.ts 없음). pnpm -r test·test:db 통과(specNames·ROADMAP 검사 포함).
-다음 단계: BUILD
+다음 단계: VERIFY
 작업 목록:
-- [ ] SECURITY.md에 "WebDAV 화면 연결: CORS와 CSP" 절 — 4안(A 빌드 때 주소 / B https: 넓히기 / C Tauri만 / D 동기화 앱 폴더), 안마다 막는 것·여는 공격·출처, 실험 결과(meta CSP는 실행 중 못 넓힘) 한 줄, 고른 안 = 지금 D + A는 승인 뒤 — 완료 기준: 표의 모든 칸이 리서치 출처와 맞음, 코드 변화 없음
+- [x] SECURITY.md에 "WebDAV 화면 연결: CORS와 CSP" 절 — 4안(A 빌드 때 주소 / B https: 넓히기 / C Tauri만 / D 동기화 앱 폴더), 안마다 막는 것·여는 공격·출처, 실험 결과(meta CSP는 실행 중 못 넓힘) 한 줄, 고른 안 = 지금 D + A는 승인 뒤 — 완료 기준: 표의 모든 칸이 리서치 출처와 맞음, 코드 변화 없음 → "CSP가 실제로 막는지 확인하는 법" 뒤 ### 절(13줄), 4안 표, git diff는 SECURITY.md뿐, 가리킨 경로 4개 ls 확인, core 202 통과
 - [ ] SPEC §3.2.1 "왜 아직 연결 안 함" 줄과 ROADMAP 11-2 "WebDAV 화면 연결" 하위 줄에 고른 안 한 줄 — 완료 기준: 두 문서의 문장이 SECURITY.md의 고른 안과 같은 말, test:db(ROADMAP 검사) 통과
 - [ ] INBOX에 승인 요청 항목(무엇을 하려 하나, 왜, 준비해 둔 것 = 문서 위치, 승인 뒤 할 작업 목록) — 완료 기준: 날짜·내용·"답:" 칸이 있음
 반복 횟수(마지막 평가 이후): 0
