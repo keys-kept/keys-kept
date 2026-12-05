@@ -119,6 +119,14 @@ const korean = {
     stopped: '동기화 멈춤',
     stoppedWhy: { folder: '폴더 권한이 풀렸습니다.', drive: '로그인이 만료됐습니다.', error: '저장소에 닿지 못했습니다.' },
     safe: (n: number) => (n > 0 ? `변경 ${n}개는 이 기기에 안전하게 남아 있습니다.` : '변경은 이 기기에 안전하게 남아 있습니다.'),
+    // 크기 한도(SyncBackend.maxItemBytes)를 넘어 올리지 못한 항목. 재시도로는 풀리지 않으므로 그 항목을 열어 줄이게 한다
+    tooLargeShort: (n: number) => `너무 큰 항목 ${n}개`,
+    tooLargeWhy: (n: number, title: string | null) =>
+      title !== null && n === 1
+        ? `"${title}"이(가) 너무 커서 동기화하지 못했습니다(항목당 약 1.8MB까지).`
+        : `항목 ${n}개가 너무 커서 동기화하지 못했습니다(항목당 약 1.8MB까지).`,
+    tooLargeFix: '내용은 이 기기에 남아 있습니다. 내용을 줄이면 다음 동기화 때 올라갑니다.',
+    openToShorten: '열어서 줄이기',
   },
   main: {
     search: '찾아서 복사',

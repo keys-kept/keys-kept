@@ -123,6 +123,13 @@ export const en: Strings = {
     stopped: 'Sync paused',
     stoppedWhy: { folder: 'Folder access was revoked.', drive: 'Your sign-in expired.', error: 'Could not reach the storage.' },
     safe: (n: number) => (n > 0 ? `${count(n, 'change')} ${n === 1 ? 'is' : 'are'} safe on this device.` : 'Your changes are safe on this device.'),
+    tooLargeShort: (n: number) => `${count(n, 'item')} too large`,
+    tooLargeWhy: (n: number, title: string | null) =>
+      title !== null && n === 1
+        ? `"${title}" is too large to sync (about 1.8 MB per item).`
+        : `${count(n, 'item')} ${n === 1 ? 'is' : 'are'} too large to sync (about 1.8 MB per item).`,
+    tooLargeFix: 'The content is still on this device. Shorten it and it will upload on the next sync.',
+    openToShorten: 'Open to shorten',
   },
   main: {
     search: 'Find and copy',
