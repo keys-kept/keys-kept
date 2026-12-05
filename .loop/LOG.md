@@ -71,3 +71,4 @@
 2026-12-05 16:50 | VERIFY | delete_my_account 테스트 검증: test(core 182·web 32·env 36)·test:db 25·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 17:00 | BUILD | 문서: CHANGELOG App Unreleased에 0005, ROADMAP 6단계 줄·CLAUDE.md test:db 설명에 delete_my_account·권한 테스트, INBOX의 진짜 Supabase 확인 항목을 0005까지로. 파일 이름은 supabase/migrations와 같음 | 문서만 | VERIFY
 2026-12-05 17:10 | VERIFY | 문서 검증: test(core 182·web 32·env 36)·test:db 25·lint·typecheck·build 통과. 문서의 0005 파일 이름이 실제와 같음. 작업 목록 비었음 | 통과 | EVAL
+2026-12-05 17:20 | EVAL | Supabase 함수 실행 권한 목표 채점(.loop/eval/2026-12-05-function-grants.md) | 14/14, 목표 닫음 | PLAN
