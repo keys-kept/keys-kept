@@ -84,3 +84,4 @@
 2026-12-05 19:10 | VERIFY | 문서 맞춤 뒤 검증: test(core 182·web 32·env 36)·test:db 36·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략. 작업 목록 비어 있음 | 통과 | EVAL
 2026-12-05 19:20 | EVAL | storage 정책 목표 채점 14/14(.loop/eval/2026-12-05-storage-policy.md), 목표 닫음 | 목표 닫음 | PLAN
 2026-12-05 19:35 | PLAN | 후보 5개 채점, backup-mail 굳히기(받는 주소 본인만·파일 이름 검사) 8점으로 고름, 작업 4개 | 목표 정함 | RESEARCH
+2026-12-05 19:50 | RESEARCH | backup-mail: Resend·Supabase 공식 문서, 메일 HTML 주입 권고 2건, Node 24 .ts 실행 직접 확인. 첨부 한도가 Base64 기준이라 원본 30MB~40MB 파일이 거절되는 결함 추가 발견 | 계획 보강 | BUILD
