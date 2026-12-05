@@ -105,3 +105,7 @@
 | E. 진짜 Supabase 적용 확인 | - | - | - | - | - | Docker 필요, INBOX |
 
 고른 것: **A**(가장 높음). 테스트 바탕(`pglite.mjs`)만 넓히고 0003은 그대로 둔다. storage 스키마 흉내가 Supabase 정의와 맞는지 리서치에서 먼저 확인하고, 맞출 수 없으면 목표를 버리고 INBOX 항목으로만 둔다.
+
+## 2026-12-05 RESEARCH (storage 정책, 근거 .loop/research/2026-12-05-storage-policy.md)
+- supabase/storage 원본 마이그레이션(Apache-2.0)의 `foldername`·표 정의를 테스트 바탕에 최소로 흉내 낸다(출처 주석). 직접 실행에서 0003 정책은 기대대로 돌았다.
+- `A/../B/y.age`는 문자열 키라 A의 폴더로만 취급되고 B에게 보이지 않아 결함으로 보지 않는다. 작업 3(0006)은 테스트가 통과하면 "해당 없음"으로 닫는다.

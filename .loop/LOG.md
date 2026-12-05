@@ -73,3 +73,4 @@
 2026-12-05 17:10 | VERIFY | 문서 검증: test(core 182·web 32·env 36)·test:db 25·lint·typecheck·build 통과. 문서의 0005 파일 이름이 실제와 같음. 작업 목록 비었음 | 통과 | EVAL
 2026-12-05 17:20 | EVAL | Supabase 함수 실행 권한 목표 채점(.loop/eval/2026-12-05-function-grants.md) | 14/14, 목표 닫음 | PLAN
 2026-12-05 17:30 | PLAN | 후보 5개 채점, 0003 backups 버킷 정책 테스트 선택(6점) | 선택 | RESEARCH
+2026-12-05 17:45 | RESEARCH | storage: 원본 마이그레이션(supabase/storage, Apache-2.0)의 foldername·표 정의 확인, PGlite에 흉내 내 0003 적용. 경로 장난 6가지 직접 실행 모두 기대대로 | 결함 없음 예상 | BUILD
