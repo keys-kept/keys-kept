@@ -18,6 +18,6 @@
 
 ## 2026-12-05 · 진짜 Supabase에서 마이그레이션 확인
 - 하려던 것: `supabase start` → `supabase db reset`으로 0001~0005를 로컬 컨테이너에 적용하고 0003(backups 버킷 storage 정책)까지 확인.
-- 왜 멈췄나: 이 기기에서 Docker 엔진이 뜨지 않았다(금지 사항 아님, 환경 문제). 대신 PGlite로 0001·0002·0004의 RLS·`put_item`을 `pnpm test:db`로 테스트했고, 그 과정에서 `my_usage` 뷰가 남의 사용량을 보여 주던 결함을 0004로 고쳤다.
+- 왜 멈췄나: 이 기기에서 Docker 엔진이 뜨지 않았다(금지 사항 아님, 환경 문제). 대신 PGlite로 0001~0005를 `pnpm test:db`로 테스트했다(RLS·`put_item`·함수 권한·0003 storage 정책은 storage 스키마를 최소로 흉내 내서). 그 과정에서 `my_usage` 뷰 결함(0004)과 anon 함수 실행(0005)을 고쳤다. 진짜 Supabase에서 볼 것: 운영 storage 스키마에서 0003이 같게 도는지, Storage API가 `..` 들어간 이름을 어떻게 다루는지.
 - 준비해 둔 것: Docker Desktop을 켠 뒤 `npx -y supabase@3.5.0 start` → `npx supabase db reset`. 원격 프로젝트(`supabase link`·`db push`)에는 적용하지 않는다. 운영에 0004·0005를 적용하는 것은 사람이 한다.
 - 답:

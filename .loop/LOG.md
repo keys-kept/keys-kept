@@ -80,3 +80,4 @@
 2026-12-05 18:30 | VERIFY | storage 정책 테스트 검증: test(core 182·web 32·env 36)·test:db 36·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 18:40 | BUILD | 작업 3(0006) 해당 없음으로 닫음: 0003 그대로 storage 테스트 11개 통과, 폴더 조건 빼면 9개 실패. 남은 위험은 진짜 Supabase 확인(INBOX) | test:db 36 통과 | VERIFY
 2026-12-05 18:50 | VERIFY | 0006 해당 없음 닫은 뒤 검증: test(core 182·web 32·env 36)·test:db 36·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
+2026-12-05 19:00 | BUILD | 문서 맞춤: CLAUDE.md test:db 줄(0003 storage 정책 포함, 흉내 한계), ROADMAP 6단계 줄(0001~0005 전부 PGlite 테스트, 운영 storage 확인은 미실행), CHANGELOG, INBOX 진짜 Supabase 항목 | 작업 목록 끝 | VERIFY
