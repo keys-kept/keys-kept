@@ -97,3 +97,4 @@
 2026-12-05 21:50 | BUILD | item_size.test.mjs: 암호문 2MiB 통과, 2MiB+1(put_item·직접 insert)·nonce 23/25B·aad 1KiB 넘음 거절을 todo 4개로 기록(지금은 실패 확인) | test:db 48 통과·todo 4 | VERIFY
 2026-12-05 22:00 | VERIFY | 크기 테스트 검증: test(core 182·web 32·env 36)·test:db 48 통과·todo 4(0006 전 실패 기록)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 22:15 | BUILD | 0006_item_size.sql: items.ciphertext ≤ 2MiB, nonce = 24B, aad ≤ 1KiB. item_size 테스트 todo 지움, migrations 목록에 0006, 기존 테스트(put_item·rls·functions)의 1바이트 nonce를 24바이트로(rls의 items_keys 줄을 잘못 바꾼 것은 되돌림) | test:db 52 통과·todo 0 | VERIFY
+2026-12-05 22:25 | VERIFY | 0006 검증: test(core 182·web 32·env 36)·test:db 52 통과·todo 0·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
