@@ -120,3 +120,4 @@
 2026-12-05 10:22 | BUILD | supabase/tests/keys_devices_size.test.mjs: 앱 값·같은 id upsert·경계값 통과 4, 상한 넘으면 거절 4(todo, 0007 전이라 실패 확인) | test:db 56 통과·todo 4 | VERIFY
 2026-12-05 10:24 | VERIFY | 실패 테스트 커밋(f7f0a37) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 56 통과·todo 4, lint·typecheck·build 통과 | 통과 | BUILD(0007)
 2026-12-05 10:25 | BUILD | 0007_keys_devices_size.sql(키 바이트·kdf 텍스트 ≤1024, 기기 이름 ≤200자, platform ≤50자 check), 테스트 todo 지움, migrations 목록에 0007 | test:db 60 통과·todo 0 | VERIFY
+2026-12-05 10:27 | VERIFY | 0007(7863615) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 60 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, 문서 작업 남음)
