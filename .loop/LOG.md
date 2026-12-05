@@ -163,3 +163,4 @@
 2026-12-05 14:08 | VERIFY | ROADMAP 11-2(c08c687) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61(ROADMAP 검사 포함), lint·typecheck·build 모두 통과 | BUILD(DATA-MODEL)
 2026-12-05 14:09 | BUILD | DATA-MODEL 20줄에 WebDAV도 같은 파일 배치 한 문장 | names.mjs: WebDavFs 문서 4곳 모두 | VERIFY
 2026-12-05 14:14 | VERIFY | DATA-MODEL(18d8c42) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | EVAL(반복 5회, 날짜 메모 남음)
+2026-12-05 14:16 | EVAL | ROADMAP·DATA-MODEL WebDAV 목표 채점 | 13/14(목표 1, 나머지 2), 0점 없음 → 목표 닫음, 다음에 할 것 3개 | PLAN
