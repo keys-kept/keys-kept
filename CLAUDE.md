@@ -46,7 +46,7 @@ docs/              스펙 · 데이터 모델 · 아키텍처 · 로드맵
 - `node apps/web/scripts/shots.mjs <폴더> [light|dark]` (디자인 검토용 화면 캡처, 개발 서버 필요)
 - 웹 데모 빌드: `VITE_BASE=/<저장소>/ VITE_DEMO=1 pnpm --filter @vault/web build` (GitHub Pages는 `.github/workflows/pages.yml`이 한다)
 - 배포와 버전: `docs/RELEASING.md` (앱은 AGPL-3.0-only, `keys-kept`와 플러그인은 MIT)
-- `pnpm test:db` (Supabase 마이그레이션의 RLS·`put_item`·`delete_my_account`·함수 실행 권한, 0003 backups 버킷의 storage 정책 테스트. Docker 없이 PGlite로 돈다. storage 스키마는 최소 흉내라 운영 스키마와 다를 수 있음)
+- `pnpm test:db` (Supabase 마이그레이션의 RLS·`put_item`·`delete_my_account`·함수 실행 권한, 0003 backups 버킷의 storage 정책, `backup-mail` 함수의 요청 처리(가짜 Supabase·Resend) 테스트. Docker 없이 PGlite로 돈다. storage 스키마는 최소 흉내라 운영 스키마와 다를 수 있음)
 - `supabase start` / `supabase db reset` (Pro 모듈 작업 시)
 
 ## 작업 순서 (새 기능)

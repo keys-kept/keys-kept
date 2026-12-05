@@ -89,3 +89,4 @@
 2026-12-05 20:15 | VERIFY | check.ts 검증: test(core 182·web 32·env 36)·test:db 40·lint·typecheck·build 통과. supabase/functions는 저장소 lint·typecheck 밖이라 check.ts를 tsc --strict로 따로 검사해 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 20:30 | BUILD | backup-mail 요청 처리를 handler.ts(Deps 주입)로 떼고 index.ts는 진짜 Supabase·Resend만 연결. 받는 주소 본인만·파일 이름 검사·HTML 이스케이프·원본 30MB 넘으면 링크. 가짜 의존성 테스트 7개(모듈 없어 실패 확인 후 구현), 폼 to를 다시 믿게 바꾸면 1개 실패 확인 후 되돌림. handler.ts tsc --strict 통과 | test:db 47 통과 | VERIFY
 2026-12-05 20:40 | VERIFY | backup-mail handler 검증: test(core 182·web 32·env 36)·test:db 47·lint·typecheck·build 통과, handler.ts tsc --strict 통과. index.ts(Deno·npm: import)는 Deno가 없어 돌리지 못함. 화면 변경 없어 e2e 생략 | 통과 | BUILD
+2026-12-05 20:50 | BUILD | 문서 맞춤: SPEC §4(본인 메일만·파일 이름·원본 30MB) §5(받을 메일=계정 메일), ROADMAP 6단계 backup-mail 줄, CHANGELOG, CLAUDE.md test:db 줄 | 작업 목록 끝 | VERIFY
