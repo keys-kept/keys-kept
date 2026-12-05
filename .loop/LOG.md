@@ -109,3 +109,4 @@
 2026-12-06 00:05 | VERIFY | tooLarge 칸 검증: test(core 186·web 32·env 36)·test:db 52·lint·typecheck·build 통과. 화면 변경 없음(타입만 넓힘) | 통과 | BUILD
 2026-12-06 00:15 | BUILD | 문구: ko/en sync에 tooLargeShort·tooLargeWhy(n, title|null)·tooLargeFix·openToShorten. 한도는 '항목당 약 1.8MB'(평문 기준, 백엔드 이름은 안 씀). ko만 넣고 en 타입 검사 실패 확인 → en 추가 | typecheck·lint·web 32 통과 | VERIFY
 2026-12-06 00:25 | VERIFY | 문구 검증: test(core 186·web 32·env 36)·test:db 52·lint·typecheck·build 통과. 화면은 아직 새 문구를 안 씀(다음 작업) | 통과, 반복 5회 → 규칙대로 EVAL(남은 작업 3개라 지난번처럼 미루지 않음) | EVAL
+2026-12-06 00:35 | EVAL | 중간 평가 11/14, 목표 달성 0점(화면은 아직 '저장소에 닿지 못했습니다·재시도'). 남은 작업 3개(뱃지·화면 확인·문서) 그대로, 재평가 1회째 | 계속 | BUILD
