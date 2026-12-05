@@ -102,6 +102,7 @@ items_keys(id uuid pk, user_id uuid, wrapped_key bytea, wrapped_key_recovery byt
 devices(id uuid pk, user_id uuid, name text, platform text, last_sync_at timestamptz)
 ```
 - 크기 상한(0006): `items.ciphertext` ≤ 2MiB, `nonce` = 24B, `aad` ≤ 1KiB (check 제약).
+- 크기 상한(0007): `items_keys`의 `wrapped_key`·`wrapped_key_recovery` ≤ 1024바이트, `kdf`·`kdf_recovery`(텍스트로) ≤ 1024바이트, `devices.name` ≤ 200자, `platform` ≤ 50자 (check 제약). 앱이 쓰는 값은 감싼 키 72바이트(nonce 24 + 키 32 + 태그 16)·kdf 약 81~88자라 평소엔 닿지 않는다. 사용자당 행 수는 걸지 않는다.
 - RLS: 세 테이블 모두 `user_id = auth.uid()` (select/insert/update/delete).
 - 증분: `select * from items where updated_at > $lastSyncAt order by updated_at`.
 - Realtime: `items` 테이블 `postgres_changes` 구독, `user_id=eq.<uid>` 필터.
