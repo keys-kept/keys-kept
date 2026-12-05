@@ -120,7 +120,7 @@
 
 ## 6단계 — Pro (이후)
 - [x] `sync/supabase/SupabaseBackend.ts` + Realtime (가짜 클라이언트 테스트; 실제 supabase-js 연결은 Pro UI에서)
-- [ ] `supabase/migrations/0001_init.sql` 적용, RLS 테스트 — `0002_put_item.sql`(원자적 version 비교), `0003_backups_bucket.sql` 추가. 0001·0002·0004는 `pnpm test:db`(PGlite에 Supabase 바탕을 흉내 냄)로 RLS·`put_item` 테스트 통과. `0004_my_usage_invoker.sql`이 `my_usage` 뷰가 RLS를 건너뛰던 결함을 고침. 진짜 Supabase(`supabase start`)에서의 적용과 0003(storage 정책) 확인은 미실행
+- [ ] `supabase/migrations/0001_init.sql` 적용, RLS 테스트 — `0002_put_item.sql`(원자적 version 비교), `0003_backups_bucket.sql` 추가. 0001·0002·0004·0005는 `pnpm test:db`(PGlite에 Supabase 바탕을 흉내 냄)로 RLS·`put_item`·`delete_my_account`·함수 실행 권한 테스트 통과. `0004_my_usage_invoker.sql`이 `my_usage` 뷰가 RLS를 건너뛰던 결함을, `0005_functions_no_anon.sql`이 로그인 안 한 사용자(anon)도 두 함수를 부를 수 있던 것을 고침. 진짜 Supabase(`supabase start`)에서의 적용과 0003(storage 정책) 확인은 미실행
 - [x] Edge Function `backup-mail` (Resend, 40MB 체크, Storage 링크 대체) — 코드만, 배포·실발송 미검증
 - [ ] pg_cron 주간 트리거 → 클라이언트에 "백업 요청" 푸시 (서버는 age 파일을 만들 수 없으므로 클라이언트가 생성)
 - [ ] Play 결제 구독, 첨부파일(Storage 청크 암호화) — 앱의 Pro 전환(Supabase Google 로그인 → 백엔드 교체 → Realtime)은 구현됨, 결제는 미구현
