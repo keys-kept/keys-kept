@@ -108,6 +108,7 @@
 - 상태 표시: `N분 전 동기화됨` / `오프라인, 변경 N개 대기` / `충돌 사본 N개` / `동기화 오류 (재시도)`.
 
 ### 3.2 Google Drive (기본, 무료)
+- 구현: `DriveBackend` (`packages/core/src/sync/drive/`).
 - 스코프: `https://www.googleapis.com/auth/drive.file` (non-sensitive). 사용자가 고른 폴더(기본 "Vault") 안에만 접근.
 - 파일 구조: `Vault/vault.json`(메타: 버전, itemsKeys) + `Vault/notes/<id>.enc`(메모 암호문 1개 = 파일 1개).
 - 변경 감지: 앱 포커스 시 + 30초 폴링으로 `files.list(modifiedTime > lastSyncAt)`. Drive Changes API는 v1.5.
@@ -122,6 +123,7 @@
 - WebDAV는 아직 화면에 연결하지 않았다: 브라우저에서 쓰려면 서버가 CORS를 허용해야 하고(Nextcloud 기본은 허용 안 함), 배포 빌드의 CSP `connect-src`(`apps/web/vite.config.ts`)에 그 주소가 있어야 한다.
 
 ### 3.3 Supabase (Pro, 유료)
+- 구현: `SupabaseBackend` (`packages/core/src/sync/supabase/`).
 - 테이블 `items`, `items_keys`, `devices` + RLS `user_id = auth.uid()`. 스키마는 `docs/DATA-MODEL.md`, SQL은 `supabase/migrations/`.
 - Realtime 구독으로 즉시 반영. 첨부파일은 Storage 버킷(암호화 청크). 주간 자동 메일 백업(Edge Function + Resend).
 - Google 로그인을 Supabase Auth의 Google provider로 그대로 쓴다 (계정 하나).
