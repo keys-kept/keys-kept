@@ -53,8 +53,12 @@ type KeyRow = {
 };
 
 /** Supabase 백엔드 (Pro). RLS가 `user_id = auth.uid()`를 지키고, 서버는 암호문만 본다. */
+/** 서버가 받는 암호문 최대 크기. supabase/migrations/0006_item_size.sql의 items_ciphertext_size와 같아야 한다. */
+export const MAX_ITEM_CIPHERTEXT = 2 * 1024 * 1024;
+
 export class SupabaseBackend implements SyncBackend {
   readonly kind = 'supabase' as const;
+  readonly maxItemBytes = MAX_ITEM_CIPHERTEXT;
   private userId: string | null = null;
 
   constructor(private readonly client: SupabaseLike) {}

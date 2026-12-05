@@ -1,7 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { ready } from '../../crypto/sodium';
-import { b64ToHex, hexToB64, SupabaseBackend, type SupabaseChannel, type SupabaseLike, type SupabaseQuery } from './SupabaseBackend';
-import { ConflictError } from '../SyncBackend';
+import { readFileSync } from 'node:fs';
+import { b64ToHex, hexToB64, MAX_ITEM_CIPHERTEXT, SupabaseBackend, type SupabaseChannel, type SupabaseLike, type SupabaseQuery } from './SupabaseBackend';
+import { ConflictError, base64Bytes } from '../SyncBackend';
 import type { EncryptedItem, ItemsKeyRecord } from '../../model/types';
 
 beforeAll(ready);
@@ -134,5 +135,16 @@ describe('SupabaseBackend', () => {
     await backend.purgeAll();
     expect(await backend.list(null)).toEqual([]);
     expect(await backend.getKeys()).toEqual([]);
+  });
+});
+
+describe('항목 크기 상한', () => {
+  it('앱의 MAX_ITEM_CIPHERTEXT는 서버 마이그레이션 0006의 상한과 같다', () => {
+    const sql = readFileSync(new URL('../../../../../supabase/migrations/0006_item_size.sql', import.meta.url), 'utf8');
+    expect(sql).toContain(`octet_length(ciphertext) <= ${MAX_ITEM_CIPHERTEXT})`);
+    expect(new SupabaseBackend({} as SupabaseLike).maxItemBytes).toBe(MAX_ITEM_CIPHERTEXT);
+  });
+  it('base64Bytes는 풀었을 때의 바이트 수를 센다', () => {
+    for (const n of [0, 1, 2, 3, 4, 5, 255, 256]) expect(base64Bytes(Buffer.alloc(n).toString('base64'))).toBe(n);
   });
 });

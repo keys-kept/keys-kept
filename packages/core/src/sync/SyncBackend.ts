@@ -9,6 +9,12 @@ export interface SyncBackend {
   /** 백엔드 식별자. 상태 뱃지와 설정 화면에서 표시 */
   readonly kind: 'memory' | 'drive' | 'supabase' | 'folder';
 
+  /**
+   * 선택: 이 백엔드가 받는 항목 하나의 암호문 최대 바이트(base64를 푼 길이). 없으면 한도 없음.
+   * SyncEngine이 올리기 전에 확인해, 넘는 항목은 outbox에 남기고 다른 항목은 계속 올린다.
+   */
+  readonly maxItemBytes?: number;
+
   /** 연결 상태 확인 (토큰 유효성 등). 실패 시 throw */
   ping(): Promise<void>;
 
@@ -50,4 +56,10 @@ export class OfflineError extends Error {
     super('offline');
     this.name = 'OfflineError';
   }
+}
+
+/** base64 문자열을 풀면 몇 바이트인가 (풀지 않고 길이로만 계산). */
+export function base64Bytes(b64: string): number {
+  const pad = b64.endsWith('==') ? 2 : b64.endsWith('=') ? 1 : 0;
+  return Math.floor((b64.length * 3) / 4) - pad;
 }

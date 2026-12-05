@@ -1,4 +1,4 @@
-import { ConflictError, OfflineError, type SyncBackend } from './SyncBackend';
+import { ConflictError, OfflineError, base64Bytes, type SyncBackend } from './SyncBackend';
 import type { LocalStore } from '../store/LocalStore';
 import type { EncryptedItem, SyncStatus } from '../model/types';
 
@@ -11,6 +11,8 @@ export type SyncResult = {
   /** 서버가 이 기기보다 옛 버전을 갖고 있어서, 이 기기의 최신본으로 다시 올린 항목 수 */
   rollbacks: number;
   changedIds: string[];
+  /** 백엔드 상한(maxItemBytes)을 넘어 올리지 않은 항목. outbox에 남아 있다 */
+  tooLarge: string[];
 };
 
 /** 평소에는 지난 동기화 이후 바뀐 것만 받는다. 이 간격마다 한 번은 전체를 다시 훑는다. */
@@ -78,7 +80,7 @@ export class SyncEngine {
   }
 
   private async run(forceFull: boolean): Promise<SyncResult> {
-    const result: SyncResult = { pulled: 0, pushed: 0, conflicts: 0, rollbacks: 0, changedIds: [] };
+    const result: SyncResult = { pulled: 0, pushed: 0, conflicts: 0, rollbacks: 0, changedIds: [], tooLarge: [] };
     const changed = new Set<string>();
     const rolledBack: string[] = [];
     if (!this.isOnline()) {
@@ -111,7 +113,8 @@ export class SyncEngine {
     if (changed.size) this.emit({ type: 'changed', ids: result.changedIds });
     if (rolledBack.length) this.emit({ type: 'rollback', ids: rolledBack });
     const pending = (await this.store.outbox()).length;
-    if (pending > 0) this.setStatus({ state: 'offline', pending });
+    if (result.tooLarge.length) this.setStatus({ state: 'error', message: `item too large: ${result.tooLarge.join(', ')}` });
+    else if (pending > 0) this.setStatus({ state: 'offline', pending });
     else if (result.conflicts > 0) this.setStatus({ state: 'conflict', count: result.conflicts });
     else this.setStatus({ state: 'synced', at: new Date().toISOString() });
     return result;
@@ -174,6 +177,12 @@ export class SyncEngine {
       const local = await this.store.getBlob(entry.id);
       if (!local) {
         await this.store.dequeue(entry.id);
+        continue;
+      }
+      // 백엔드가 받지 않을 크기면 보내지 않는다. 지우지 않고 outbox에 남겨 두고 다음 항목으로(하나가 전체를 막지 않게).
+      const max = this.backend.maxItemBytes;
+      if (max !== undefined && base64Bytes(local.ciphertext) > max) {
+        result.tooLarge.push(entry.id);
         continue;
       }
       try {

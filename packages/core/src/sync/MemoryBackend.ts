@@ -1,4 +1,4 @@
-import { ConflictError, OfflineError, type SyncBackend } from './SyncBackend';
+import { ConflictError, OfflineError, base64Bytes, type SyncBackend } from './SyncBackend';
 import type { EncryptedItem, ItemsKeyRecord } from '../model/types';
 
 /**
@@ -7,6 +7,8 @@ import type { EncryptedItem, ItemsKeyRecord } from '../model/types';
  */
 export class MemoryBackend implements SyncBackend {
   readonly kind = 'memory' as const;
+  /** 테스트용 항목 크기 상한(SupabaseBackend의 서버 제약 흉내). 넘으면 put이 거절한다 */
+  maxItemBytes?: number;
   /** true면 모든 호출이 OfflineError */
   offline = false;
   /** 테스트 검증용: list(since) 호출 인자 기록 */
@@ -37,6 +39,7 @@ export class MemoryBackend implements SyncBackend {
 
   async put(item: EncryptedItem): Promise<void> {
     this.guard();
+    if (this.maxItemBytes !== undefined && base64Bytes(item.ciphertext) > this.maxItemBytes) throw new Error('item too large');
     const remote = this.items.get(item.id);
     if (remote && remote.version > item.version) throw new ConflictError(clone(remote));
     this.items.set(item.id, clone(item));

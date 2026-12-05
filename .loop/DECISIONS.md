@@ -145,3 +145,4 @@
 ## 2026-12-05 RESEARCH (항목 크기, 근거 .loop/research/2026-12-05-item-size.md)
 - 상한은 암호문 2MiB: Bitwarden 10,000자 한도가 가져오기·키 쌍 보관을 깨 불만이 이어진 사례를 보고 넉넉하게. 큰 파일은 첨부(Storage) 몫.
 - 계획 보강: 서버만 막으면 큰 항목 하나가 SyncEngine outbox를 계속 막으므로, core에서 미리 알아보고 그 항목만 남긴 채 다음 항목을 올리게 한다(작업 4). nonce·aad에도 상한.
+- 2026-12-05 BUILD: 크기 한도는 모든 백엔드가 아니라 `SyncBackend.maxItemBytes`(선택)로 둔다. 이유: 2MiB는 Supabase 서버 제약(0006)이고 Drive·폴더에는 그런 한도가 없어, 한도를 전체에 걸면 Drive 사용자의 큰 메모가 이유 없이 동기화되지 않는다. UI는 여전히 어느 백엔드인지 모른다(절대 규칙 4).

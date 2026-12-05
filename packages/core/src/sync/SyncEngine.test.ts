@@ -293,6 +293,26 @@ describe('SyncEngine — 단위', () => {
     expect(engine.status).toEqual({ state: 'error', message: 'boom' });
   });
 
+  it('백엔드 상한(maxItemBytes)을 넘는 항목은 올리지 않고 outbox에 남기며, 뒤 항목은 계속 올린다', async () => {
+    const backend = new MemoryBackend();
+    backend.maxItemBytes = 6;
+    const puts: string[] = [];
+    const put = backend.put.bind(backend);
+    backend.put = async (i) => { puts.push(i.id); return put(i); };
+    // base64 'AAAAAAAAAA==' = 7바이트(상한 초과), 'AAAAAAAA' = 6바이트(상한 안)
+    await store.putBlob({ ...blob('big', 1, '2026-01-03T00:00:00.000Z', 'me'), ciphertext: 'AAAAAAAAAA==' });
+    await store.putBlob({ ...blob('ok', 1, '2026-01-03T00:00:00.000Z', 'me'), ciphertext: 'AAAAAAAA' });
+    await store.enqueue('big', 'put');
+    await store.enqueue('ok', 'put');
+    const engine = new SyncEngine({ store, backend, deviceId: 'me' });
+    const r = await engine.sync();
+    expect(puts).toEqual(['ok']); // 큰 항목은 서버까지 가지 않는다
+    expect(r.pushed).toBe(1);
+    expect(r.tooLarge).toEqual(['big']);
+    expect((await store.outbox()).map((e) => e.id)).toEqual(['big']); // 조용히 버리지 않는다
+    expect(engine.status).toEqual({ state: 'error', message: 'item too large: big' });
+  });
+
   it('인증 만료(AuthError) → status auth, 대기 중인 변경은 outbox에 남는다', async () => {
     const backend = new MemoryBackend();
     backend.list = async () => { throw new AuthError('drive 401'); };
