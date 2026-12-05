@@ -119,6 +119,7 @@
 - 테이블 `items`, `items_keys`, `devices` + RLS `user_id = auth.uid()`. 스키마는 `docs/DATA-MODEL.md`, SQL은 `supabase/migrations/`.
 - Realtime 구독으로 즉시 반영. 첨부파일은 Storage 버킷(암호화 청크). 주간 자동 메일 백업(Edge Function + Resend).
 - Google 로그인을 Supabase Auth의 Google provider로 그대로 쓴다 (계정 하나).
+- 항목 하나의 크기 상한: 암호문 2MiB(패딩 뒤 평문 약 1.8MiB), nonce 24B, aad 1KiB (`0006_item_size.sql`, 서버가 거절). 앱은 올리기 전에 알아보고(`SyncBackend.maxItemBytes`) 그 항목은 이 기기 outbox에 남긴 채 다른 항목을 계속 올리며 동기화 상태를 오류로 알린다. 조용히 버리지 않는다. Drive·폴더에는 이 상한이 없다.
 
 ### 3.4 SyncBackend 인터페이스
 `packages/core/src/sync/SyncBackend.ts` 참고. `list(since)`, `get(id)`, `put(blob)`, `delete(id)`, `getKeys()`, `putKeys()`. Drive/Supabase 구현체는 이 인터페이스만 만족하면 된다. 메모리 구현(`MemoryBackend`)으로 동기화 엔진을 테스트한다.

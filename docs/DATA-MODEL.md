@@ -101,6 +101,7 @@ items_keys(id uuid pk, user_id uuid, wrapped_key bytea, wrapped_key_recovery byt
       kdf jsonb, kdf_recovery jsonb, protocol int, created_at timestamptz)
 devices(id uuid pk, user_id uuid, name text, platform text, last_sync_at timestamptz)
 ```
+- 크기 상한(0006): `items.ciphertext` ≤ 2MiB, `nonce` = 24B, `aad` ≤ 1KiB (check 제약).
 - RLS: 세 테이블 모두 `user_id = auth.uid()` (select/insert/update/delete).
 - 증분: `select * from items where updated_at > $lastSyncAt order by updated_at`.
 - Realtime: `items` 테이블 `postgres_changes` 구독, `user_id=eq.<uid>` 필터.
