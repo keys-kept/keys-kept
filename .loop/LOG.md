@@ -161,3 +161,4 @@
 2026-12-05 14:02 | RESEARCH | 루프 기록 날짜 조사(실험 misdated.sh: 미래 시각 LOG 56~118, 실제 09:2x~10:15), 바로잡음 관행, ROADMAP 하위 줄 관례 | 작업 3 범위 넓힘 | BUILD
 2026-12-05 14:04 | BUILD | ROADMAP 11-2 하위 줄 3개([x] WebDAV core, [ ] 화면 연결: CORS·CSP, [ ] S3) | names.mjs에 ROADMAP 추가, 경로·테스트 수(15) 확인 | VERIFY
 2026-12-05 14:08 | VERIFY | ROADMAP 11-2(c08c687) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61(ROADMAP 검사 포함), lint·typecheck·build 모두 통과 | BUILD(DATA-MODEL)
+2026-12-05 14:09 | BUILD | DATA-MODEL 20줄에 WebDAV도 같은 파일 배치 한 문장 | names.mjs: WebDavFs 문서 4곳 모두 | VERIFY
