@@ -139,3 +139,4 @@
 2026-12-05 12:55 | PLAN | 후보 5개 채점, B(WebDAV core WebDavBackend + 가짜 서버 테스트, 7점) 고름, 날짜 정정(A)은 방향 0점으로 6점. 작업 5개 | 목표 정함 | RESEARCH
 2026-12-05 13:01 | RESEARCH | 질문 5개: FolderFs 재사용, PROPFIND·href 파싱(실험 hrefs.mjs: 접두사 4가지 OK, Node에 DOMParser 없음), 동시 쓰기(실험 race.test.ts: FolderBackend는 한쪽이 조용히 덮임), CORS(#3131 아직 열림), 대안(webdav-client, 데스크톱 앱+폴더) | 계획 바꿈: WebDavFs(FolderFs) + If-Match | BUILD
 2026-12-05 13:02 | BUILD | 가짜 WebDAV 서버(fakeDav.ts: PROPFIND·GET·PUT·DELETE·MKCOL, ETag·If-Match·If-None-Match, 이름공간 4가지) + WebDavFs.test.ts 10개를 it.fails로, WebDavFs는 빈 껍데기 | 10개 예상대로 실패, core 186 통과, lint·tsc 통과 | VERIFY
+2026-12-05 13:05 | VERIFY | 가짜 WebDAV·실패 테스트 커밋(286ea55) 뒤 전체 검사: core 186(+10 expected fail, +1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | BUILD(WebDavFs 구현)
