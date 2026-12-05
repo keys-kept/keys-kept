@@ -103,3 +103,4 @@
 2026-12-05 23:00 | BUILD | 문서: CHANGELOG(App Unreleased)·ROADMAP 6단계(0001~0006)·CLAUDE.md test:db 줄·SPEC §3.3 크기 상한·DATA-MODEL items 상한. 후보 작업(items_keys·devices 상한)은 범위 밖으로 넘김 | 문서만 바뀜(코드 변경 없음) | VERIFY
 2026-12-05 23:10 | VERIFY | 문서 검증: test(core 185·web 32·env 36)·test:db 52·lint·typecheck·build 통과, 문서에 0001~0005 남은 곳 없음. 화면 변경 없음. 알아 둘 것: 상태 뱃지는 '동기화 오류'만 보여 주고 어느 항목이 왜(크기) 막혔는지는 안 알려 줌 → EVAL에 반영 | 통과 | EVAL
 2026-12-05 23:20 | EVAL | 항목 크기 상한 평가 13/14(검증 1점: 호스팅 Supabase·화면 상태 미확인). 목표 닫음, 다음에 할 것 3개 | 목표 닫음 | PLAN
+2026-12-05 23:30 | PLAN | 후보 5개 채점(A 화면에 크기 초과 알리기 8, B 0007 7, C WebDAV 7, D 키체인 5, E pg_cron 5) → A. 지금 화면은 크기 초과도 '저장소에 닿지 못했습니다·재시도'로 안내. 작업 5개 | 목표 정함 | RESEARCH
