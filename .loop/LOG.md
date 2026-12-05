@@ -132,3 +132,4 @@
 2026-12-05 12:32 | PLAN | 후보 5개 채점, A(DATA-MODEL·CHANGELOG에 0007 + 날짜 틀린 평가 기록 바로잡기, 8점) 고름, 작업 3개 | 목표 정함 | RESEARCH
 2026-12-05 12:38 | RESEARCH | 질문 3개: DATA-MODEL 줄 모양, CHANGELOG에 서버 상한을 적을지(Keep a Changelog·Ned Batchelder·#524), 날짜 오기 범위(git log). 실험 numbers.mjs: DATA-MODEL·CHANGELOG에 0007·숫자 없음 | 작업 3 범위 넓힘(LOG 109~118줄 정정 줄) | BUILD
 2026-12-05 12:41 | BUILD | DATA-MODEL 0006 줄 아래 0007 한 줄(키·kdf 1024바이트, 이름 200자, platform 50자, 앱 값 72바이트·81~88자, 행 수 안 걸음). 실험 numbers.mjs가 실패 확인 역할(전: 전부 false → 후: 전부 true) | test:db 61 통과 | VERIFY
+2026-12-05 12:44 | VERIFY | DATA-MODEL 커밋(cb79efa) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | BUILD(CHANGELOG 한 문장)
