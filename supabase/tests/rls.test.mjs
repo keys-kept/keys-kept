@@ -19,7 +19,7 @@ async function seeded() {
     insert into public.items_keys (id, user_id, wrapped_key, wrapped_key_recovery, kdf, kdf_recovery)
       values ('${KA}', '${A}', '\\x00', '\\x00', '{}', '{}'), ('${KB}', '${B}', '\\x00', '\\x00', '{}', '{}');
     insert into public.items (id, user_id, items_key_id, nonce, ciphertext, aad)
-      values ('${IA}', '${A}', '${KA}', '\\x00', '\\x0102', '{}'), ('${IB}', '${B}', '${KB}', '\\x00', '\\x03', '{}');
+      values ('${IA}', '${A}', '${KA}', decode(repeat('00', 24), 'hex'), '\\x0102', '{}'), ('${IB}', '${B}', '${KB}', decode(repeat('00', 24), 'hex'), '\\x03', '{}');
     insert into public.devices (id, user_id, name, platform)
       values ('${DA}', '${A}', 'a', 'web'), ('${DB}', '${B}', 'b', 'web');`);
   return ctx;

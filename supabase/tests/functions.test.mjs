@@ -31,8 +31,8 @@ async function withData() {
     insert into public.items_keys (id, user_id, wrapped_key, wrapped_key_recovery, kdf, kdf_recovery)
       values ('${KA}', '${A}', decode('00', 'hex'), decode('00', 'hex'), '{}', '{}'), ('${KB}', '${B}', decode('00', 'hex'), decode('00', 'hex'), '{}', '{}');
     insert into public.items (id, user_id, items_key_id, nonce, ciphertext, aad) values
-      (gen_random_uuid(), '${A}', '${KA}', decode('00', 'hex'), decode('01', 'hex'), '{}'), (gen_random_uuid(), '${A}', '${KA}', decode('00', 'hex'), decode('02', 'hex'), '{}'),
-      (gen_random_uuid(), '${B}', '${KB}', decode('00', 'hex'), decode('03', 'hex'), '{}');
+      (gen_random_uuid(), '${A}', '${KA}', decode(repeat('00', 24), 'hex'), decode('01', 'hex'), '{}'), (gen_random_uuid(), '${A}', '${KA}', decode(repeat('00', 24), 'hex'), decode('02', 'hex'), '{}'),
+      (gen_random_uuid(), '${B}', '${KB}', decode(repeat('00', 24), 'hex'), decode('03', 'hex'), '{}');
     insert into public.devices (id, user_id, name, platform) values (gen_random_uuid(), '${A}', 'a', 'web'), (gen_random_uuid(), '${B}', 'b', 'web');`);
   /** 사용자별 행 수 (관리자로 셈). */
   const counts = async (user) => {

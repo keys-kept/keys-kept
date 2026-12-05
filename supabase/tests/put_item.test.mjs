@@ -8,6 +8,8 @@ import { freshDb } from './pglite.mjs';
 
 const KA = '00000000-0000-0000-0000-0000000000a1';
 const KB = '00000000-0000-0000-0000-0000000000b1';
+/** XChaCha20 nonce는 24바이트(0006 items_nonce_size). */
+const NONCE = '\\x' + '00'.repeat(24);
 const ITEM = '00000000-0000-0000-0000-0000000000a2';
 
 async function setup() {
@@ -18,13 +20,13 @@ async function setup() {
   /** 클라이언트(SupabaseBackend)가 보내는 모양: bytea는 "\x…" 16진 문자열. */
   const put = (sub, { id = ITEM, user_id = sub, key = sub === B ? KB : KA, version, ciphertext = '0102', deleted_at = '' }) =>
     ctx.as('authenticated', sub, `select public.put_item('${JSON.stringify({
-      id, user_id, type: 'note', items_key_id: key, nonce: '\\x00', ciphertext: `\\x${ciphertext}`,
+      id, user_id, type: 'note', items_key_id: key, nonce: NONCE, ciphertext: `\\x${ciphertext}`,
       aad: { v: 1, id, type: 'note' }, version, updated_at: '2026-12-05T00:00:00Z', deleted_at,
     })}'::jsonb) as r`).then((rows) => rows[0].r);
   const row = async () => (await db.query(`select version, encode(ciphertext, 'hex') as c, deleted_at from public.items where id = '${ITEM}'`)).rows[0];
   // as()는 끝나면 되돌리므로, 쌓아 둘 상태는 관리자로 넣는다.
   const seed = (version, ciphertext = 'aa') => db.exec(`insert into public.items (id, user_id, items_key_id, nonce, ciphertext, aad, version)
-    values ('${ITEM}', '${A}', '${KA}', '\\x00', '\\x${ciphertext}', '{}', ${version})`);
+    values ('${ITEM}', '${A}', '${KA}', decode(repeat('00', 24), 'hex'), '\\x${ciphertext}', '{}', ${version})`);
   return { ...ctx, put, row, seed };
 }
 
@@ -39,7 +41,7 @@ test('더 높은 version은 받는다', async () => {
   // as()는 되돌리므로 결과 행은 같은 트랜잭션 안에서 본다
   await db.exec('begin');
   await db.exec(`set local role authenticated; set local request.jwt.claims = '{"sub":"${A}"}'`);
-  await db.query(`select public.put_item('${JSON.stringify({ id: ITEM, user_id: A, type: 'note', items_key_id: KA, nonce: '\\x00', ciphertext: '\\xbb', aad: {}, version: 6, updated_at: '2026-12-05T00:00:00Z' })}'::jsonb)`);
+  await db.query(`select public.put_item('${JSON.stringify({ id: ITEM, user_id: A, type: 'note', items_key_id: KA, nonce: NONCE, ciphertext: '\\xbb', aad: {}, version: 6, updated_at: '2026-12-05T00:00:00Z' })}'::jsonb)`);
   const after = await row();
   await db.exec('rollback');
   assert.equal(after.version, 6);
@@ -81,6 +83,6 @@ test('user_id가 로그인한 사용자와 다르면 오류', async () => {
 
 test('로그인 안 한 호출(anon)은 아무것도 쓰지 못한다', async () => {
   const { as, A } = await setup();
-  const p = JSON.stringify({ id: ITEM, user_id: A, type: 'note', items_key_id: KA, nonce: '\\x00', ciphertext: '\\x00', aad: {}, version: 1, updated_at: '2026-12-05T00:00:00Z' });
+  const p = JSON.stringify({ id: ITEM, user_id: A, type: 'note', items_key_id: KA, nonce: NONCE, ciphertext: '\\x00', aad: {}, version: 1, updated_at: '2026-12-05T00:00:00Z' });
   await assert.rejects(as('anon', null, `select public.put_item('${p}'::jsonb)`));
 });
