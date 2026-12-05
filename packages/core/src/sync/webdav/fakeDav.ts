@@ -20,10 +20,10 @@ export interface FakeDav {
   /** 폴더가 만들어졌는가 (처음에는 없음: 첫 PUT은 409, MKCOL 뒤에 됨) */
   collection: boolean;
   /** 테스트가 끼어들 곳: 응답하기 직전에 부른다(동시 쓰기 흉내) */
-  beforeRespond?: (req: FakeDavRequest) => Promise<void>;
+  beforeRespond?: ((req: FakeDavRequest) => Promise<void>) | undefined;
 }
 
-export function fakeDav(opts: { origin?: string; root?: string; prefix?: DavPrefix; collection?: boolean } = {}): FakeDav {
+export function fakeDav(opts: { origin?: string; root?: string; prefix?: DavPrefix; collection?: boolean; weakEtags?: boolean } = {}): FakeDav {
   const origin = opts.origin ?? 'https://dav.example';
   const root = opts.root ?? '/remote.php/dav/files/u/keys-kept/';
   const prefix = opts.prefix ?? 'd';
@@ -59,9 +59,10 @@ export function fakeDav(opts: { origin?: string; root?: string; prefix?: DavPref
         if (!dav.collection) return new Response(null, { status: 409 });
         const ifMatch = req.headers['if-match'];
         const ifNone = req.headers['if-none-match'];
-        if (ifMatch !== undefined && (!cur || cur.etag !== ifMatch)) return new Response(null, { status: 412 });
+        // If-Match는 강한 비교(RFC 9110 13.1.1): 약한 ETag(W/)는 절대 맞지 않는다
+        if (ifMatch !== undefined && (!cur || cur.etag.startsWith('W/') || cur.etag !== ifMatch)) return new Response(null, { status: 412 });
         if (ifNone === '*' && cur) return new Response(null, { status: 412 });
-        const etag = `"e${++etagSeq}"`;
+        const etag = `${opts.weakEtags ? "W/" : ""}"e${++etagSeq}"`;
         dav.files.set(name, { text: req.body, etag });
         return new Response(null, { status: cur ? 204 : 201, headers: { ETag: etag } });
       }

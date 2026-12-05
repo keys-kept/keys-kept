@@ -15,7 +15,18 @@ export interface FolderFs {
   read(name: string): Promise<string | null>;
   write(name: string, text: string): Promise<void>;
   remove(name: string): Promise<void>;
+  /**
+   * 선택: 내용과 함께 그 판의 표식(강한 ETag)을 읽는다. 표식을 줄 수 없으면 tag는 null.
+   * writeIf와 함께 있으면 FolderBackend.put이 조건부로 써서, 두 기기가 동시에 쓸 때 한쪽이 조용히 덮이지 않게 한다.
+   * 로컬 폴더(File System Access)에는 없다 — 그때는 읽고 비교한 뒤 그냥 쓴다.
+   */
+  readTagged?(name: string): Promise<{ text: string | null; tag: string | null }>;
+  /** 선택: 조건이 맞을 때만 쓴다. 조건이 틀리면(다른 기기가 먼저 씀) false */
+  writeIf?(name: string, text: string, cond: WriteCondition): Promise<boolean>;
 }
+
+/** etag: 읽을 때와 같은 판일 때만. absent: 아직 없을 때만 */
+export type WriteCondition = { etag: string } | { absent: true };
 
 const KEYS_FILE = 'vault.json';
 const EXT = '.enc';
@@ -51,9 +62,25 @@ export class FolderBackend implements SyncBackend {
 
   async put(item: EncryptedItem): Promise<void> {
     if (!SAFE_ID.test(item.id)) throw new Error(`unsafe item id: ${item.id}`);
+    const name = itemFile(item.id);
+    const body = JSON.stringify(item);
+    if (this.fs.readTagged && this.fs.writeIf) {
+      const { text, tag } = await this.fs.readTagged(name);
+      const remote = this.parseItem(item.id, text);
+      if (remote && remote.version > item.version) throw new ConflictError(remote);
+      if (text !== null && tag === null) {
+        await this.fs.write(name, body); // 서버가 강한 표식을 주지 않음: 조건 없이(로컬 폴더와 같은 보장)
+        return;
+      }
+      if (await this.fs.writeIf(name, body, text === null ? { absent: true } : { etag: tag! })) return;
+      // 읽은 뒤에 다른 기기가 먼저 썼다. 그 판을 돌려줘 SyncEngine이 충돌 사본을 만들게 한다.
+      const now = await this.readItem(item.id);
+      if (now) throw new ConflictError(now);
+      throw new Error(`conditional write failed: ${item.id}`);
+    }
     const remote = await this.readItem(item.id);
     if (remote && remote.version > item.version) throw new ConflictError(remote);
-    await this.fs.write(itemFile(item.id), JSON.stringify(item));
+    await this.fs.write(name, body);
   }
 
   async delete(id: string, deletedAt: string): Promise<void> {
@@ -86,7 +113,10 @@ export class FolderBackend implements SyncBackend {
   /** 깨졌거나(동기화 도구가 쓰는 중) 우리 파일이 아닌 것은 없는 것으로 본다. 다음 동기화에서 다시 읽는다. */
   private async readItem(id: string): Promise<EncryptedItem | null> {
     if (!SAFE_ID.test(id)) return null;
-    const text = await this.fs.read(itemFile(id));
+    return this.parseItem(id, await this.fs.read(itemFile(id)));
+  }
+
+  private parseItem(id: string, text: string | null): EncryptedItem | null {
     if (!text) return null;
     try {
       const item = JSON.parse(text) as EncryptedItem;

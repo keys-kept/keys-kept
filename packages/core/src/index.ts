@@ -35,7 +35,7 @@ export type { ChecklistText } from './secrets/checklist';
 export { newShareIdentity, recipientOf, recipientFingerprint, isShareRecipient, isShareIdentity, sealEnvFor, openEnvWith } from './secrets/share';
 export type { ShareIdentity } from './secrets/share';
 export { FolderBackend, MemoryFolderFs } from './sync/folder/FolderBackend';
-export type { FolderFs } from './sync/folder/FolderBackend';
+export type { FolderFs, WriteCondition } from './sync/folder/FolderBackend';
 export { WebDavFs } from './sync/webdav/WebDavFs';
 export type { WebDavFsOptions } from './sync/webdav/WebDavFs';
 export { generateSecret } from './secrets/generate';

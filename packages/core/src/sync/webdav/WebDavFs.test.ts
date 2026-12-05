@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ConflictError } from '../SyncBackend';
 import { FolderBackend } from '../folder/FolderBackend';
 import type { EncryptedItem } from '../../model/types';
 import { fakeDav, type DavPrefix } from './fakeDav';
@@ -76,5 +77,63 @@ describe('WebDavFs: WebDAV 폴더 하나를 FolderFs로', () => {
     expect((await b.list('2026-11-01T12:00:00.000Z')).map((i) => i.id)).toEqual(['c', 'b']);
     await b.delete('a', '2026-11-04T00:00:00.000Z');
     expect((await b.get('a'))?.deletedAt).toBe('2026-11-04T00:00:00.000Z');
+  });
+});
+
+describe('WebDavFs + FolderBackend: 두 기기가 같은 항목을 동시에 쓸 때', () => {
+  /** 두 기기의 GET이 둘 다 끝난 뒤에야 PUT이 가도록 GET 응답을 붙잡아 둔다(실험 race.test.ts와 같은 상황). */
+  const holdGets = (dav: ReturnType<typeof fakeDav>, n: number) => {
+    let waiting: (() => void)[] = [];
+    dav.beforeRespond = async (req) => {
+      if (req.method !== 'GET') return;
+      await new Promise<void>((r) => {
+        waiting.push(r);
+        if (waiting.length === n) {
+          waiting.forEach((w) => w());
+          waiting = [];
+          dav.beforeRespond = undefined;
+        }
+      });
+    };
+  };
+  const twoDevices = (weakEtags = false) => {
+    const dav = fakeDav({ weakEtags });
+    const mk = () => new FolderBackend({ fs: new WebDavFs({ url: URL_, username: 'u', password: 'p', fetch: dav.fetch as unknown as typeof fetch }) });
+    return { dav, A: mk(), B: mk() };
+  };
+  const withCipher = (it: EncryptedItem, c: string): EncryptedItem => ({ ...it, ciphertext: c });
+
+  it('한쪽은 쓰이고 다른 쪽은 ConflictError(조용히 덮이지 않음)', async () => {
+    const { dav, A, B } = twoDevices();
+    await A.put(item('a', 1, '2026-11-01T00:00:00.000Z'));
+    holdGets(dav, 2);
+    const res = await Promise.allSettled([
+      A.put(withCipher(item('a', 2, '2026-11-02T00:00:00.000Z'), 'devA')),
+      B.put(withCipher(item('a', 2, '2026-11-02T00:00:01.000Z'), 'devB')),
+    ]);
+    const ok = res.filter((r) => r.status === 'fulfilled');
+    const bad = res.filter((r): r is PromiseRejectedResult => r.status === 'rejected');
+    expect(ok).toHaveLength(1);
+    expect(bad).toHaveLength(1);
+    expect(bad[0]?.reason).toBeInstanceOf(ConflictError);
+    const kept = JSON.parse(dav.files.get('a.enc')!.text) as EncryptedItem;
+    expect((bad[0]?.reason as ConflictError).remote.ciphertext).toBe(kept.ciphertext);
+  });
+
+  it('처음 만드는 파일은 If-None-Match: *, 있는 파일은 읽을 때 받은 ETag로 If-Match', async () => {
+    const { dav, A } = twoDevices();
+    await A.put(item('a', 1, '2026-11-01T00:00:00.000Z'));
+    await A.put(item('a', 2, '2026-11-02T00:00:00.000Z'));
+    const puts = dav.requests.filter((r) => r.method === 'PUT');
+    expect(puts[0]?.headers['if-none-match']).toBe('*');
+    expect(puts[1]?.headers['if-match']).toBe('"e1"');
+  });
+
+  it('서버가 약한 ETag만 주면 조건 없이 쓴다(W/로 If-Match를 보내면 늘 412가 되므로)', async () => {
+    const { dav, A } = twoDevices(true);
+    await A.put(item('a', 1, '2026-11-01T00:00:00.000Z'));
+    await A.put(item('a', 2, '2026-11-02T00:00:00.000Z'));
+    expect(JSON.parse(dav.files.get('a.enc')!.text).version).toBe(2);
+    expect(dav.requests.filter((r) => r.method === 'PUT').every((r) => r.headers['if-match'] === undefined)).toBe(true);
   });
 });

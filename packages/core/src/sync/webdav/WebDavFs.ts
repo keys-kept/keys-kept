@@ -1,4 +1,4 @@
-import type { FolderFs } from '../folder/FolderBackend';
+import type { FolderFs, WriteCondition } from '../folder/FolderBackend';
 
 /**
  * WebDAV 폴더 하나를 FolderFs로 쓴다 (docs/STRATEGY.md 계획 11). `new FolderBackend({ fs: new WebDavFs(...) })`.
@@ -58,8 +58,30 @@ export class WebDavFs implements FolderFs {
     return res.text();
   }
 
+  /** GET과 강한 ETag. 약한 ETag(W/)는 If-Match에서 절대 맞지 않으므로(RFC 9110 13.1.1) 없는 것으로 본다 */
+  async readTagged(name: string): Promise<{ text: string | null; tag: string | null }> {
+    const res = await this.request('GET', this.fileUrl(name));
+    if (res.status === 404) return { text: null, tag: null };
+    if (!res.ok) throw new Error(`WebDAV GET ${res.status}`);
+    const etag = res.headers.get('etag');
+    return { text: await res.text(), tag: etag && !etag.startsWith('W/') ? etag : null };
+  }
+
   async write(name: string, text: string): Promise<void> {
-    const put = () => this.request('PUT', this.fileUrl(name), { 'Content-Type': 'application/octet-stream' }, text);
+    const res = await this.put(name, text, {});
+    if (!res.ok) throw new Error(`WebDAV PUT ${res.status}`);
+  }
+
+  /** 조건부 PUT. 412(다른 기기가 먼저 씀)면 false */
+  async writeIf(name: string, text: string, cond: WriteCondition): Promise<boolean> {
+    const res = await this.put(name, text, 'etag' in cond ? { 'If-Match': cond.etag } : { 'If-None-Match': '*' });
+    if (res.status === 412) return false;
+    if (!res.ok) throw new Error(`WebDAV PUT ${res.status}`);
+    return true;
+  }
+
+  private async put(name: string, text: string, extra: Record<string, string>): Promise<Response> {
+    const put = () => this.request('PUT', this.fileUrl(name), { 'Content-Type': 'application/octet-stream', ...extra }, text);
     let res = await put();
     if (res.status === 409) {
       // 폴더가 아직 없다(RFC 4918: 부모 컬렉션이 없으면 409). 만들고 한 번 더.
@@ -67,7 +89,7 @@ export class WebDavFs implements FolderFs {
       if (!mk.ok && mk.status !== 405) throw new Error(`WebDAV MKCOL ${mk.status}`);
       res = await put();
     }
-    if (!res.ok) throw new Error(`WebDAV PUT ${res.status}`);
+    return res;
   }
 
   async remove(name: string): Promise<void> {
