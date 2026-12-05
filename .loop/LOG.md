@@ -91,3 +91,4 @@
 2026-12-05 20:40 | VERIFY | backup-mail handler 검증: test(core 182·web 32·env 36)·test:db 47·lint·typecheck·build 통과, handler.ts tsc --strict 통과. index.ts(Deno·npm: import)는 Deno가 없어 돌리지 못함. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 20:50 | BUILD | 문서 맞춤: SPEC §4(본인 메일만·파일 이름·원본 30MB) §5(받을 메일=계정 메일), ROADMAP 6단계 backup-mail 줄, CHANGELOG, CLAUDE.md test:db 줄 | 작업 목록 끝 | VERIFY
 2026-12-05 21:00 | VERIFY | 문서 맞춤 뒤 검증: test(core 182·web 32·env 36)·test:db 47·lint·typecheck·build·handler.ts tsc --strict 통과. 화면 변경 없어 e2e 생략. 작업 목록 비어 있음 | 통과 | EVAL
+2026-12-05 21:10 | EVAL | backup-mail 목표 채점 13/14(검증 1점: index.ts를 Deno에서 못 돌림), .loop/eval/2026-12-05-backup-mail.md. INBOX에 Deno 실행 항목 추가, 목표 닫음 | 목표 닫음 | PLAN
