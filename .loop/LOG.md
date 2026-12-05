@@ -159,3 +159,4 @@
 2026-12-05 13:55 | EVAL | WebDavFs 문서 목표 채점 | 12/14(목표 1·문서 1, 나머지 2), 0점 없음 → 목표 닫음, 다음에 할 것 3개 | PLAN
 2026-12-05 13:58 | PLAN | 후보 5개 채점, A(ROADMAP·DATA-MODEL에 WebDAV + 날짜 바로잡음 메모, 7점) 고름, 작업 3개 | DECISIONS·STATE 기록 | RESEARCH
 2026-12-05 14:02 | RESEARCH | 루프 기록 날짜 조사(실험 misdated.sh: 미래 시각 LOG 56~118, 실제 09:2x~10:15), 바로잡음 관행, ROADMAP 하위 줄 관례 | 작업 3 범위 넓힘 | BUILD
+2026-12-05 14:04 | BUILD | ROADMAP 11-2 하위 줄 3개([x] WebDAV core, [ ] 화면 연결: CORS·CSP, [ ] S3) | names.mjs에 ROADMAP 추가, 경로·테스트 수(15) 확인 | VERIFY

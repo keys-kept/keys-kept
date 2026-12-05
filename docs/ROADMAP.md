@@ -18,6 +18,9 @@
   - [x] GitHub Actions 비밀값으로 올리기: `vault-push github` (사용자의 `gh` 로그인으로, 값은 표준 입력으로). 실제 GitHub에는 올려 보지 않았고 가짜 `gh`로 검증
 - [x] 11-1. 폴더 저장소: `FolderBackend`(core) + 설정 > 동기화 > 폴더 (Chrome·Edge 데스크톱). 그 폴더를 Dropbox·iCloud·Syncthing이 옮기게 두면 된다
 - [ ] 11-2. WebDAV, S3
+  - [x] WebDAV core: `WebDavFs`(`packages/core/src/sync/webdav/`)를 `FolderBackend`의 `FolderFs`로. 강한 ETag면 `If-Match`/`If-None-Match: *`로 써서 두 기기가 동시에 써도 충돌 사본으로 남김, 요청에 평문 없음 테스트(가짜 서버, 테스트 15개)
+  - [ ] WebDAV 화면 연결: 브라우저에서는 서버 CORS 허용이 필요하고(Nextcloud 기본은 불허), 배포 빌드 CSP `connect-src`에 사용자가 고른 주소를 넣는 방법을 정해야 함
+  - [ ] S3
 - [x] 12-1. 팀 공유 1판: 받는 사람의 공개키로 잠근 파일 주고받기 (age 수신자 모드, 양자내성 혼합 열쇠, 지문 표시, `vault-run`이 개인키로 열기). `docs/TEAM.md`
 - [ ] 12-2. 팀 공유 2판: 같이 쓰는 프로젝트 (설계만 있음, 공격 테스트와 승인 후)
 - [x] 코드 검토에서 나온 결함 11건 수정: 여러 줄 값 잘림, 환경변수 꼴이 아닌 이름이 내보낼 때 사라짐, Windows 셸 인자 끼어들기, MCP 서버가 `null` 줄에 죽음, 자르기 전에 가리지 않아 값 앞부분이 샘, 겹친 저장이 서로의 칸을 지움, 잠글 때 키 칸 입력 유실, `vault-scan`이 못 읽은 파일을 통과시킴 등 (E2E 20개)
