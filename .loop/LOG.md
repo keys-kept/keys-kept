@@ -126,3 +126,4 @@
 2026-12-05 10:30 | RESEARCH | 마이그레이션 문서 검사: 실험으로 ROADMAP만 0001~0006 전부를 이름으로 적음 확인, Node todo 동작·fastlane식 문자열 검사·정밀도 균형 → 검사는 ROADMAP 파일 이름만 | 계획 조정(CLAUDE.md는 검사 안 함) | BUILD
 2026-12-05 10:32 | BUILD | migrations.test.mjs에 '모든 마이그레이션 파일 이름이 ROADMAP에 나온다'(todo) | 0007 하나가 빠져 실패 확인, test:db 60 통과·todo 1 | VERIFY
 2026-12-05 10:33 | VERIFY | ROADMAP 검사 커밋(6ea5307) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 60 통과·todo 1, lint·typecheck·build 통과 | 통과 | BUILD(ROADMAP·CLAUDE.md에 0007)
+2026-12-05 10:35 | BUILD | ROADMAP 6단계 줄(0001~0007, 0007 상한, 검사 안내)·CLAUDE.md test:db 줄에 0007, ROADMAP 검사 todo 지움 | test:db 61 통과·todo 0 | VERIFY
