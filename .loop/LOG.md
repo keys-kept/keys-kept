@@ -150,3 +150,4 @@
 2026-12-05 13:30 | BUILD | WebDAV 평문 검사 테스트 2개(두 기기 동기화 뒤 요청 전체에 표식 없음, 평문 PUT은 검사가 잡음) | core 201 통과, tsc·eslint 0 | VERIFY
 2026-12-05 13:32 | VERIFY | 평문 검사 테스트(7fcfa8d) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | EVAL(반복 5회, 문서 작업 남음)
 2026-12-05 13:34 | EVAL | WebDAV If-Match·평문 검사 목표 채점 | 12/14(목표 1·문서 1, 나머지 2), 0점 없음 → 목표 닫음, 다음에 할 것 3개 | PLAN
+2026-12-05 13:37 | PLAN | 후보 5개 채점, A(문서 3곳에 WebDavFs, 7점) 고름, 작업 3개 | DECISIONS·STATE 기록 | RESEARCH
