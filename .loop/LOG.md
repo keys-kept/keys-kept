@@ -110,3 +110,4 @@
 2026-12-06 00:15 | BUILD | 문구: ko/en sync에 tooLargeShort·tooLargeWhy(n, title|null)·tooLargeFix·openToShorten. 한도는 '항목당 약 1.8MB'(평문 기준, 백엔드 이름은 안 씀). ko만 넣고 en 타입 검사 실패 확인 → en 추가 | typecheck·lint·web 32 통과 | VERIFY
 2026-12-06 00:25 | VERIFY | 문구 검증: test(core 186·web 32·env 36)·test:db 52·lint·typecheck·build 통과. 화면은 아직 새 문구를 안 씀(다음 작업) | 통과, 반복 5회 → 규칙대로 EVAL(남은 작업 3개라 지난번처럼 미루지 않음) | EVAL
 2026-12-06 00:35 | EVAL | 중간 평가 11/14, 목표 달성 0점(화면은 아직 '저장소에 닿지 못했습니다·재시도'). 남은 작업 3개(뱃지·화면 확인·문서) 그대로, 재평가 1회째 | 계속 | BUILD
+2026-12-06 00:50 | BUILD | web: app/syncNotice.ts tooLargeNotice(status, notes) — 크기 초과면 제목/개수·고칠 방법·열 항목, 아니면 null(다른 오류는 그대로). 테스트 먼저(모듈 없음으로 실패) → 구현. StatusBadge error 분기가 쓰고 '재시도' 대신 '열어서 줄이기'(그 프로젝트 키 탭에서 select), 목록에 없으면 단추 없음 | web 36·typecheck·lint 통과 | VERIFY(화면 확인 포함)
