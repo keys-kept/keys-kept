@@ -101,3 +101,4 @@
 2026-12-05 22:40 | BUILD | core: SyncBackend.maxItemBytes(선택, Supabase만 2MiB = 0006과 같은지 테스트). SyncEngine.push가 넘는 항목은 서버에 보내지 않고 outbox에 남기며 뒤 항목은 계속, result.tooLarge·status error. 실패 테스트 먼저 확인 | core 185 통과·typecheck·lint 통과 | VERIFY
 2026-12-05 22:50 | VERIFY | core 크기 검사 검증: test(core 185·web 32·env 36)·test:db 52·lint·typecheck·build 통과. MAX_ITEM_CIPHERTEXT를 3MiB로 바꾸면 0006 일치 테스트가 실패하는 것 확인 후 되돌림. 화면 변경 없어 e2e 생략 | 통과 | BUILD(문서, 그다음 EVAL)
 2026-12-05 23:00 | BUILD | 문서: CHANGELOG(App Unreleased)·ROADMAP 6단계(0001~0006)·CLAUDE.md test:db 줄·SPEC §3.3 크기 상한·DATA-MODEL items 상한. 후보 작업(items_keys·devices 상한)은 범위 밖으로 넘김 | 문서만 바뀜(코드 변경 없음) | VERIFY
+2026-12-05 23:10 | VERIFY | 문서 검증: test(core 185·web 32·env 36)·test:db 52·lint·typecheck·build 통과, 문서에 0001~0005 남은 곳 없음. 화면 변경 없음. 알아 둘 것: 상태 뱃지는 '동기화 오류'만 보여 주고 어느 항목이 왜(크기) 막혔는지는 안 알려 줌 → EVAL에 반영 | 통과 | EVAL
