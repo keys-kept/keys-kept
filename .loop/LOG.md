@@ -166,3 +166,5 @@
 2026-12-05 14:16 | EVAL | ROADMAP·DATA-MODEL WebDAV 목표 채점 | 13/14(목표 1, 나머지 2), 0점 없음 → 목표 닫음, 다음에 할 것 3개 | PLAN
 2026-12-05 14:19 | PLAN | 후보 5개 채점, B(문서 이름 검사 테스트, 7점) + A(날짜 메모) 한 목표로, 작업 3개. 반복 셈법을 VERIFY만 세도록 바꿈 | DECISIONS·STATE 기록 | RESEARCH
 2026-12-05 14:23 | RESEARCH | SPEC 이름 검사 조사(실험 runtime.test.ts: export 6개, SPEC에 DriveBackend·SupabaseBackend 없음), 밖 파일 읽기 관례, 반례 | 작업 2 구체화 | BUILD
+2026-12-05 14:25 | 바로잡음 | LOG 56~118줄 시각은 지어 적은 것(실제 2026-12-05 09:2x~10:15, git log 기준), 109~118줄·DECISIONS 163·165줄·eval 2026-12-06-too-large-ui*.md의 2026-12-06은 실제 2026-12-05. 원문은 그대로, 자세히는 DECISIONS 끝 | - | -
+2026-12-05 14:25 | BUILD | 날짜 바로잡음 메모(DECISIONS 끝 절 + LOG 한 줄), 원문 그대로 | git diff 덧붙임뿐(삭제 0), 줄 번호 재확인 | VERIFY
