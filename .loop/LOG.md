@@ -144,3 +144,4 @@
 2026-12-05 13:11 | VERIFY | WebDavFs 커밋(7433037) 뒤 전체 검사: core 196(+1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, 작업 3개 남음)
 2026-12-05 13:13 | EVAL | WebDAV 목표 채점(반복 5회): 12/14(목표 1·문서 1), WebDavFs·가짜 서버 테스트는 됨, If-Match·평문 검사·문서 남음 | 목표 닫음 | PLAN
 2026-12-05 13:16 | PLAN | 후보 5개 채점, A(WebDAV If-Match 동시 쓰기 막기 + 평문 검사 + 문서, 7점) 고름, 작업 3개로 줄임(반복 5회 초과 방지) | 목표 정함 | RESEARCH
+2026-12-05 13:21 | RESEARCH | 질문 4개: If-Match 강한 비교(RFC 9110), 서버별 지원(sabre/dav 412, x/net/webdav 무시, nginx gzip ETag 제거, Nextcloud #66473 약한 ETag), 412 처리 경로(SyncEngine ConflictError→resolve), 다른 도구(rclone 안 씀, Joplin LOCK). 실험 ifmatch.test.ts: devA 204·devB 412 | 설계 확정(강한 ETag만, W/는 조건 없이) | BUILD

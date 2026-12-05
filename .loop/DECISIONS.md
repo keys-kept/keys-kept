@@ -233,3 +233,8 @@
 | E. 15-4c 파일 비밀번호를 OS 키체인에 (INBOX 답 기다림) | 2 | 2 | 0 | 0 | 1 | 5 |
 
 고름: A(7). 방향 2점: 절대 규칙 6(데이터를 조용히 버리지 않는다)에 어긋나는 틈을 실험으로 봤다. 화면이 아직 WebDAV를 쓰지 않아 효과 0. 지난 두 목표가 "작업마다 BUILD+VERIFY"로 반복 5회에 걸렸으므로 이번에는 작업을 3개로 줄이고, 첫 작업 안에서 실패하는 테스트 → 구현 → 통과를 한 번에 한다.
+
+## 2026-12-05 RESEARCH: WebDAV If-Match
+- 강한 ETag일 때만 If-Match(RFC 9110 §13.1.1 강한 비교; Nextcloud #66473 약한 ETag로 412·충돌 사본). W/이거나 ETag가 없으면 조건 없이 쓴다 — 보장은 지금과 같고 나빠지지 않는다. 없던 파일은 If-None-Match: *.
+- PUT 응답의 ETag는 쓰지 않는다(Apache·IIS가 안 줄 수 있음): FolderBackend는 이미 put마다 먼저 읽으니 그때 받은 태그만 쓴다.
+- LOCK은 쓰지 않는다(잠금이 남는 문제, 서버 지원 제각각). 412 → ConflictError → 기존 SyncEngine.resolve(충돌 사본).
