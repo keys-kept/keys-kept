@@ -3,6 +3,9 @@ import type { EncryptedItem, ItemsKeyRecord } from '../model/types';
 /**
  * 동기화 백엔드 인터페이스.
  * 구현체: MemoryBackend(테스트), DriveBackend(기본, 무료), FolderBackend(폴더 하나, 다른 동기화 도구와 같이), SupabaseBackend(Pro).
+ * WebDAV는 새 구현체가 아니라 FolderBackend의 FolderFs로 붙는다: `new FolderBackend({ fs: new WebDavFs(...) })`(sync/webdav/WebDavFs.ts).
+ * WebDavFs는 강한 ETag로 조건부 쓰기를 해서 두 기기가 동시에 써도 한쪽이 ConflictError가 된다. 로컬 폴더는 조건 없이 쓴다.
+ * 아직 화면에 연결하지 않았다: 브라우저에서는 서버가 CORS를 허용해야 하고, 배포 빌드의 CSP connect-src에도 그 주소가 있어야 한다.
  * 이 경계를 지나는 모든 것은 이미 암호문이다. 평문 Note는 여기 오지 않는다.
  */
 export interface SyncBackend {

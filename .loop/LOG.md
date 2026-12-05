@@ -152,3 +152,4 @@
 2026-12-05 13:34 | EVAL | WebDAV If-Match·평문 검사 목표 채점 | 12/14(목표 1·문서 1, 나머지 2), 0점 없음 → 목표 닫음, 다음에 할 것 3개 | PLAN
 2026-12-05 13:37 | PLAN | 후보 5개 채점, A(문서 3곳에 WebDavFs, 7점) 고름, 작업 3개 | DECISIONS·STATE 기록 | RESEARCH
 2026-12-05 13:41 | RESEARCH | 문서 속 백엔드 이름 조사(실험 names.mjs: WebDavFs·FolderFs 문서 0곳), remotely-save·Joplin의 한계 문서, 반례 3검색 | 작업 1개 추가(DATA-MODEL), SPEC은 짧게 | BUILD
+2026-12-05 13:43 | BUILD | SyncBackend.ts 구현체 주석에 WebDavFs(FolderFs로 붙음, 조건부 쓰기, 화면 연결 전 CORS·CSP) | names.mjs: WebDavFs 문서 0곳→1곳, tsc·eslint 0 | VERIFY
