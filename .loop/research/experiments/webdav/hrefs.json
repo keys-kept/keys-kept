@@ -1,0 +1,15 @@
+{
+ "DOMParser": "undefined",
+ "nextcloud_d": [
+  "a b.enc"
+ ],
+ "rfc_D": [
+  "x.enc"
+ ],
+ "default_ns": [
+  "vault.json"
+ ],
+ "apache_lp1": [
+  "k.enc"
+ ]
+}

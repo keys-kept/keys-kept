@@ -137,3 +137,4 @@
 2026-12-05 12:50 | VERIFY | CHANGELOG 커밋(bd82ae5) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, 날짜 정정 작업 남음)
 2026-12-05 12:52 | EVAL | DATA-MODEL·CHANGELOG 0007 목표 채점(반복 5회): 13/14, 네 문서 숫자 일치(numbers-final.json), 날짜 정정 남음 | 목표 닫음 | PLAN
 2026-12-05 12:55 | PLAN | 후보 5개 채점, B(WebDAV core WebDavBackend + 가짜 서버 테스트, 7점) 고름, 날짜 정정(A)은 방향 0점으로 6점. 작업 5개 | 목표 정함 | RESEARCH
+2026-12-05 13:01 | RESEARCH | 질문 5개: FolderFs 재사용, PROPFIND·href 파싱(실험 hrefs.mjs: 접두사 4가지 OK, Node에 DOMParser 없음), 동시 쓰기(실험 race.test.ts: FolderBackend는 한쪽이 조용히 덮임), CORS(#3131 아직 열림), 대안(webdav-client, 데스크톱 앱+폴더) | 계획 바꿈: WebDavFs(FolderFs) + If-Match | BUILD

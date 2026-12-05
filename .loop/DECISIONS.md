@@ -216,3 +216,9 @@
 | E. pg_cron 주간 백업 요청 (ROADMAP 6단계) | 1 | 1 | 0 | 1 | 2 | 5 |
 
 고름: B(7). A는 방향 문서에 없는 루프 기록 정리라 방향 0점으로 다시 매겼다(지난 평가에서는 목표의 남은 작업이라 1순위로 적었지만, 제품에 남는 것이 없다). A는 B의 마지막 작업으로 끼우지 않고 알아 둘 것에 남긴다. B는 WebDAV를 core에만 넣어 범위를 줄였다: 브라우저에서 임의의 WebDAV 서버에 붙으려면 CORS·CSP(배포 빌드 connect-src 허용 목록) 문제가 있을 수 있어, 화면 연결은 리서치 결과를 보고 다음 목표로. 규칙 4대로 `SyncBackend` 구현만 추가. 사용자에게 보이는 효과는 이번 목표 안에서는 0.
+
+## 2026-12-05 RESEARCH: WebDAV
+- 계획 변경: 새 `WebDavBackend`(SyncBackend, kind 추가) 대신 `WebDavFs implements FolderFs`. 기존 FolderBackend가 이미 파일 배치·버전 비교·tombstone을 하므로 WebDAV는 요청 4종만 맞추면 된다. UI·kind 변화 없음(규칙 4).
+- XML 파서 의존성(webdav-client → fast-xml-parser) 대신 href 정규식: Node에 DOMParser가 없고(실험), 필요한 것은 파일 이름뿐. 규칙 8.
+- 실험에서 FolderBackend의 동시 쓰기가 한쪽을 조용히 덮는 것을 봄(규칙 6 위반 틈). WebDAV에서는 If-Match로 막는 작업 3을 넣는다. 로컬 폴더는 원자적 조건부 쓰기 수단이 없어 그대로 — INBOX에 적지 않고 다음 후보로(평가의 "다음에 할 것").
+- 화면 연결은 이번 목표 밖: Nextcloud 기본은 CORS 없음(#3131, 2026-10 확인), 배포 CSP의 connect-src는 고정 목록. PC는 Nextcloud 데스크톱 앱 + 폴더로 이미 되고, 쓸모가 큰 곳은 모바일(Tauri 네이티브 HTTP).
