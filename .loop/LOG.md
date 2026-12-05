@@ -122,3 +122,4 @@
 2026-12-05 10:25 | BUILD | 0007_keys_devices_size.sql(키 바이트·kdf 텍스트 ≤1024, 기기 이름 ≤200자, platform ≤50자 check), 테스트 todo 지움, migrations 목록에 0007 | test:db 60 통과·todo 0 | VERIFY
 2026-12-05 10:27 | VERIFY | 0007(7863615) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 60 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, 문서 작업 남음)
 2026-12-05 10:28 | EVAL | items_keys·devices 상한 평가 11/14(목표 1·검증 1·문서 1: 0007이 문서에 아직 없음). 0점 없음 → 목표 닫음, 다음에 할 것 3개(1번 문서) | 목표 닫음 | PLAN
+2026-12-05 10:28 | PLAN | 후보 5개 채점(A 문서+검사 7, B 행 수 6, C WebDAV 7, D 키체인 5, E e2e 6) → A(C와 동점, 더 작음). 작업 4개 | 목표 정함 | RESEARCH
