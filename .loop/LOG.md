@@ -114,3 +114,4 @@
 2026-12-06 01:15 | VERIFY | 뱃지 검증: test(core 186·web 36·env 36)·test:db 52·lint·typecheck·build 통과. 화면: 개발 서버에서 MemoryBackend에 maxItemBytes=4000, 9000자 메모 저장 → 진짜 sync로 tooLarge → 멈춤 카드('"긴 설정 파일"이(가) 너무 커서… 내용은 이 기기에…' + '열어서 줄이기'), 누르니 shop 키 탭에서 그 항목 선택, 줄이고 sync → synced, 콘솔 오류 없음. 표시만 위해 backendKind='drive'로 덮음(로컬 전용 뱃지 피하려고). 모바일 compact는 못 봄 | 통과 | BUILD(문서)
 2026-12-06 01:25 | BUILD | 문서: SPEC §3.3(tooLarge 칸, 화면이 재시도 대신 항목·이유·줄이기 안내와 열기 단추, syncNotice.ts), CHANGELOG App Unreleased 같은 내용 | 문서만(코드 변경 없음), 작업 목록 비었음 | VERIFY
 2026-12-06 01:35 | VERIFY | 문서 검증: test(core 186·web 36·env 36)·test:db 52·lint·typecheck·build 통과, SPEC이 가리키는 syncNotice.ts 있음. 화면 변경 없음(직전 VERIFY에서 화면 확인) | 통과, 작업 목록 비었음 | EVAL
+2026-12-06 01:45 | EVAL | 크기 초과 안내 최종 평가 13/14(검증 1점: compact 단추 못 봄, e2e 없음, 표시용 backendKind 덮음). 목표 닫음, 다음에 할 것 3개 | 목표 닫음 | PLAN
