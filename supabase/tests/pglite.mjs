@@ -1,13 +1,12 @@
 // 테스트용 Postgres: PGlite(WASM) 위에 Supabase가 기본으로 깔아 두는 것만 흉내 내고 마이그레이션을 올린다.
 // - 역할 anon·authenticated·service_role, auth.users, auth.uid()(Supabase와 같은 정의), supabase_realtime 발행
-// - 0003_backups_bucket.sql은 storage 스키마가 필요해 여기서는 올리지 않는다(진짜 Supabase에서 확인할 일).
-// 근거와 한계: .loop/research/2026-12-05-supabase-rls.md
+// - storage 스키마(0003 backups 버킷용): 표·foldername·RLS만, supabase/storage 원본 마이그레이션 정의대로
+// 근거와 한계: .loop/research/2026-12-05-supabase-rls.md, 2026-12-05-storage-policy.md
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const DIR = new URL('../migrations/', import.meta.url);
-const NEEDS_STORAGE = new Set(['0003_backups_bucket.sql']);
-export const MIGRATIONS = readdirSync(DIR).filter((f) => f.endsWith('.sql') && !NEEDS_STORAGE.has(f)).sort();
+export const MIGRATIONS = readdirSync(DIR).filter((f) => f.endsWith('.sql')).sort();
 
 const SUPABASE_BASE = `
   create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
@@ -22,6 +21,25 @@ const SUPABASE_BASE = `
   grant usage on schema public to anon, authenticated, service_role;
   alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
   alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+
+  -- Storage: supabase/storage migrations/tenant/0002-storage-schema.sql(Apache-2.0)의 표 열, foldername, RLS.
+  -- 그 파일은 첫 마이그레이션이라 지금 운영 스키마와 열이 다를 수 있다. 정책 시험에 필요한 만큼만.
+  create schema storage;
+  create table storage.buckets (id text primary key, name text not null, owner uuid, public boolean default false,
+    created_at timestamptz default now(), updated_at timestamptz default now());
+  create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets(id),
+    name text, owner uuid, created_at timestamptz default now(), updated_at timestamptz default now(),
+    last_accessed_at timestamptz default now(), metadata jsonb);
+  alter table storage.objects enable row level security;
+  create function storage.foldername(name text) returns text[] language plpgsql as $f$
+  declare _parts text[];
+  begin
+    select string_to_array(name, '/') into _parts;
+    return _parts[1:array_length(_parts, 1) - 1];
+  end $f$;
+  grant usage on schema storage to anon, authenticated, service_role;
+  grant all on storage.objects to anon, authenticated, service_role;
+  grant select on storage.buckets to anon, authenticated, service_role;
 `;
 
 export const A = '00000000-0000-0000-0000-00000000000a';
