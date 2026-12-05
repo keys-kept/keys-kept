@@ -129,3 +129,4 @@
 2026-12-05 10:35 | BUILD | ROADMAP 6단계 줄(0001~0007, 0007 상한, 검사 안내)·CLAUDE.md test:db 줄에 0007, ROADMAP 검사 todo 지움 | test:db 61 통과·todo 0 | VERIFY
 2026-12-05 10:36 | VERIFY | 문서 커밋(326b0c0) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, DATA-MODEL·CHANGELOG 남음)
 2026-12-05 12:24 | EVAL | 0007 문서·ROADMAP 검사 목표 채점(반복 5회): 12/14, DATA-MODEL·CHANGELOG 남음 | 목표 닫음 | PLAN
+2026-12-05 12:32 | PLAN | 후보 5개 채점, A(DATA-MODEL·CHANGELOG에 0007 + 날짜 틀린 평가 기록 바로잡기, 8점) 고름, 작업 3개 | 목표 정함 | RESEARCH
