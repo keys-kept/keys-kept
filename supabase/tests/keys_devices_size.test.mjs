@@ -6,8 +6,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { freshDb } from './pglite.mjs';
 
-// 0007이 들어가기 전에는 실패하는 것이 맞다. 0007을 넣으면 todo를 지운다.
-const TODO = { todo: '0007_keys_devices_size.sql 전' };
 
 const K1 = '00000000-0000-0000-0000-0000000003a1';
 const D1 = '00000000-0000-0000-0000-0000000003d1';
@@ -40,12 +38,12 @@ test('감싼 키 1024바이트까지는 받는다', async () => {
   await putKey({ bytes: 1024 });
 });
 
-test('감싼 키가 1024바이트를 넘으면 거절한다', TODO, async () => {
+test('감싼 키가 1024바이트를 넘으면 거절한다', async () => {
   const { putKey } = await setup();
   await assert.rejects(putKey({ bytes: 1025 }), /items_keys_wrapped_size/);
 });
 
-test('kdf JSON이 1024바이트를 넘으면 거절한다', TODO, async () => {
+test('kdf JSON이 1024바이트를 넘으면 거절한다', async () => {
   const { putKey } = await setup();
   await assert.rejects(putKey({ kdf: { ...KDF, pad: 'x'.repeat(1024) } }), /items_keys_kdf_size/);
 });
@@ -60,12 +58,12 @@ test('기기 이름 200자·platform 50자까지는 받는다', async () => {
   await putDevice({ name: 'x'.repeat(200), platform: 'x'.repeat(50) });
 });
 
-test('기기 이름 200자를 넘으면 거절한다', TODO, async () => {
+test('기기 이름 200자를 넘으면 거절한다', async () => {
   const { putDevice } = await setup();
   await assert.rejects(putDevice({ name: 'x'.repeat(201) }), /devices_name_size/);
 });
 
-test('platform 50자를 넘으면 거절한다', TODO, async () => {
+test('platform 50자를 넘으면 거절한다', async () => {
   const { putDevice } = await setup();
   await assert.rejects(putDevice({ platform: 'x'.repeat(51) }), /devices_platform_size/);
 });
