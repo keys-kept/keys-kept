@@ -170,3 +170,4 @@
 2026-12-05 14:25 | BUILD | 날짜 바로잡음 메모(DECISIONS 끝 절 + LOG 한 줄), 원문 그대로 | git diff 덧붙임뿐(삭제 0), 줄 번호 재확인 | VERIFY
 2026-12-05 14:29 | VERIFY | 날짜 바로잡음 메모(800c9d0) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | BUILD(SPEC 이름 검사)
 2026-12-05 14:31 | BUILD | SPEC 이름 검사 테스트(specNames.test.ts) + SPEC 3.2·3.3에 구현 이름 | 처음 DriveBackend·SupabaseBackend로 실패 → 고친 뒤 core 202 통과, tsc·eslint 0 | VERIFY
+2026-12-05 14:35 | VERIFY | SPEC 이름 검사(716b454) 뒤 전체 검사 | test core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | BUILD(CLAUDE.md 한 마디)
