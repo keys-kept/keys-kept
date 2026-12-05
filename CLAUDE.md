@@ -39,7 +39,7 @@ docs/              스펙 · 데이터 모델 · 아키텍처 · 로드맵
 ```
 
 ## 명령
-- `pnpm i` / `pnpm -r test` / `pnpm --filter core test --watch`
+- `pnpm i` / `pnpm -r test` / `pnpm --filter core test --watch` (core 테스트는 내보낸 저장소 클래스 `…Backend`·`…Fs` 이름이 `docs/SPEC.md`에 있는지도 본다: `packages/core/src/sync/specNames.test.ts`)
 - `pnpm --filter web dev` (localhost:5173)
 - `pnpm --filter @vault/web e2e` (Playwright, 설치된 Chrome 사용. 화면 흐름 25개: 패스키는 가상 인증기, 자동 백업·코드 폴더 연결은 가상 폴더(OPFS), 두 기기 동기화는 가짜 Drive)
 - `node apps/web/scripts/csp-check.mjs` (배포 빌드의 CSP 점검, `pnpm --filter @vault/web preview` 필요)

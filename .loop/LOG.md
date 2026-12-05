@@ -171,3 +171,4 @@
 2026-12-05 14:29 | VERIFY | 날짜 바로잡음 메모(800c9d0) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | BUILD(SPEC 이름 검사)
 2026-12-05 14:31 | BUILD | SPEC 이름 검사 테스트(specNames.test.ts) + SPEC 3.2·3.3에 구현 이름 | 처음 DriveBackend·SupabaseBackend로 실패 → 고친 뒤 core 202 통과, tsc·eslint 0 | VERIFY
 2026-12-05 14:35 | VERIFY | SPEC 이름 검사(716b454) 뒤 전체 검사 | test core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | BUILD(CLAUDE.md 한 마디)
+2026-12-05 14:36 | BUILD | CLAUDE.md 명령 줄에 SPEC 이름 검사 한 마디(specNames.test.ts) | 경로 확인, 작업 목록 3개 모두 끝 | VERIFY
