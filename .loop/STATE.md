@@ -1,6 +1,6 @@
 목표: DATA-MODEL과 CHANGELOG에 0007(items_keys·devices 칸 상한)을 적어 문서 네 곳을 맞추고, 날짜가 틀린 루프 기록을 바로잡는다.
 완료 기준: DATA-MODEL 크기 상한 줄과 CHANGELOG App Unreleased가 0007과 SQL의 실제 값(키·kdf 1024바이트, 이름 200자, platform 50자)을 적는다. `.loop/eval`에 2026-12-06 파일이 없다. 앱·SQL 코드는 그대로, `pnpm test:db` 통과.
-다음 단계: VERIFY
+다음 단계: EVAL
 작업 목록:
 - [x] DATA-MODEL 크기 상한 줄에 0007 — 완료 기준: 숫자가 `0007_keys_devices_size.sql`과 같음, `grep -c 0007 docs/DATA-MODEL.md` ≥ 1 → numbers.mjs에서 0007·1024·200·50 모두 true, 앱 값은 SQL 머리말(72바이트, 81~88자)과 같은 말
 - [x] CHANGELOG App Unreleased, 0006 문장 뒤에 한 문장 — 완료 기준: 사용자 관점(앱 값보다 넉넉해 평소엔 영향 없음), 숫자가 SQL과 같음 → "Pro backend" 문단의 0006 끝 문장 뒤 한 문장, numbers.mjs에서 0007·1024·200·50 true
