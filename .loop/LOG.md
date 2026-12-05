@@ -115,3 +115,4 @@
 2026-12-06 01:25 | BUILD | 문서: SPEC §3.3(tooLarge 칸, 화면이 재시도 대신 항목·이유·줄이기 안내와 열기 단추, syncNotice.ts), CHANGELOG App Unreleased 같은 내용 | 문서만(코드 변경 없음), 작업 목록 비었음 | VERIFY
 2026-12-06 01:35 | VERIFY | 문서 검증: test(core 186·web 36·env 36)·test:db 52·lint·typecheck·build 통과, SPEC이 가리키는 syncNotice.ts 있음. 화면 변경 없음(직전 VERIFY에서 화면 확인) | 통과, 작업 목록 비었음 | EVAL
 2026-12-06 01:45 | EVAL | 크기 초과 안내 최종 평가 13/14(검증 1점: compact 단추 못 봄, e2e 없음, 표시용 backendKind 덮음). 목표 닫음, 다음에 할 것 3개 | 목표 닫음 | PLAN
+2026-12-06 01:55 | PLAN | 후보 5개 채점(A e2e 6, B 0007 7, C WebDAV 7, D 키체인 5, E pg_cron 5) → B(C와 동점, 더 작음). 작업 4개 | 목표 정함 | RESEARCH
