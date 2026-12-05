@@ -181,3 +181,6 @@
 2026-12-05 14:58 | BUILD | SPEC §3.2.1·ROADMAP 11-2에 고른 안(지금 동기화 앱 폴더, VITE_WEBDAV_ORIGINS는 승인 뒤) 한 줄 | test:db 61·core 202 통과 | VERIFY
 2026-12-05 15:03 | VERIFY | SPEC·ROADMAP WebDAV 고른 안 줄 뒤 전체 검사 | 통과: core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 0 | BUILD
 2026-12-05 15:04 | BUILD | INBOX에 A안(VITE_WEBDAV_ORIGINS) 승인 요청: 하려던 것·왜·준비·승인 뒤 작업 4개 | 항목 추가, 코드 변화 없음 | VERIFY
+2026-12-05 15:07 | VERIFY | INBOX A안 승인 요청 뒤 전체 검사 | 통과: core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 0 | EVAL
+2026-12-05 15:07 | EVAL | WebDAV CORS·CSP 목표 채점(eval/2026-12-05-webdav-csp.md) | 14/14, 목표 닫음 | PLAN
+2026-12-05 15:07 | 멈춤 | 사용자 요청으로 루프(크론 7ba6991d) 중지, 남은 VERIFY·EVAL까지 마무리 | 목표 없음 | (다시 시작하면 PLAN)
