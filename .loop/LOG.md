@@ -141,3 +141,4 @@
 2026-12-05 13:02 | BUILD | 가짜 WebDAV 서버(fakeDav.ts: PROPFIND·GET·PUT·DELETE·MKCOL, ETag·If-Match·If-None-Match, 이름공간 4가지) + WebDavFs.test.ts 10개를 it.fails로, WebDavFs는 빈 껍데기 | 10개 예상대로 실패, core 186 통과, lint·tsc 통과 | VERIFY
 2026-12-05 13:05 | VERIFY | 가짜 WebDAV·실패 테스트 커밋(286ea55) 뒤 전체 검사: core 186(+10 expected fail, +1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | BUILD(WebDavFs 구현)
 2026-12-05 13:08 | BUILD | WebDavFs 구현(PROPFIND Depth 1 + 접두사 무관 href 정규식, GET 404→null, PUT 409→MKCOL→다시 PUT, DELETE 404 무시, Basic 인증, fetch 주입, 의존성 없음), it.fails→it, index.ts 내보내기 | WebDavFs 10 통과, core 196, tsc·eslint 통과 | VERIFY(그 뒤 반복 5회라 EVAL)
+2026-12-05 13:11 | VERIFY | WebDavFs 커밋(7433037) 뒤 전체 검사: core 196(+1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, 작업 3개 남음)

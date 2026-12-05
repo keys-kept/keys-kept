@@ -1,6 +1,6 @@
 목표: STRATEGY 계획 11의 WebDAV 저장소를 core에 `WebDavFs`(FolderFs 구현)로 넣어 기존 FolderBackend로 쓰게 하고, ETag If-Match로 동시 쓰기를 서버에서 막는다. 화면 연결은 하지 않는다.
 완료 기준: `packages/core/src/sync/webdav/WebDavFs.ts`가 FolderFs를 구현하고, 가짜 WebDAV 서버 테스트(PROPFIND·GET·PUT·DELETE·MKCOL, 접두사 4가지, 404·409)와 동시 쓰기에서 한쪽이 ConflictError가 되는 테스트가 `pnpm -r test`에서 통과. 요청 본문·경로에 평문 없음. 새 런타임 의존성 없음. 문서(SPEC·ROADMAP 11-2)가 "core만, 화면 연결 전(CORS·CSP)"이라고 적음.
-다음 단계: VERIFY
+다음 단계: EVAL
 작업 목록:
 - [x] 실패하는 테스트: 가짜 WebDAV 서버(fetch 함수, 메모리, ETag) + `WebDavFs.test.ts`(목록·읽기·쓰기·지우기, href 접두사 4가지·퍼센트 인코딩, 404→null, 409→MKCOL 후 PUT, Authorization 헤더) — 완료 기준: 구현 없이 실패, 실패 이유 확인 → it.fails 10개(구현이 not implemented를 던져 실패), core 186 통과, lint·tsc 통과. 가짜 서버는 src/sync/webdav/fakeDav.ts
 - [x] `WebDavFs` 구현(fetch 주입, href 정규식, 의존성 없음) — 완료 기준: 위 테스트 통과, `new FolderBackend({ fs: new WebDavFs(...) })`로 FolderBackend 테스트와 같은 시나리오 통과 → it.fails 10개를 it으로, 10 통과(FolderBackend와 함께 put·list·delete 포함), core 196, index.ts에서 내보냄
