@@ -174,3 +174,4 @@
 2026-12-05 14:36 | BUILD | CLAUDE.md 명령 줄에 SPEC 이름 검사 한 마디(specNames.test.ts) | 경로 확인, 작업 목록 3개 모두 끝 | VERIFY
 2026-12-05 14:42 | VERIFY | 목표(문서·루프 기록 어긋남 알아채기) 전체 검사 | 통과: core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 0 | EVAL
 2026-12-05 14:43 | EVAL | 문서·루프 기록 어긋남 알아채기 목표 채점(eval/2026-12-05-docs-drift.md) | 14/14, 0점 없음 → 목표 닫음 | PLAN
+2026-12-05 14:46 | PLAN | 후보 5개 채점(DECISIONS), WebDAV 화면 연결의 CORS·CSP 설계 고름(7점), 작업 3개 | 목표 설정 | RESEARCH
