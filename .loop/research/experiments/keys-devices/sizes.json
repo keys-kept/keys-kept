@@ -1,0 +1,13 @@
+{
+ "rows": 1,
+ "wrappedKey": 72,
+ "wrappedKeyRecovery": 72,
+ "kdfText": 81,
+ "kdfRecoveryText": 81,
+ "kdf": {
+  "alg": "argon2id",
+  "salt": "5jLIUY97lKg9krDdGThcUQ==",
+  "opslimit": 1,
+  "memlimit": 8192
+ }
+}

@@ -116,3 +116,4 @@
 2026-12-06 01:35 | VERIFY | 문서 검증: test(core 186·web 36·env 36)·test:db 52·lint·typecheck·build 통과, SPEC이 가리키는 syncNotice.ts 있음. 화면 변경 없음(직전 VERIFY에서 화면 확인) | 통과, 작업 목록 비었음 | EVAL
 2026-12-06 01:45 | EVAL | 크기 초과 안내 최종 평가 13/14(검증 1점: compact 단추 못 봄, e2e 없음, 표시용 backendKind 덮음). 목표 닫음, 다음에 할 것 3개 | 목표 닫음 | PLAN
 2026-12-06 01:55 | PLAN | 후보 5개 채점(A e2e 6, B 0007 7, C WebDAV 7, D 키체인 5, E pg_cron 5) → B(C와 동점, 더 작음). 작업 4개 | 목표 정함 | RESEARCH
+2026-12-05 10:22 | RESEARCH | items_keys·devices 상한: 앱 값 실측(키 72B, kdf 81자, 1행, devices 미사용), PGlite에서 check는 됨·행 수 트리거는 upsert를 막음 → 상한 1024B/200자/50자, 행 수 뺌 | 목표 유지 | BUILD
