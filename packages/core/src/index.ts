@@ -36,6 +36,8 @@ export { newShareIdentity, recipientOf, recipientFingerprint, isShareRecipient, 
 export type { ShareIdentity } from './secrets/share';
 export { FolderBackend, MemoryFolderFs } from './sync/folder/FolderBackend';
 export type { FolderFs } from './sync/folder/FolderBackend';
+export { WebDavFs } from './sync/webdav/WebDavFs';
+export type { WebDavFsOptions } from './sync/webdav/WebDavFs';
 export { generateSecret } from './secrets/generate';
 export type { GenerateKind } from './secrets/generate';
 export { sealEnv, openEnv, envAgeFileName, EnvPassphraseError } from './secrets/envage';
