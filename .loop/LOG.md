@@ -175,3 +175,4 @@
 2026-12-05 14:42 | VERIFY | 목표(문서·루프 기록 어긋남 알아채기) 전체 검사 | 통과: core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 0 | EVAL
 2026-12-05 14:43 | EVAL | 문서·루프 기록 어긋남 알아채기 목표 채점(eval/2026-12-05-docs-drift.md) | 14/14, 0점 없음 → 목표 닫음 | PLAN
 2026-12-05 14:46 | PLAN | 후보 5개 채점(DECISIONS), WebDAV 화면 연결의 CORS·CSP 설계 고름(7점), 작업 3개 | 목표 설정 | RESEARCH
+2026-12-05 14:51 | RESEARCH | WebDAV CORS·CSP 5종 출처·반례 3번·실험 1개(meta CSP 실행 중 넓히기) | 실행 중 못 넓힘 확인, 고른 안 = 지금 D(동기화 앱 폴더) + A(빌드 때 주소)는 승인 뒤 | BUILD

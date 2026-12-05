@@ -316,3 +316,7 @@
 | E. WebDAV 화면 연결의 막힌 점(CORS·CSP) 설계를 정해 문서로 + 승인 요청 (지난 평가 2) | 2 | 0 | 2 | 1 | 2 | **7** |
 
 고름: E(7). ROADMAP 11-2에서 사용자에게 보이는 다음 한 걸음(B)을 막는 것이 바로 이 설계라서, 구현 전에 정한다. CSP를 넓히는 것은 보안 통제를 바꾸는 일이라 루프가 혼자 구현하지 않고, 설계와 고른 안을 문서에 적은 뒤 INBOX로 승인을 묻는다(구현은 승인 뒤 다른 목표). 지금 CSP는 Supabase 주소를 빌드할 때 넣는 방식(vite.config.ts 25줄 `supabaseOrigins`)이라 같은 방식이 후보가 된다.
+
+## 2026-12-05 RESEARCH: WebDAV CORS·CSP (근거 .loop/research/2026-12-05-webdav-csp.md)
+- meta CSP는 실행 중에 넓힐 수 없다(실험: 더하기·바꾸기·지우기 모두 막힘, Chrome 158). 그래서 "사용자가 고른 주소를 그때그때 허용"은 웹에서 불가.
+- 고른 안: 지금은 D(Nextcloud 같은 서버의 데스크톱 동기화 앱이 맞추는 폴더를 기존 폴더 저장소로 고르게 안내 — 보안 통제 변화 없음). A(빌드 때 `VITE_WEBDAV_ORIGINS`, supabaseOrigins와 같은 방식)는 CSP 허용 목록을 늘리는 일이라 INBOX로 승인을 묻는다. B(`connect-src https:`, KeeWeb 방식)는 CSP의 유출 방어를 버리므로 버림. C(Tauri http 플러그인)는 Tauri 앱이 생기면 다시 본다.

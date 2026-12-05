@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05T05:50:24.456Z",
+  "chrome": "158.0.8127.108",
+  "results": {
+    "none": {
+      "result": "blocked:TypeError",
+      "consoleErrors": [
+        "Connecting to 'http://127.0.0.1:60451/x' violates the following Content Security Policy directive: \"connect-src 'self'\".",
+        "Fetch API cannot load http://127.0.0.1:60451/x. Refused to connect because it violates the document's Content Security P"
+      ]
+    },
+    "add-meta": {
+      "result": "blocked:TypeError",
+      "consoleErrors": [
+        "Connecting to 'http://127.0.0.1:60451/x' violates the following Content Security Policy directive: \"connect-src 'self'\".",
+        "Fetch API cannot load http://127.0.0.1:60451/x. Refused to connect because it violates the document's Content Security P"
+      ]
+    },
+    "edit-meta": {
+      "result": "blocked:TypeError",
+      "consoleErrors": [
+        "Connecting to 'http://127.0.0.1:60451/x' violates the following Content Security Policy directive: \"connect-src 'self'\".",
+        "Fetch API cannot load http://127.0.0.1:60451/x. Refused to connect because it violates the document's Content Security P"
+      ]
+    },
+    "remove-meta": {
+      "result": "blocked:TypeError",
+      "consoleErrors": [
+        "Connecting to 'http://127.0.0.1:60451/x' violates the following Content Security Policy directive: \"connect-src 'self'\".",
+        "Fetch API cannot load http://127.0.0.1:60451/x. Refused to connect because it violates the document's Content Security P"
+      ]
+    }
+  }
+}
