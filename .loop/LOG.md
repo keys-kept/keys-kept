@@ -106,3 +106,4 @@
 2026-12-05 23:30 | PLAN | 후보 5개 채점(A 화면에 크기 초과 알리기 8, B 0007 7, C WebDAV 7, D 키체인 5, E pg_cron 5) → A. 지금 화면은 크기 초과도 '저장소에 닿지 못했습니다·재시도'로 안내. 작업 5개 | 목표 정함 | RESEARCH
 2026-12-05 23:45 | RESEARCH | 크기 초과 알림: 저장소 안(지금 '저장소에 닿지 못했습니다·재시도'), NN/g 지침, Obsidian·Joplin·Bitwarden 사례, 실험(세션 status에 id가 문자열 안에만) | 계획 보강(tooLarge 칸, 열기 단추), GitHub 메타는 API 한도로 일부 확인 못 함 | BUILD
 2026-12-05 23:55 | BUILD | core: SyncStatus error에 tooLarge?: string[](크기 초과 항목 id). 엔진 테스트 기대값 먼저 바꿔 실패 확인 → 구현. 세션 테스트(두 기기: 큰 항목은 A status에, 작은 항목은 B에 도착) 추가 | core 186 통과·typecheck·lint 통과 | VERIFY
+2026-12-06 00:05 | VERIFY | tooLarge 칸 검증: test(core 186·web 32·env 36)·test:db 52·lint·typecheck·build 통과. 화면 변경 없음(타입만 넓힘) | 통과 | BUILD
