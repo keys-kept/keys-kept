@@ -68,3 +68,4 @@
 2026-12-05 16:20 | BUILD | 0005_functions_no_anon.sql: put_item·delete_my_account에서 anon 실행 권한 회수. todo 테스트를 실제로 바꿔 실패 확인 후 구현, authenticated는 그대로 | test:db 23 통과 | VERIFY
 2026-12-05 16:30 | VERIFY | 0005 검증: test(core 182·web 32·env 36)·test:db 23·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 16:40 | BUILD | delete_my_account 테스트 2개: A 삭제 뒤 A의 users·items_keys·items·devices 0, B 그대로 / anon 거절·아무것도 안 지워짐. 함수는 이미 맞아 SQL 변경 없음. 'where id = auth.uid()'를 빼면 테스트가 실패하는 것 확인 후 되돌림. 첫 시도는 셸이 \x00을 NUL로 바꿔 실패 → decode()로 | test:db 25 통과 | VERIFY
+2026-12-05 16:50 | VERIFY | delete_my_account 테스트 검증: test(core 182·web 32·env 36)·test:db 25·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
