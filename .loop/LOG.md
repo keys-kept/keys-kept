@@ -95,3 +95,4 @@
 2026-12-05 21:20 | PLAN | 후보 5개 채점, Pro 서버 항목 크기 상한 7점으로 고름(items.ciphertext에 크기 제한 없음), 작업 5개 | 목표 정함 | RESEARCH
 2026-12-05 21:35 | RESEARCH | 항목 크기: 패딩 규칙·서버 check 없음·SyncEngine outbox 막힘 확인, Bitwarden·Zotero 한도와 불만 사례, PGlite에서 bytea check가 put_item을 막는지 직접 확인. 상한 암호문 2MiB로 정하고 core 작업 추가 | 계획 보강 | BUILD
 2026-12-05 21:50 | BUILD | item_size.test.mjs: 암호문 2MiB 통과, 2MiB+1(put_item·직접 insert)·nonce 23/25B·aad 1KiB 넘음 거절을 todo 4개로 기록(지금은 실패 확인) | test:db 48 통과·todo 4 | VERIFY
+2026-12-05 22:00 | VERIFY | 크기 테스트 검증: test(core 182·web 32·env 36)·test:db 48 통과·todo 4(0006 전 실패 기록)·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
