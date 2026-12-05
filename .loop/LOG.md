@@ -147,3 +147,4 @@
 2026-12-05 13:21 | RESEARCH | 질문 4개: If-Match 강한 비교(RFC 9110), 서버별 지원(sabre/dav 412, x/net/webdav 무시, nginx gzip ETag 제거, Nextcloud #66473 약한 ETag), 412 처리 경로(SyncEngine ConflictError→resolve), 다른 도구(rclone 안 씀, Joplin LOCK). 실험 ifmatch.test.ts: devA 204·devB 412 | 설계 확정(강한 ETag만, W/는 조건 없이) | BUILD
 2026-12-05 13:23 | BUILD | 동시 쓰기 막기: 실패 테스트 3개(동시 put → 한쪽 ConflictError, If-None-Match:*/If-Match 헤더, 약한 ETag면 조건 없이) 중 2개 실패 확인 → FolderFs 선택 함수 readTagged·writeIf, WebDavFs(강한 ETag만, 412→false), FolderBackend.put(412면 다시 읽어 ConflictError), fakeDav weakEtags·강한 비교 | core 199 통과, tsc·eslint 통과 | VERIFY
 2026-12-05 13:29 | VERIFY | 동시 쓰기 막기(7b910dc) 뒤 전체 검사 | test core 199(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | BUILD(평문 검사)
+2026-12-05 13:30 | BUILD | WebDAV 평문 검사 테스트 2개(두 기기 동기화 뒤 요청 전체에 표식 없음, 평문 PUT은 검사가 잡음) | core 201 통과, tsc·eslint 0 | VERIFY

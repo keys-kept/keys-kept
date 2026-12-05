@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { ready } from '../../crypto/sodium';
+import { LocalStore } from '../../store/LocalStore';
+import { VaultSession } from '../../session/VaultSession';
+import { fastKdfParams } from '../../test/params';
 import { ConflictError } from '../SyncBackend';
 import { FolderBackend } from '../folder/FolderBackend';
 import type { EncryptedItem } from '../../model/types';
@@ -135,5 +139,53 @@ describe('WebDavFs + FolderBackend: 두 기기가 같은 항목을 동시에 쓸
     await A.put(item('a', 2, '2026-11-02T00:00:00.000Z'));
     expect(JSON.parse(dav.files.get('a.enc')!.text).version).toBe(2);
     expect(dav.requests.filter((r) => r.method === 'PUT').every((r) => r.headers['if-match'] === undefined)).toBe(true);
+  });
+});
+
+describe('WebDavFs: 서버로 가는 요청에 평문이 없다 (절대 규칙 2)', () => {
+  beforeAll(ready);
+  let storeA: LocalStore;
+  let storeB: LocalStore;
+  beforeEach(() => {
+    storeA = new LocalStore(`wa-${Math.random()}`);
+    storeB = new LocalStore(`wb-${Math.random()}`);
+  });
+  afterEach(async () => {
+    await storeA.destroy();
+    await storeB.destroy();
+  });
+
+  const PLAIN = ['WEBDAV_MARKER_KEY', 'webdav-secret-value-789', 'rotated-dav-value-012', 'dav-shop-folder', 'dav-memo-body'];
+  /** 가짜 서버가 받은 모든 요청의 주소·헤더·본문에서 찾는다 */
+  const leaks = (dav: ReturnType<typeof fakeDav>) => {
+    const seen = dav.requests.map((r) => [r.method, r.path, JSON.stringify(r.headers), r.body].join(' ')).join('\n');
+    return PLAIN.filter((p) => seen.includes(p) || seen.includes(encodeURIComponent(p)));
+  };
+
+  it('두 기기가 WebDAV로 키를 주고받아도 요청 어디에도 제목·값·폴더명이 없다', async () => {
+    const dav = fakeDav({ collection: false });
+    const fsFor = () => new WebDavFs({ url: URL_, username: 'u', password: 'app-pass', fetch: dav.fetch as unknown as typeof fetch });
+    const A = new VaultSession({ store: storeA, backend: new FolderBackend({ fs: fsFor() }), deviceId: 'pc', kdfParams: fastKdfParams });
+    const B = new VaultSession({ store: storeB, backend: new FolderBackend({ fs: fsFor() }), deviceId: 'laptop', kdfParams: fastKdfParams });
+    await A.setup('pw');
+    const k = await A.save({ title: 'WEBDAV_MARKER_KEY', folder: 'dav-shop-folder', body: 'dav-memo-body', secret: { value: 'webdav-secret-value-789', env: 'prod', usedIn: ['pc'] } });
+    await A.sync();
+    await B.unlock('pw');
+    await B.sync();
+    expect(B.get(k.id)?.secret?.value).toBe('webdav-secret-value-789');
+    await B.save({ id: k.id, secret: { value: 'rotated-dav-value-012', env: 'prod', usedIn: ['pc', 'laptop'] } });
+    await B.sync();
+    await A.sync();
+    expect(A.get(k.id)?.secret?.value).toBe('rotated-dav-value-012');
+
+    expect(dav.requests.some((r) => r.method === 'PUT' && r.path.endsWith('.enc'))).toBe(true);
+    expect(leaks(dav)).toEqual([]);
+  });
+
+  it('검사 자체가 잡는지: 평문을 그대로 PUT하면 찾아낸다', async () => {
+    const dav = fakeDav();
+    const fs = new WebDavFs({ url: URL_, username: 'u', password: 'app-pass', fetch: dav.fetch as unknown as typeof fetch });
+    await fs.write('WEBDAV_MARKER_KEY.enc', '{"secret":"webdav-secret-value-789"}');
+    expect(leaks(dav)).toEqual(['WEBDAV_MARKER_KEY', 'webdav-secret-value-789']);
   });
 });
