@@ -83,3 +83,4 @@
 2026-12-05 19:00 | BUILD | 문서 맞춤: CLAUDE.md test:db 줄(0003 storage 정책 포함, 흉내 한계), ROADMAP 6단계 줄(0001~0005 전부 PGlite 테스트, 운영 storage 확인은 미실행), CHANGELOG, INBOX 진짜 Supabase 항목 | 작업 목록 끝 | VERIFY
 2026-12-05 19:10 | VERIFY | 문서 맞춤 뒤 검증: test(core 182·web 32·env 36)·test:db 36·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략. 작업 목록 비어 있음 | 통과 | EVAL
 2026-12-05 19:20 | EVAL | storage 정책 목표 채점 14/14(.loop/eval/2026-12-05-storage-policy.md), 목표 닫음 | 목표 닫음 | PLAN
+2026-12-05 19:35 | PLAN | 후보 5개 채점, backup-mail 굳히기(받는 주소 본인만·파일 이름 검사) 8점으로 고름, 작업 4개 | 목표 정함 | RESEARCH
