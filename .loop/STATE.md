@@ -1,6 +1,6 @@
 목표: `0003_backups_bucket.sql`의 "own backups" 정책을 PGlite 위 storage 흉내로 적용해, 사용자가 자기 폴더(`<user_id>/…`)의 백업만 다룰 수 있는지 자동 테스트한다.
 완료 기준: `pnpm test:db`에 0003이 포함되고, A는 backups 버킷의 `A/…`만 넣기·읽기·지우기, `B/…`와 다른 버킷과 A가 첫 폴더가 아닌 경로는 못 함, anon은 아무것도 못 함. 결함이 나오면 새 마이그레이션으로 고침.
-다음 단계: VERIFY
+다음 단계: BUILD
 작업 목록:
 - [x] storage 흉내: `storage.buckets`·`storage.objects`(RLS 켬)·`storage.foldername`을 Supabase 정의대로 `pglite.mjs`에 — 완료 기준: 0003이 오류 없이 적용, migrations 테스트 목록에 0003
 - [ ] 정책 테스트 `supabase/tests/storage.test.mjs` — 완료 기준: A·B·anon × 넣기·읽기·지우기, 다른 버킷, 첫 폴더가 아닌 경로, 이름 장난(`A/../B/x`, 빈 폴더) 기대대로
