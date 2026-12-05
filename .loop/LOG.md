@@ -87,3 +87,4 @@
 2026-12-05 19:50 | RESEARCH | backup-mail: Resend·Supabase 공식 문서, 메일 HTML 주입 권고 2건, Node 24 .ts 실행 직접 확인. 첨부 한도가 Base64 기준이라 원본 30MB~40MB 파일이 거절되는 결함 추가 발견 | 계획 보강 | BUILD
 2026-12-05 20:05 | BUILD | backup-mail 검사 모듈 check.ts(recipient·isBackupFileName·escapeHtml·fitsAttachment, 원본 30MB)와 테스트 4개. 모듈 없어 실패 확인 후 구현. supabase/tests glob으로 test:db에 자동 포함(작업 3도 확인) | test:db 40 통과 | VERIFY
 2026-12-05 20:15 | VERIFY | check.ts 검증: test(core 182·web 32·env 36)·test:db 40·lint·typecheck·build 통과. supabase/functions는 저장소 lint·typecheck 밖이라 check.ts를 tsc --strict로 따로 검사해 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
+2026-12-05 20:30 | BUILD | backup-mail 요청 처리를 handler.ts(Deps 주입)로 떼고 index.ts는 진짜 Supabase·Resend만 연결. 받는 주소 본인만·파일 이름 검사·HTML 이스케이프·원본 30MB 넘으면 링크. 가짜 의존성 테스트 7개(모듈 없어 실패 확인 후 구현), 폼 to를 다시 믿게 바꾸면 1개 실패 확인 후 되돌림. handler.ts tsc --strict 통과 | test:db 47 통과 | VERIFY
