@@ -70,3 +70,4 @@
 2026-12-05 16:40 | BUILD | delete_my_account 테스트 2개: A 삭제 뒤 A의 users·items_keys·items·devices 0, B 그대로 / anon 거절·아무것도 안 지워짐. 함수는 이미 맞아 SQL 변경 없음. 'where id = auth.uid()'를 빼면 테스트가 실패하는 것 확인 후 되돌림. 첫 시도는 셸이 \x00을 NUL로 바꿔 실패 → decode()로 | test:db 25 통과 | VERIFY
 2026-12-05 16:50 | VERIFY | delete_my_account 테스트 검증: test(core 182·web 32·env 36)·test:db 25·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 17:00 | BUILD | 문서: CHANGELOG App Unreleased에 0005, ROADMAP 6단계 줄·CLAUDE.md test:db 설명에 delete_my_account·권한 테스트, INBOX의 진짜 Supabase 확인 항목을 0005까지로. 파일 이름은 supabase/migrations와 같음 | 문서만 | VERIFY
+2026-12-05 17:10 | VERIFY | 문서 검증: test(core 182·web 32·env 36)·test:db 25·lint·typecheck·build 통과. 문서의 0005 파일 이름이 실제와 같음. 작업 목록 비었음 | 통과 | EVAL
