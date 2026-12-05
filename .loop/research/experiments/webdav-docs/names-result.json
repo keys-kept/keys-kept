@@ -1,0 +1,56 @@
+{
+ "SyncBackend": {
+  "exported": true,
+  "mentionedIn": [
+   "docs/SPEC.md",
+   "docs/ROADMAP.md",
+   "docs/STRATEGY.md",
+   "CLAUDE.md",
+   "packages/core/src/sync/SyncBackend.ts"
+  ]
+ },
+ "MemoryBackend": {
+  "exported": true,
+  "mentionedIn": [
+   "docs/SPEC.md",
+   "docs/ROADMAP.md",
+   "packages/core/src/sync/SyncBackend.ts"
+  ]
+ },
+ "DriveBackend": {
+  "exported": true,
+  "mentionedIn": [
+   "docs/ROADMAP.md",
+   "packages/core/src/sync/SyncBackend.ts"
+  ]
+ },
+ "FolderBackend": {
+  "exported": true,
+  "mentionedIn": [
+   "docs/ROADMAP.md",
+   "docs/DATA-MODEL.md",
+   "CLAUDE.md",
+   "packages/core/src/sync/SyncBackend.ts"
+  ]
+ },
+ "SupabaseBackend": {
+  "exported": true,
+  "mentionedIn": [
+   "docs/ROADMAP.md",
+   "CLAUDE.md",
+   "packages/core/src/sync/SyncBackend.ts"
+  ]
+ },
+ "WebDavFs": {
+  "exported": true,
+  "mentionedIn": []
+ },
+ "FolderFs": {
+  "exported": true,
+  "mentionedIn": []
+ },
+ "MemoryFolderFs": {
+  "exported": true,
+  "mentionedIn": []
+ }
+}

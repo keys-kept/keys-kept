@@ -252,3 +252,9 @@
 | E. 15-4c 파일 비밀번호를 OS 키체인에 (INBOX 답 기다림) | 2 | 2 | 0 | 0 | 1 | 5 |
 
 고름: A(7). 방향 2점: CLAUDE.md "다른 문서와 다르면 STRATEGY가 맞다"·작업 순서 4(ROADMAP 갱신)처럼 문서가 코드를 따라가야 하고, 지난 두 평가 모두 "문서가 코드와 맞는가"가 1점이었다. 검증 1점: 문장이라 경로·이름이 실제 파일·export와 같은지 grep으로만 확인.
+
+## 2026-12-05 RESEARCH: WebDavFs 문서
+- 작업 추가: DATA-MODEL 20줄(폴더 파일 배치)에도 WebDAV가 같은 배치임을 적는다. 저장소 형식 설명이 거기 있어서.
+- SPEC 소절은 짧게, 세부는 `WebDavFs.ts` 머리 주석으로 넘긴다(반례: 같은 말을 두 곳에 길게 쓰면 어긋난다).
+- TypeDoc 같은 생성기는 쓰지 않는다: SPEC·ROADMAP의 서술·상태를 만들지 못하고 개발 의존성이 는다. 검사는 names.mjs로 VERIFY에서.
+- STRATEGY 계획 11 문장은 그대로(WebDAV도 FolderBackend라는 SyncBackend 구현 위에 있음).
