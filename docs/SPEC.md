@@ -115,6 +115,12 @@
 - 토큰: refresh token은 PC에선 메모리/세션, 모바일에선 키체인.
 - 정책 메모: Drive 약관의 "앱 콘텐츠 백업" 조항 때문에 숨김 `appDataFolder`가 아니라 **사용자가 보는 폴더 + `drive.file`**을 쓴다. 사용자가 자기 파일을 자기 Drive에 동기화하는 형태.
 
+### 3.2.1 폴더·WebDAV (무료, 선택)
+- 폴더 하나를 저장소로 쓴다(`FolderBackend`). 파일 배치는 Drive와 같은 내용: `<id>.enc`(항목 암호문) + `vault.json`(열쇠 기록). 폴더를 읽고 쓰는 방법은 `FolderFs`로 받는다.
+- 로컬 폴더: 설정 > 동기화 > 폴더 (Chrome·Edge 데스크톱, File System Access, `apps/web/src/app/folderSync.ts`). 그 폴더는 Dropbox·iCloud·Syncthing이 옮긴다. 쓰기 전에 읽어 버전을 비교하지만, 두 기기가 거의 동시에 쓰면 나중 것이 남는다(서버가 없어 조건부 쓰기 불가).
+- WebDAV(`WebDavFs`, core만): Nextcloud 등 WebDAV 폴더를 `FolderFs`로 쓴다. 목록 PROPFIND(Depth 1), 읽기 GET, 쓰기 PUT(폴더가 없으면 MKCOL 뒤 다시), 지우기 DELETE, 앱 비밀번호로 기본 인증. 서버가 강한 ETag를 주면 조건부로 쓴다(새 파일 `If-None-Match: *`, 있는 파일 `If-Match`). 다른 기기가 먼저 써서 412가 오면 `ConflictError` → 충돌 사본(3.1). 약한 ETag(`W/`)나 ETag 없는 서버는 로컬 폴더처럼 조건 없이 쓴다. 자세한 것은 `packages/core/src/sync/webdav/WebDavFs.ts`.
+- WebDAV는 아직 화면에 연결하지 않았다: 브라우저에서 쓰려면 서버가 CORS를 허용해야 하고(Nextcloud 기본은 허용 안 함), 배포 빌드의 CSP `connect-src`(`apps/web/vite.config.ts`)에 그 주소가 있어야 한다.
+
 ### 3.3 Supabase (Pro, 유료)
 - 테이블 `items`, `items_keys`, `devices` + RLS `user_id = auth.uid()`. 스키마는 `docs/DATA-MODEL.md`, SQL은 `supabase/migrations/`.
 - Realtime 구독으로 즉시 반영. 첨부파일은 Storage 버킷(암호화 청크). 주간 자동 메일 백업(Edge Function + Resend).

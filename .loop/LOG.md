@@ -154,3 +154,4 @@
 2026-12-05 13:41 | RESEARCH | 문서 속 백엔드 이름 조사(실험 names.mjs: WebDavFs·FolderFs 문서 0곳), remotely-save·Joplin의 한계 문서, 반례 3검색 | 작업 1개 추가(DATA-MODEL), SPEC은 짧게 | BUILD
 2026-12-05 13:43 | BUILD | SyncBackend.ts 구현체 주석에 WebDavFs(FolderFs로 붙음, 조건부 쓰기, 화면 연결 전 CORS·CSP) | names.mjs: WebDavFs 문서 0곳→1곳, tsc·eslint 0 | VERIFY
 2026-12-05 13:47 | VERIFY | SyncBackend 주석(e2c8148) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | BUILD(SPEC §3)
+2026-12-05 13:49 | BUILD | SPEC §3.2.1 폴더·WebDAV 소절(파일 배치, 로컬 폴더 한계, WebDavFs 요청·조건부 쓰기, 화면 연결 전 CORS·CSP) | 적은 동작마다 테스트 이름 있음, names.mjs에서 SPEC에 WebDavFs | VERIFY
