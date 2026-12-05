@@ -121,6 +121,7 @@
 - 로컬 폴더: 설정 > 동기화 > 폴더 (Chrome·Edge 데스크톱, File System Access, `apps/web/src/app/folderSync.ts`). 그 폴더는 Dropbox·iCloud·Syncthing이 옮긴다. 쓰기 전에 읽어 버전을 비교하지만, 두 기기가 거의 동시에 쓰면 나중 것이 남는다(서버가 없어 조건부 쓰기 불가).
 - WebDAV(`WebDavFs`, core만): Nextcloud 등 WebDAV 폴더를 `FolderFs`로 쓴다. 목록 PROPFIND(Depth 1), 읽기 GET, 쓰기 PUT(폴더가 없으면 MKCOL 뒤 다시), 지우기 DELETE, 앱 비밀번호로 기본 인증. 서버가 강한 ETag를 주면 조건부로 쓴다(새 파일 `If-None-Match: *`, 있는 파일 `If-Match`). 다른 기기가 먼저 써서 412가 오면 `ConflictError` → 충돌 사본(3.1). 약한 ETag(`W/`)나 ETag 없는 서버는 로컬 폴더처럼 조건 없이 쓴다. 자세한 것은 `packages/core/src/sync/webdav/WebDavFs.ts`.
 - WebDAV는 아직 화면에 연결하지 않았다: 브라우저에서 쓰려면 서버가 CORS를 허용해야 하고(Nextcloud 기본은 허용 안 함), 배포 빌드의 CSP `connect-src`(`apps/web/vite.config.ts`)에 그 주소가 있어야 한다.
+- 그래서 지금은 WebDAV 서버의 데스크톱 동기화 앱(Nextcloud 클라이언트 등)이 맞추는 폴더를 위의 로컬 폴더 저장소로 고르게 한다(CSP 그대로). CSP는 앱이 도는 중에 넓힐 수 없어, 빌드할 때 주소를 넣는 안(`VITE_WEBDAV_ORIGINS`)은 허용 목록을 늘리는 일이라 승인 뒤에 만든다. 네 안의 비교는 `docs/SECURITY.md` "WebDAV 화면 연결: CORS와 CSP".
 
 ### 3.3 Supabase (Pro, 유료)
 - 구현: `SupabaseBackend` (`packages/core/src/sync/supabase/`).

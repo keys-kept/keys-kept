@@ -178,3 +178,4 @@
 2026-12-05 14:51 | RESEARCH | WebDAV CORS·CSP 5종 출처·반례 3번·실험 1개(meta CSP 실행 중 넓히기) | 실행 중 못 넓힘 확인, 고른 안 = 지금 D(동기화 앱 폴더) + A(빌드 때 주소)는 승인 뒤 | BUILD
 2026-12-05 14:52 | BUILD | SECURITY.md에 'WebDAV 화면 연결: CORS와 CSP' 절(4안 표, 실험 결과, 지금 D·A는 승인 뒤) | 문서 13줄, 코드 변화 없음, core 202 통과 | VERIFY
 2026-12-05 14:56 | VERIFY | SECURITY.md WebDAV CORS·CSP 절 뒤 전체 검사 | 통과: core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 0 | BUILD
+2026-12-05 14:58 | BUILD | SPEC §3.2.1·ROADMAP 11-2에 고른 안(지금 동기화 앱 폴더, VITE_WEBDAV_ORIGINS는 승인 뒤) 한 줄 | test:db 61·core 202 통과 | VERIFY
