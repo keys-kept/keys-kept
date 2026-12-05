@@ -158,3 +158,4 @@
 2026-12-05 13:53 | VERIFY | SPEC §3.2.1(0b8bbee) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | EVAL(반복 5회, ROADMAP·DATA-MODEL 남음)
 2026-12-05 13:55 | EVAL | WebDavFs 문서 목표 채점 | 12/14(목표 1·문서 1, 나머지 2), 0점 없음 → 목표 닫음, 다음에 할 것 3개 | PLAN
 2026-12-05 13:58 | PLAN | 후보 5개 채점, A(ROADMAP·DATA-MODEL에 WebDAV + 날짜 바로잡음 메모, 7점) 고름, 작업 3개 | DECISIONS·STATE 기록 | RESEARCH
+2026-12-05 14:02 | RESEARCH | 루프 기록 날짜 조사(실험 misdated.sh: 미래 시각 LOG 56~118, 실제 09:2x~10:15), 바로잡음 관행, ROADMAP 하위 줄 관례 | 작업 3 범위 넓힘 | BUILD
