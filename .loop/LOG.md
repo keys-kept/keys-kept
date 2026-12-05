@@ -143,3 +143,4 @@
 2026-12-05 13:08 | BUILD | WebDavFs 구현(PROPFIND Depth 1 + 접두사 무관 href 정규식, GET 404→null, PUT 409→MKCOL→다시 PUT, DELETE 404 무시, Basic 인증, fetch 주입, 의존성 없음), it.fails→it, index.ts 내보내기 | WebDavFs 10 통과, core 196, tsc·eslint 통과 | VERIFY(그 뒤 반복 5회라 EVAL)
 2026-12-05 13:11 | VERIFY | WebDavFs 커밋(7433037) 뒤 전체 검사: core 196(+1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, 작업 3개 남음)
 2026-12-05 13:13 | EVAL | WebDAV 목표 채점(반복 5회): 12/14(목표 1·문서 1), WebDavFs·가짜 서버 테스트는 됨, If-Match·평문 검사·문서 남음 | 목표 닫음 | PLAN
+2026-12-05 13:16 | PLAN | 후보 5개 채점, A(WebDAV If-Match 동시 쓰기 막기 + 평문 검사 + 문서, 7점) 고름, 작업 3개로 줄임(반복 5회 초과 방지) | 목표 정함 | RESEARCH
