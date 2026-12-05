@@ -180,3 +180,4 @@
 2026-12-05 14:56 | VERIFY | SECURITY.md WebDAV CORS·CSP 절 뒤 전체 검사 | 통과: core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 0 | BUILD
 2026-12-05 14:58 | BUILD | SPEC §3.2.1·ROADMAP 11-2에 고른 안(지금 동기화 앱 폴더, VITE_WEBDAV_ORIGINS는 승인 뒤) 한 줄 | test:db 61·core 202 통과 | VERIFY
 2026-12-05 15:03 | VERIFY | SPEC·ROADMAP WebDAV 고른 안 줄 뒤 전체 검사 | 통과: core 202(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 0 | BUILD
+2026-12-05 15:04 | BUILD | INBOX에 A안(VITE_WEBDAV_ORIGINS) 승인 요청: 하려던 것·왜·준비·승인 뒤 작업 4개 | 항목 추가, 코드 변화 없음 | VERIFY

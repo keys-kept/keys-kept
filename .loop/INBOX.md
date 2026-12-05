@@ -27,3 +27,10 @@
 - 왜 멈췄나: 이 기기에 Deno·Docker가 없고, 실발송은 Resend 계정과 키가 필요하다(루프 절대 규칙 4·5: 비밀값, 계정). 요청 처리(`handler.ts`)는 Node에서 가짜 의존성으로 7개 테스트가 통과한다.
 - 준비해 둔 것: Docker를 켠 뒤 `npx -y supabase@3.5.0 start` → `supabase/functions/.env`에 `RESEND_API_KEY`(사람이 넣음, 커밋 금지) → `npx supabase functions serve backup-mail` → 로그인 토큰으로 `vault-YYYY-MM-DD.age` 파일을 POST. 다른 `to`를 주면 400이 나와야 한다.
 - 답:
+
+## 2026-12-05 · WebDAV 주소를 빌드할 때 CSP에 넣는 안(A안) 승인
+- 하려던 것: 직접 빌드하는 사람이 `apps/web/.env`에 `VITE_WEBDAV_ORIGINS=https://cloud.example.com`처럼 적으면, 그 주소를 배포 빌드 CSP `connect-src`에 더하고 설정 > 동기화에 WebDAV(주소·사용자·앱 비밀번호)를 보이게 하기. 지금 Supabase 주소를 넣는 방식(`apps/web/vite.config.ts`의 `supabaseOrigins`)과 같다. 변수가 없으면 CSP와 화면은 지금과 똑같다.
+- 왜 멈췄나: CSP 허용 목록을 늘리는 일은 보안 통제를 바꾸는 것이라 루프가 혼자 하지 않는다. 또 WebDAV 앱 비밀번호를 기기에 어떻게 둘지(지금 규칙상 `sealLocal`로 itemsKey에 잠그는 것이 맞아 보임)를 정해야 해서 절대 규칙 4("인증 방식 변경")에 닿을 수 있다.
+- 준비해 둔 것: 네 안의 비교와 고른 이유 `docs/SECURITY.md` "WebDAV 화면 연결: CORS와 CSP", 근거 `.loop/research/2026-12-05-webdav-csp.md`(meta CSP는 앱이 도는 중에 넓힐 수 없음을 Chrome 실험으로 확인). 지금은 D안(서버의 데스크톱 동기화 앱이 맞추는 폴더를 로컬 폴더 저장소로)을 SPEC §3.2.1·ROADMAP 11-2에 적어 두었다. `connect-src https:`로 넓히는 B안은 하지 않는다.
+- 승인하면 할 작업: (1) vite.config.ts에 `VITE_WEBDAV_ORIGINS`(쉼표로 여러 개, https만) 읽기 + csp-check에 그 주소만 열리는지 검사 (2) 앱 비밀번호를 `sealLocal`로 잠가 저장 (3) 설정 > 동기화에 WebDAV 선택(변수가 있을 때만), i18n ko·en (4) e2e 1개(가짜 WebDAV 서버). 서버 CORS는 사용자가 연다(Nextcloud는 WebAppPassword 앱 또는 프록시)는 안내 문구 포함.
+- 답:
