@@ -1,0 +1,41 @@
+{
+  "nums": [
+    "1024",
+    "200",
+    "50"
+  ],
+  "docs": {
+    "docs/DATA-MODEL.md": {
+      "names0007": false,
+      "numbers": {
+        "50": false,
+        "200": false,
+        "1024": false
+      }
+    },
+    "docs/ROADMAP.md": {
+      "names0007": true,
+      "numbers": {
+        "50": true,
+        "200": true,
+        "1024": true
+      }
+    },
+    "CHANGELOG.md": {
+      "names0007": false,
+      "numbers": {
+        "50": false,
+        "200": false,
+        "1024": false
+      }
+    },
+    "CLAUDE.md": {
+      "names0007": true,
+      "numbers": {
+        "50": true,
+        "200": true,
+        "1024": false
+      }
+    }
+  }
+}

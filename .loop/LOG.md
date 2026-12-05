@@ -130,3 +130,4 @@
 2026-12-05 10:36 | VERIFY | 문서 커밋(326b0c0) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 61 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, DATA-MODEL·CHANGELOG 남음)
 2026-12-05 12:24 | EVAL | 0007 문서·ROADMAP 검사 목표 채점(반복 5회): 12/14, DATA-MODEL·CHANGELOG 남음 | 목표 닫음 | PLAN
 2026-12-05 12:32 | PLAN | 후보 5개 채점, A(DATA-MODEL·CHANGELOG에 0007 + 날짜 틀린 평가 기록 바로잡기, 8점) 고름, 작업 3개 | 목표 정함 | RESEARCH
+2026-12-05 12:38 | RESEARCH | 질문 3개: DATA-MODEL 줄 모양, CHANGELOG에 서버 상한을 적을지(Keep a Changelog·Ned Batchelder·#524), 날짜 오기 범위(git log). 실험 numbers.mjs: DATA-MODEL·CHANGELOG에 0007·숫자 없음 | 작업 3 범위 넓힘(LOG 109~118줄 정정 줄) | BUILD
