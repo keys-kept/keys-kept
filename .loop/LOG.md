@@ -156,3 +156,4 @@
 2026-12-05 13:47 | VERIFY | SyncBackend 주석(e2c8148) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | BUILD(SPEC §3)
 2026-12-05 13:49 | BUILD | SPEC §3.2.1 폴더·WebDAV 소절(파일 배치, 로컬 폴더 한계, WebDavFs 요청·조건부 쓰기, 화면 연결 전 CORS·CSP) | 적은 동작마다 테스트 이름 있음, names.mjs에서 SPEC에 WebDavFs | VERIFY
 2026-12-05 13:53 | VERIFY | SPEC §3.2.1(0b8bbee) 뒤 전체 검사 | test core 201(+1 skip)·web 36·env 36, test:db 61, lint·typecheck·build 모두 통과 | EVAL(반복 5회, ROADMAP·DATA-MODEL 남음)
+2026-12-05 13:55 | EVAL | WebDavFs 문서 목표 채점 | 12/14(목표 1·문서 1, 나머지 2), 0점 없음 → 목표 닫음, 다음에 할 것 3개 | PLAN
