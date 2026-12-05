@@ -1,0 +1,74 @@
+[
+ {
+  "file": "0001_init.sql",
+  "byName": [
+   "docs/ROADMAP.md",
+   "docs/DATA-MODEL.md"
+  ],
+  "byNumber": [
+   "docs/ROADMAP.md",
+   "docs/DATA-MODEL.md"
+  ]
+ },
+ {
+  "file": "0002_put_item.sql",
+  "byName": [
+   "docs/ROADMAP.md"
+  ],
+  "byNumber": [
+   "docs/ROADMAP.md"
+  ]
+ },
+ {
+  "file": "0003_backups_bucket.sql",
+  "byName": [
+   "docs/ROADMAP.md"
+  ],
+  "byNumber": [
+   "docs/ROADMAP.md",
+   "CLAUDE.md"
+  ]
+ },
+ {
+  "file": "0004_my_usage_invoker.sql",
+  "byName": [
+   "docs/ROADMAP.md",
+   "CHANGELOG.md"
+  ],
+  "byNumber": [
+   "docs/ROADMAP.md",
+   "CHANGELOG.md"
+  ]
+ },
+ {
+  "file": "0005_functions_no_anon.sql",
+  "byName": [
+   "docs/ROADMAP.md",
+   "CHANGELOG.md"
+  ],
+  "byNumber": [
+   "docs/ROADMAP.md",
+   "CHANGELOG.md"
+  ]
+ },
+ {
+  "file": "0006_item_size.sql",
+  "byName": [
+   "docs/ROADMAP.md",
+   "CHANGELOG.md",
+   "docs/SPEC.md"
+  ],
+  "byNumber": [
+   "docs/ROADMAP.md",
+   "CLAUDE.md",
+   "docs/DATA-MODEL.md",
+   "CHANGELOG.md",
+   "docs/SPEC.md"
+  ]
+ },
+ {
+  "file": "0007_keys_devices_size.sql",
+  "byName": [],
+  "byNumber": []
+ }
+]

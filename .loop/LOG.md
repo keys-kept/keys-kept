@@ -123,3 +123,4 @@
 2026-12-05 10:27 | VERIFY | 0007(7863615) 뒤 전체 검사: core 186(+1 skip)·web 36·env 36, test:db 60 통과·todo 0, lint·typecheck·build 통과 | 통과 | EVAL(반복 5회, 문서 작업 남음)
 2026-12-05 10:28 | EVAL | items_keys·devices 상한 평가 11/14(목표 1·검증 1·문서 1: 0007이 문서에 아직 없음). 0점 없음 → 목표 닫음, 다음에 할 것 3개(1번 문서) | 목표 닫음 | PLAN
 2026-12-05 10:28 | PLAN | 후보 5개 채점(A 문서+검사 7, B 행 수 6, C WebDAV 7, D 키체인 5, E e2e 6) → A(C와 동점, 더 작음). 작업 4개 | 목표 정함 | RESEARCH
+2026-12-05 10:30 | RESEARCH | 마이그레이션 문서 검사: 실험으로 ROADMAP만 0001~0006 전부를 이름으로 적음 확인, Node todo 동작·fastlane식 문자열 검사·정밀도 균형 → 검사는 ROADMAP 파일 이름만 | 계획 조정(CLAUDE.md는 검사 안 함) | BUILD
