@@ -93,3 +93,4 @@
 2026-12-05 21:00 | VERIFY | 문서 맞춤 뒤 검증: test(core 182·web 32·env 36)·test:db 47·lint·typecheck·build·handler.ts tsc --strict 통과. 화면 변경 없어 e2e 생략. 작업 목록 비어 있음 | 통과 | EVAL
 2026-12-05 21:10 | EVAL | backup-mail 목표 채점 13/14(검증 1점: index.ts를 Deno에서 못 돌림), .loop/eval/2026-12-05-backup-mail.md. INBOX에 Deno 실행 항목 추가, 목표 닫음 | 목표 닫음 | PLAN
 2026-12-05 21:20 | PLAN | 후보 5개 채점, Pro 서버 항목 크기 상한 7점으로 고름(items.ciphertext에 크기 제한 없음), 작업 5개 | 목표 정함 | RESEARCH
+2026-12-05 21:35 | RESEARCH | 항목 크기: 패딩 규칙·서버 check 없음·SyncEngine outbox 막힘 확인, Bitwarden·Zotero 한도와 불만 사례, PGlite에서 bytea check가 put_item을 막는지 직접 확인. 상한 암호문 2MiB로 정하고 core 작업 추가 | 계획 보강 | BUILD

@@ -1,15 +1,16 @@
 목표: Pro 서버(Supabase)가 받는 항목 하나의 크기에 상한을 둬, 로그인한 사용자가 아주 큰 행으로 저장 공간을 남용하지 못하게 한다.
-완료 기준: 새 마이그레이션(0006)으로 `items.ciphertext`(필요하면 다른 큰 칸도)에 상한, 상한 안의 정상 항목은 그대로 들어가고 넘으면 거절되는 것이 `pnpm test:db`로 고정됨. 앱이 상한을 넘는 항목을 만들지 않는다는 근거(측정)가 있음. 앱이 거절을 받으면 조용히 버리지 않음. 문서가 실제와 같음.
-다음 단계: RESEARCH
+완료 기준: 0006으로 `items.ciphertext` ≤ 2MiB, `nonce` = 24B, `aad` ≤ 1KiB. 상한 안은 그대로 들어가고 넘으면 거절이 `pnpm test:db`로 고정. 앱은 상한을 넘는 항목을 올리기 전에 알아보고, 거절된 항목 하나가 다른 항목 업로드를 막지 않으며 조용히 버리지 않음(core 테스트). 문서가 실제와 같음.
+다음 단계: BUILD
 작업 목록:
-- [ ] 상한 값 정하기: 앱이 만드는 가장 큰 항목(키 항목·메모·설정, 패딩 뒤)과 Supabase/Postgres 요청·행 한도를 재서 근거와 함께 기록 — 완료 기준: 리서치 기록에 숫자와 출처
-- [ ] 실패하는 테스트: 상한 넘는 `put_item`·직접 insert가 거절, 상한 안은 통과 — 완료 기준: 0006 없이 실패
-- [ ] `0006_*.sql`로 상한 추가 — 완료 기준: 위 테스트 통과, 기존 0001~0005 그대로
-- [ ] 앱 쪽: 거절을 받으면 오류로 알리는지 확인(SupabaseBackend 테스트) — 완료 기준: 조용히 버리지 않음이 테스트로 보임, 필요하면 고침
-- [ ] 문서: CHANGELOG·ROADMAP·CLAUDE.md test:db 줄 — 완료 기준: 실제와 같다
+- [x] 상한 값 정하기 — 암호문 2MiB(평문 약 1.8MiB), nonce 24B, aad 1KiB. 근거 `.loop/research/2026-12-05-item-size.md`
+- [ ] 실패하는 테스트 `supabase/tests/item_size.test.mjs`: 상한 넘는 `put_item`·직접 insert 거절, 상한 안 통과 — 완료 기준: 0006 없이 실패
+- [ ] `0006_item_size.sql`로 check 추가 — 완료 기준: 위 테스트 통과, 0001~0005 그대로, migrations 테스트 목록 갱신
+- [ ] core: 상한(`MAX_ITEM_CIPHERTEXT`)을 넘는 항목은 올리기 전에 알아보고, `SyncEngine.push`가 그 항목만 남기고 다음 항목을 계속 올리며 오류 상태로 알림 — 완료 기준: core 테스트(MemoryBackend)로 먼저 실패 후 통과, 항목은 outbox에 남음
+- [ ] 문서: CHANGELOG·ROADMAP·CLAUDE.md test:db 줄·SPEC(크기 한도) — 완료 기준: 실제와 같다
+- [ ] (후보, 범위 밖이면 다음 목표로) `items_keys`·`devices`의 jsonb·text 칸 상한
 반복 횟수(마지막 평가 이후): 0
-리서치 반복 횟수(이번 목표): 0
+리서치 반복 횟수(이번 목표): 1
 연속 실패: 0
 같은 목표 재평가 횟수: 0
-알아 둘 것: 데이터 형식·암호화는 바꾸지 않는다(크기 검사만). 운영 DB 적용은 사람이 한다. 패딩은 `packages/core/src/crypto/padding.ts`(256B 이하 동일, Padmé 최대 12%).
+알아 둘 것: 데이터 형식·암호화는 바꾸지 않는다(크기 검사만). 운영 DB 적용은 사람이 한다. 패딩은 `crypto/padding.ts`. 큰 항목 하나가 outbox를 막는 것은 SyncEngine.push 루프 때문.
 CodeTour 승인 필요, main 금지, npm 배포·글은 사람. 15-4c·기기 이름 겹침·진짜 Supabase·Deno 실행은 INBOX 답 기다림.
