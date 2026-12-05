@@ -77,3 +77,4 @@
 2026-12-05 17:55 | BUILD | storage 흉내를 테스트 바탕에(supabase/storage 원본 정의: buckets·objects·foldername·RLS), 0003도 이제 적용. migrations 테스트가 0003과 backups 버킷(비공개)을 기대하게 바꿔 실패 확인 후 구현 | test:db 25 통과 | VERIFY
 2026-12-05 18:05 | VERIFY | storage 흉내 검증: test(core 182·web 32·env 36)·test:db 25·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
 2026-12-05 18:20 | BUILD | storage.test.mjs: 0003 정책 11개(자기 폴더 넣기·읽기·지우기, B 폴더·다른 버킷·폴더 없음·두 번째 폴더·/로 시작 거부, A/../B 이름은 B에게 안 보임, anon 거부, B의 지우기·고치기 0행, B 폴더로 옮기기 거부). 정책에서 폴더 조건을 빼면 9개 실패 확인 후 되돌림 | test:db 36 통과 | VERIFY
+2026-12-05 18:30 | VERIFY | storage 정책 테스트 검증: test(core 182·web 32·env 36)·test:db 36·lint·typecheck·build 통과. 화면 변경 없어 e2e 생략 | 통과 | BUILD
