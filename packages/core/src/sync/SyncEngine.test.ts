@@ -103,6 +103,17 @@ describe('SyncEngine — 두 기기 시뮬레이션', () => {
     });
   });
 
+  it('크기 초과: 세션 status가 그 항목 id를 tooLarge로 알려 주고, 다른 메모는 B에 도착한다', async () => {
+    backend.maxItemBytes = 2000;
+    const small = await A.save({ title: '작은 키', body: 'x' });
+    const big = await A.save({ title: '큰 메모', body: 'y'.repeat(5000) });
+    await A.sync();
+    expect(A.status).toMatchObject({ state: 'error', tooLarge: [big.id] });
+    await B.sync();
+    expect(B.get(small.id)?.title).toBe('작은 키');
+    expect(B.get(big.id)).toBeUndefined();
+  });
+
   it('1. A 저장 → A sync → B sync → B에 같은 메모', async () => {
     const n = await A.save({ title: 'PC에서 씀', body: '본문' });
     const ra = await A.sync();
@@ -310,7 +321,7 @@ describe('SyncEngine — 단위', () => {
     expect(r.pushed).toBe(1);
     expect(r.tooLarge).toEqual(['big']);
     expect((await store.outbox()).map((e) => e.id)).toEqual(['big']); // 조용히 버리지 않는다
-    expect(engine.status).toEqual({ state: 'error', message: 'item too large: big' });
+    expect(engine.status).toEqual({ state: 'error', message: 'item too large: big', tooLarge: ['big'] }); // 화면은 문자열이 아니라 id 목록을 쓴다
   });
 
   it('인증 만료(AuthError) → status auth, 대기 중인 변경은 outbox에 남는다', async () => {

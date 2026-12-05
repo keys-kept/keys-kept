@@ -113,7 +113,7 @@ export class SyncEngine {
     if (changed.size) this.emit({ type: 'changed', ids: result.changedIds });
     if (rolledBack.length) this.emit({ type: 'rollback', ids: rolledBack });
     const pending = (await this.store.outbox()).length;
-    if (result.tooLarge.length) this.setStatus({ state: 'error', message: `item too large: ${result.tooLarge.join(', ')}` });
+    if (result.tooLarge.length) this.setStatus({ state: 'error', message: `item too large: ${result.tooLarge.join(', ')}`, tooLarge: [...result.tooLarge] });
     else if (pending > 0) this.setStatus({ state: 'offline', pending });
     else if (result.conflicts > 0) this.setStatus({ state: 'conflict', count: result.conflicts });
     else this.setStatus({ state: 'synced', at: new Date().toISOString() });

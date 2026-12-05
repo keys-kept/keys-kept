@@ -67,7 +67,8 @@ export type SyncStatus =
   | { state: 'auth'; pending: number }
   | { state: 'syncing' }
   | { state: 'conflict'; count: number }
-  | { state: 'error'; message: string };
+  /** tooLarge: 백엔드 크기 한도(maxItemBytes)를 넘어 올리지 못한 항목 id. 이 기기 outbox에 남아 있다 */
+  | { state: 'error'; message: string; tooLarge?: string[] };
 
 export type BackupFile = {
   format: 'vault-backup';
