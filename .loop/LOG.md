@@ -111,3 +111,4 @@
 2026-12-06 00:25 | VERIFY | 문구 검증: test(core 186·web 32·env 36)·test:db 52·lint·typecheck·build 통과. 화면은 아직 새 문구를 안 씀(다음 작업) | 통과, 반복 5회 → 규칙대로 EVAL(남은 작업 3개라 지난번처럼 미루지 않음) | EVAL
 2026-12-06 00:35 | EVAL | 중간 평가 11/14, 목표 달성 0점(화면은 아직 '저장소에 닿지 못했습니다·재시도'). 남은 작업 3개(뱃지·화면 확인·문서) 그대로, 재평가 1회째 | 계속 | BUILD
 2026-12-06 00:50 | BUILD | web: app/syncNotice.ts tooLargeNotice(status, notes) — 크기 초과면 제목/개수·고칠 방법·열 항목, 아니면 null(다른 오류는 그대로). 테스트 먼저(모듈 없음으로 실패) → 구현. StatusBadge error 분기가 쓰고 '재시도' 대신 '열어서 줄이기'(그 프로젝트 키 탭에서 select), 목록에 없으면 단추 없음 | web 36·typecheck·lint 통과 | VERIFY(화면 확인 포함)
+2026-12-06 01:15 | VERIFY | 뱃지 검증: test(core 186·web 36·env 36)·test:db 52·lint·typecheck·build 통과. 화면: 개발 서버에서 MemoryBackend에 maxItemBytes=4000, 9000자 메모 저장 → 진짜 sync로 tooLarge → 멈춤 카드('"긴 설정 파일"이(가) 너무 커서… 내용은 이 기기에…' + '열어서 줄이기'), 누르니 shop 키 탭에서 그 항목 선택, 줄이고 sync → synced, 콘솔 오류 없음. 표시만 위해 backendKind='drive'로 덮음(로컬 전용 뱃지 피하려고). 모바일 compact는 못 봄 | 통과 | BUILD(문서)
